@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHATKORA | Chinese • Momos • Fast Food</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #C8102E;
+      --black: #111111;
+      --yellow: #FFC72C;
+      --white: #FFFFFF;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #f9fafb;
+      color: #111111;
+    }
+    h1, h2, h3, .brand-font {
+      font-family: 'Montserrat', 'Noto Sans Devanagari', sans-serif;
+    }
+    .bg-brand-red { background-color: var(--red); }
+    .text-brand-red { color: var(--red); }
+    .bg-brand-black { background-color: var(--black); }
+    .bg-brand-yellow { background-color: var(--yellow); }
+    .text-brand-yellow { color: var(--yellow); }
+    .border-brand-yellow { border-color: var(--yellow); }
+  </style>
+</head>
+<body class="pb-20">
+
+  <!-- Top Promo Banner -->
+  <div class="bg-brand-yellow text-black text-center py-2 px-4 text-xs sm:text-sm font-bold tracking-wide sticky top-0 z-50 shadow-sm">
+    <span data-en="🎉 FIRST ORDER? GET FREE DELIVERY! • Min. Order ₹100 • Open 11 AM - 11 PM"
+          data-hi="🎉 पहला ऑर्डर? पाएं बिल्कुल फ्री डिलीवरी! • न्यूनतम ऑर्डर ₹100 • सुबह 11 से रात 11">
+      🎉 FIRST ORDER? GET FREE DELIVERY! • Min. Order ₹100 • Open 11 AM - 11 PM
+    </span>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-brand-black text-white sticky top-[36px] z-40 shadow-lg border-b-4 border-brand-yellow">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="CHATKORA Logo" class="h-12 w-auto rounded-lg bg-white p-0.5 object-contain" onerror="this.style.display='none'">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-wider text-brand-yellow leading-none">CHATKORA</h1>
+          <p class="text-[10px] sm:text-xs text-gray-300 font-medium" data-en="Chinese | Momos | Fast Food" data-hi="चाइनीज़ | मोमोज़ | फ़ास्ट फ़ूड">Chinese | Momos | Fast Food</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Bilingual Toggle -->
+        <button id="langToggle" onclick="toggleLanguage()" class="bg-brand-yellow text-black font-bold text-xs px-3 py-1.5 rounded-full hover:bg-yellow-300 transition shadow">
+          हिंदी / EN
+        </button>
+        <!-- Cart Button -->
+        <button onclick="openCart()" class="relative bg-brand-red text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full flex items-center gap-1.5 hover:bg-red-700 transition shadow">
+          <span>🛒</span>
+          <span id="cartCount" class="bg-brand-yellow text-black text-xs font-extrabold px-1.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-brand-black text-white py-10 px-4 text-center relative overflow-hidden">
+    <div class="max-w-3xl mx-auto">
+      <span class="inline-block bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wider"
+            data-en="Chhaigaon Makhan, Madhya Pradesh" data-hi="छैगांव माखन, मध्य प्रदेश">
+        Chhaigaon Makhan, Madhya Pradesh
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-black text-brand-yellow mb-3 uppercase leading-tight"
+          data-en="Har Bite Mein Maza!" data-hi="हर बाइट में मज़ा!">
+        Har Bite Mein Maza!
+      </h2>
+      <p class="text-gray-300 text-sm sm:text-base mb-6 max-w-xl mx-auto"
+         data-en="Freshly steamed & fried Momos, sizzling Chinese noodles, crispy starters, and fast food delivered hot to your doorstep."
+         data-hi="गरमा-गरम स्टीम्ड और फ्राइड मोमोज़, स्वादिष्ट चाइनीज़ नूडल्स और क्रिस्पी फ़ास्ट फ़ूड अब सीधे आपके घर पर।">
+        Freshly steamed & fried Momos, sizzling Chinese noodles, crispy starters, and fast food delivered hot to your doorstep.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="#menu" class="bg-brand-yellow text-black font-extrabold px-6 py-3 rounded-full text-sm hover:bg-yellow-300 transition shadow-lg"
+           data-en="Order Now" data-hi="अभी ऑर्डर करें">Order Now</a>
+        <a href="https://wa.me/919753039166" target="_blank" class="bg-green-600 text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-green-700 transition shadow-lg"
+           data-en="WhatsApp Order" data-hi="व्हाट्सएप ऑर्डर">WhatsApp Order</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offer Banner -->
+  <section class="max-w-5xl mx-auto px-4 -mt-5 relative z-10">
+    <div class="bg-brand-red text-white rounded-2xl p-4 sm:p-5 shadow-xl border-2 border-brand-yellow flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        <h3 class="font-black text-lg sm:text-xl text-brand-yellow"
+            data-en="🔥 Special Offer: First Order FREE Delivery!" data-hi="🔥 स्पेशल ऑफ़र: पहले ऑर्डर पर फ्री डिलीवरी!">
+          🔥 Special Offer: First Order FREE Delivery!
+        </h3>
+        <p class="text-xs sm:text-sm text-white/90"
+           data-en="Minimum order value ₹100. Free delivery is applied automatically on your first order."
+           data-hi="न्यूनतम ऑर्डर ₹100। आपके पहले ऑर्डर पर डिलीवरी चार्ज अपने आप माफ़ हो जाएगा।">
+          Minimum order value ₹100. Free delivery is applied automatically on your first order.
+        </p>
+      </div>
+      <span class="bg-white text-brand-red font-black text-xs px-4 py-2 rounded-full whitespace-nowrap">
+        UPI: 9753039166@ybl
+      </span>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="max-w-5xl mx-auto px-4 py-10">
+    <div class="text-center mb-6">
+      <h2 class="text-2xl sm:text-3xl font-black uppercase text-black" data-en="Our Menu" data-hi="हमारा मेन्यू">Our Menu</h2>
+      <div class="w-16 h-1 bg-brand-red mx-auto mt-2 rounded"></div>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="flex flex-wrap justify-center gap-2 mb-8">
+      <button onclick="filterMenu('all')" class="cat-btn bg-brand-black text-brand-yellow font-bold text-xs px-4 py-2 rounded-full">All</button>
+      <button onclick="filterMenu('momos')" class="cat-btn bg-white text-black border border-gray-300 font-bold text-xs px-4 py-2 rounded-full">Momos</button>
+      <button onclick="filterMenu('chinese')" class="cat-btn bg-white text-black border border-gray-300 font-bold text-xs px-4 py-2 rounded-full">Chinese</button>
+      <button onclick="filterMenu('fastfood')" class="cat-btn bg-white text-black border border-gray-300 font-bold text-xs px-4 py-2 rounded-full">Fast Food</button>
+      <button onclick="filterMenu('combo')" class="cat-btn bg-white text-black border border-gray-300 font-bold text-xs px-4 py-2 rounded-full">Combos</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- Meet the Founders (Owner & Co-Owner) -->
+  <section class="bg-brand-black text-white py-12 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-2xl sm:text-3xl font-black text-brand-yellow uppercase mb-2"
+          data-en="Meet the Founders" data-hi="हमारे संस्थापक">Meet the Founders</h2>
+      <p class="text-gray-400 text-xs sm:text-sm mb-8"
+         data-en="The passion and taste behind CHATKORA" data-hi="चाटकोरा के स्वाद और मेहनत के पीछे">
+        The passion and taste behind CHATKORA
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+        <!-- Owner Card -->
+        <div class="bg-zinc-900 rounded-2xl p-5 border-2 border-brand-yellow shadow-lg">
+          <img src="owner.jpg" alt="Owner Photo" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-brand-red mb-4 bg-zinc-800"
+               onerror="this.src='https://via.placeholder.com/150/111111/FFC72C?text=Owner+Photo'">
+          <h3 class="text-lg font-black text-brand-yellow" data-en="Owner Name" data-hi="ओनर का नाम">Owner Name</h3>
+          <p class="text-xs font-bold text-brand-red uppercase tracking-wider mb-2" data-en="Owner & Founder" data-hi="ओनर और फाउंडर">Owner & Founder</p>
+          <p class="text-xs text-gray-300" data-en="Bringing the freshest and tastiest momos & Chinese street food to Chhaigaon Makhan."
+             data-hi="छैगांव माखन में सबसे ताज़ा और स्वादिष्ट मोमोज़ और चाइनीज़ फ़ास्ट फ़ूड लाने का संकल्प।">
+            Bringing the freshest and tastiest momos & Chinese street food to Chhaigaon Makhan.
+          </p>
+        </div>
+
+        <!-- Co-Owner Card -->
+        <div class="bg-zinc-900 rounded-2xl p-5 border-2 border-brand-yellow shadow-lg">
+          <img src="co-owner.jpg" alt="Co-Owner Photo" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-brand-red mb-4 bg-zinc-800"
+               onerror="this.src='https://via.placeholder.com/150/111111/FFC72C?text=Co-Owner+Photo'">
+          <h3 class="text-lg font-black text-brand-yellow" data-en="Co-Owner Name" data-hi="को-ओनर का नाम">Co-Owner Name</h3>
+          <p class="text-xs font-bold text-brand-red uppercase tracking-wider mb-2" data-en="Co-Owner" data-hi="को-ओनर">Co-Owner</p>
+          <p class="text-xs text-gray-300" data-en="Dedicated to hygiene, great service, and making every bite memorable."
+             data-hi="साफ-सफाई, बेहतरीन सर्विस और हर बाइट को यादगार बनाने के लिए समर्पित।">
+            Dedicated to hygiene, great service, and making every bite memorable.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section class="max-w-5xl mx-auto px-4 py-12">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl sm:text-3xl font-black uppercase text-black" data-en="Customer Reviews" data-hi="कस्टमर रिव्यू">Customer Reviews</h2>
+      <p class="text-sm text-gray-600 mt-1" id="avgRatingText">⭐ 4.9 / 5 Based on customer love</p>
+    </div>
+
+    <div id="reviewsList" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"></div>
+
+    <!-- Add a Review Form -->
+    <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-brand-red max-w-xl mx-auto">
+      <h3 class="font-black text-lg mb-4" data-en="Write a Review" data-hi="अपना रिव्यू लिखें">Write a Review</h3>
+      <form onsubmit="submitReview(event)" class="space-y-3">
+        <input type="text" id="revName" required placeholder="Your Name / आपका नाम" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+        <select id="revStars" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+          <option value="5">⭐⭐⭐⭐⭐ (5/5 - Amazing!)</option>
+          <option value="4">⭐⭐⭐⭐ (4/5 - Very Good)</option>
+          <option value="3">⭐⭐⭐ (3/5 - Good)</option>
+          <option value="2">⭐⭐ (2/5 - Average)</option>
+          <option value="1">⭐ (1/5 - Needs Improvement)</option>
+        </select>
+        <textarea id="revText" required rows="3" placeholder="Tell us what you loved! / आपको क्या पसंद आया?" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"></textarea>
+        <button type="submit" class="w-full bg-brand-red text-white font-bold py-2.5 rounded-lg hover:bg-red-700 transition text-sm"
+                data-en="Submit Review" data-hi="रिव्यू सबमिट करें">Submit Review</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Location & Footer -->
+  <footer class="bg-brand-black text-white pt-10 pb-6 px-4 border-t-4 border-brand-yellow">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm mb-8">
+      <div>
+        <h4 class="font-black text-brand-yellow text-lg mb-2">CHATKORA</h4>
+        <p class="text-gray-400 text-xs">Chhaigaon Makhan, Madhya Pradesh</p>
+        <p class="text-gray-400 text-xs mt-1">Maps: R6GH+4PX Balkhand Sura, MP</p>
+        <p class="text-gray-400 text-xs mt-1">Hours: 11:00 AM - 11:00 PM (Daily)</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-brand-yellow mb-2" data-en="Contact & Order" data-hi="संपर्क और ऑर्डर">Contact & Order</h4>
+        <p class="text-xs text-gray-300 mb-1">📞 <a href="tel:+919753039166" class="hover:text-brand-yellow">+91 97530 39166 (WhatsApp & UPI)</a></p>
+        <p class="text-xs text-gray-300 mb-1">📞 <a href="tel:+919685677446" class="hover:text-brand-yellow">+91 96856 77446</a></p>
+        <p class="text-xs text-gray-300">💳 UPI ID: <strong class="text-brand-yellow">9753039166@ybl</strong></p>
+      </div>
+      <div>
+        <h4 class="font-bold text-brand-yellow mb-2" data-en="Follow Us" data-hi="हमें फॉलो करें">Follow Us</h4>
+        <a href="https://www.instagram.com/chatkora_21?hvrq=bXY0czE4ZGVoemNu" target="_blank" class="inline-block bg-brand-red text-white font-bold text-xs px-4 py-2 rounded-full hover:bg-red-700 transition">
+          Instagram @chatkora_21
+        </a>
+      </div>
+    </div>
+    <p class="text-center text-gray-500 text-xs border-t border-zinc-800 pt-4">© 2026 CHATKORA. All rights reserved.</p>
+  </footer>
+
+  <!-- Cart Drawer Modal -->
+  <div id="cartModal" class="fixed inset-0 bg-black/70 z-50 hidden flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-5 overflow-y-auto">
+      <div>
+        <div class="flex justify-between items-center border-b pb-3 mb-4">
+          <h3 class="font-black text-xl text-black" data-en="Your Order" data-hi="आपका ऑर्डर">Your Order</h3>
+          <button onclick="closeCart()" class="text-2xl font-bold text-gray-600">&times;</button>
+        </div>
+        <div id="cartItems" class="space-y-3 mb-4"></div>
+      </div>
+
+      <div class="border-t pt-4 space-y-3">
+        <div class="flex justify-between text-sm">
+          <span data-en="Subtotal" data-hi="कुल सामान">Subtotal</span>
+          <span id="cartSubtotal" class="font-bold">₹0</span>
+        </div>
+        <div class="flex justify-between text-sm text-green-700 font-bold">
+          <span data-en="Delivery Fee" data-hi="डिलीवरी चार्ज">Delivery Fee</span>
+          <span id="deliveryFeeText">₹0 (First Order FREE!)</span>
+        </div>
+        <div class="flex justify-between text-lg font-black border-t pt-2">
+          <span data-en="Total Payable" data-hi="कुल देय राशि">Total Payable</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+
+        <input type="text" id="custName" placeholder="Your Name / आपका नाम" class="w-full border rounded-lg px-3 py-2 text-sm">
+        <input type="tel" id="custPhone" placeholder="Mobile Number / मोबाइल नंबर" class="w-full border rounded-lg px-3 py-2 text-sm">
+        <textarea id="custAddress" rows="2" placeholder="Delivery Address or Pickup / पता लिखें" class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
+
+        <div class="bg-yellow-50 border border-brand-yellow p-3 rounded-lg text-xs">
+          <p class="font-bold text-black mb-1">UPI Payment: <span class="text-brand-red">9753039166@ybl</span></p>
+          <button onclick="copyUPI()" class="bg-black text-brand-yellow px-3 py-1 rounded font-bold text-[11px]">Copy UPI ID</button>
+        </div>
+
+        <button onclick="placeWhatsAppOrder()" class="w-full bg-green-600 text-white font-black py-3 rounded-xl hover:bg-green-700 transition text-sm"
+                data-en="Order on WhatsApp (Min. ₹100)" data-hi="व्हाट्सएप पर ऑर्डर करें (न्यूनतम ₹100)">
+          Order on WhatsApp (Min. ₹100)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    let cart = [];
+
+    const menuData = [
+      { id: 1, cat: 'momos', name_en: 'Veg Steamed Momos (8 pcs)', name_hi: 'वेज स्टीम्ड मोमोज़ (8 पीस)', price: 60 },
+      { id: 2, cat: 'momos', name_en: 'Veg Fried Momos (8 pcs)', name_hi: 'वेज फ्राइड मोमोज़ (8 पीस)', price: 70 },
+      { id: 3, cat: 'momos', name_en: 'Kurkure Momos (8 pcs)', name_hi: 'कुरकुरे मोमोज़ (8 पीस)', price: 100 },
+      { id: 4, cat: 'chinese', name_en: 'Veg Hakka Noodles', name_hi: 'वेज हक्का नूडल्स', price: 90 },
+      { id: 5, cat: 'chinese', name_en: 'Veg Manchurian (Dry/Gravy)', name_hi: 'वेज मंचूरियन (ड्राई/ग्रेवी)', price: 100 },
+      { id: 6, cat: 'chinese', name_en: 'Schezwan Fried Rice', name_hi: 'शेज़वान फ्राइड राइस', price: 100 },
+      { id: 7, cat: 'fastfood', name_en: 'Crispy Chilli Potato', name_hi: 'क्रिस्पी चिली पोटैटो', price: 90 },
+      { id: 8, cat: 'fastfood', name_en: 'Veg Burger', name_hi: 'वेज बर्गर', price: 50 },
+      { id: 9, cat: 'combo', name_en: 'Chatkora Special Combo', name_hi: 'चाटकोरा स्पेशल कॉम्बो', price: 160 }
+    ];
+
+    const defaultReviews = [
+      { name: 'Rahul Verma', stars: 5, text: 'Best Kurkure Momos in Chhaigaon Makhan! Chutney is super tasty.' },
+      { name: 'Sneha Patel', stars: 5, text: 'Got free delivery on my first order. Hot noodles and quick service!' }
+    ];
+
+    function renderMenu(filter = 'all') {
+      const grid = document.getElementById('menuGrid');
+      grid.innerHTML = '';
+      const items = filter === 'all' ? menuData : menuData.filter(i => i.cat === filter);
+      items.forEach(item => {
+        const title = currentLang === 'en' ? item.name_en : item.name_hi;
+        const btnText = currentLang === 'en' ? '+ Add' : '+ जोड़ें';
+        grid.innerHTML += `
+          <div class="bg-white rounded-xl p-4 shadow border border-gray-200 flex justify-between items-center">
+            <div>
+              <h4 class="font-bold text-sm sm:text-base text-black">${title}</h4>
+              <p class="text-brand-red font-black text-base mt-1">₹${item.price}</p>
+            </div>
+            <button onclick="addToCart(${item.id})" class="bg-brand-yellow text-black font-extrabold text-xs px-4 py-2 rounded-full hover:bg-yellow-300 transition shadow">
+              ${btnText}
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    function filterMenu(cat) {
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.remove('bg-brand-black', 'text-brand-yellow');
+        b.classList.add('bg-white', 'text-black', 'border', 'border-gray-300');
+      });
+      event.target.classList.add('bg-brand-black', 'text-brand-yellow');
+      event.target.classList.remove('bg-white', 'text-black', 'border', 'border-gray-300');
+      renderMenu(cat);
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerText = el.getAttribute(`data-${currentLang}`);
+      });
+      renderMenu('all');
+    }
+
+    function addToCart(id) {
+      const item = menuData.find(i => i.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...item, qty: 1 });
+      updateCartUI();
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx > -1) {
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartCount').innerText = count;
+      const itemsDiv = document.getElementById('cartItems');
+      itemsDiv.innerHTML = '';
+      let subtotal = 0;
+
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = `<p class="text-sm text-gray-500 text-center py-6">${currentLang === 'en' ? 'Your cart is empty.' : 'आपका कार्ट खाली है।'}</p>`;
+      } else {
+        cart.forEach(item => {
+          subtotal += item.price * item.qty;
+          const title = currentLang === 'en' ? item.name_en : item.name_hi;
+          itemsDiv.innerHTML += `
+            <div class="flex justify-between items-center bg-gray-50 p-2.5 rounded-lg">
+              <div>
+                <p class="font-bold text-xs sm:text-sm"
