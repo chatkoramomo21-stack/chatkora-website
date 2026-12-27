@@ -1,361 +1,156 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="hi-Latn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHATKORA | Chinese • Momos • Fast Food</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-            :root {
-      --red: #0077B6;      /* Marine Blue */
-      --black: #03045E;    /* Deep Navy */
-      --yellow: #FFD166;   /* Warm Accent */
-      --white: #F0F8FF;    /* Light Ice White */
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chatkora: Chinese, Momos, Fast Food</title>
+<meta name="description" content="Chatkora: Chinese, momos aur fast food, Chhaigaon Makhan, Madhya Pradesh 450771. Menu, price aur WhatsApp order: 9685677446.">
+<meta name="claude:search" content="Website for Chatkora, a Chinese, momos and fast food cafe. Open a menu folder to see each dish with its price on an animated colour stage. Has an intro video, full menu card and owner section.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120706;--y:#ffc61a;--ink:#fff6e8;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 'Baloo 2',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-weight:800;line-height:1.1}h2{font-size:clamp(30px,6vw,52px);text-align:center;margin-bottom:24px}
+section{max-width:1100px;margin:auto;padding:56px 18px}
+button,.btn{font:800 16px 'Baloo 2',system-ui,sans-serif;border:0;border-radius:40px;padding:9px 22px;background:var(--y);color:#2a0b00;cursor:pointer;text-decoration:none;display:inline-block}
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;font-weight:800;font-size:26px;color:var(--y)}
+nav span a{color:var(--ink);font-size:16px;margin-left:16px;text-decoration:none}
+.hero{position:relative;background:#000;text-align:center}
+.hero video{width:100%;max-height:80vh;display:block;object-fit:contain}
+.hero p{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px}
+.intro{overflow:hidden;white-space:nowrap;background:#c4161c;font-size:24px;font-weight:800;padding:8px 0;transform:rotate(-1deg)}
+.intro div,#row{display:inline-flex;animation:run 22s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
+#show{position:relative;max-width:none;min-height:620px;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 45%,var(--c),#120706 90%);transition:background .6s;padding-top:28px}
+#big{position:absolute;top:60px;left:0;right:0;font-size:clamp(70px,19vw,250px);font-weight:800;opacity:.16;white-space:nowrap;text-transform:uppercase}
+.plate{position:relative;max-width:620px;margin:auto;aspect-ratio:4/3;max-height:52vh}
+.plate img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 68%,transparent);mask-image:radial-gradient(ellipse closest-side,#000 68%,transparent)}
+.in{animation:pop .8s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{transform:translateX(120px) scale(.6) rotate(12deg);opacity:0}}
+.plate i{position:absolute;font-style:normal;font-size:clamp(28px,6vw,48px);animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-30px) rotate(45deg)}}
+#title{position:relative;font-size:clamp(36px,8vw,64px)}#from{font-size:22px;color:var(--y);margin-bottom:12px}
+#dots{display:flex;gap:8px;justify-content:safe center;overflow-x:auto;padding:14px 4px}
+#dots button{flex:none;background:#ffffff22;color:#fff;padding:5px 14px}#dots button[aria-pressed=true]{background:var(--y);color:#2a0b00}
+.belt{overflow:hidden;padding:0 0 30px}.belt:hover #row,.belt:focus-within #row{animation-play-state:paused}#row{animation-duration:60s}
+#row button{width:230px;margin-right:16px;padding:8px;border-radius:120px 120px 20px 20px;background:#fff6e8}
+#row img{width:100%;height:220px;object-fit:cover;border-radius:110px 110px 14px 14px;display:block}
+.people{display:flex;flex-wrap:wrap;justify-content:center;gap:26px}figure{width:min(300px,100%);text-align:center;font-size:22px;font-weight:800}
+figure img{width:100%;border-radius:150px 150px 20px 20px;border:4px solid var(--y)}figcaption small{display:block;color:var(--y)}
+.info{text-align:center}.info p{max-width:60ch;margin:0 auto 16px}.info h3{color:var(--y);margin:26px 0 8px}.info .btn{margin:4px}
+footer{text-align:center;padding:30px 30px 90px;background:#c4161c;font-size:24px;font-weight:800}
+#stage{position:fixed;inset:0;z-index:5;overflow-y:auto;background:radial-gradient(circle at 50% 30%,var(--c),#120706 80%);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 90px;text-align:center}
+#stage[hidden],#grid[hidden],#detail[hidden],#cart[hidden]{display:none}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px;max-width:1050px;margin:20px auto}
+#grid button{padding:10px 10px 16px;border-radius:22px;background:#ffffff14;color:#fff;font-size:24px;animation:rise .5s both}
+#grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}#grid b{display:block;color:var(--y)}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+#dish{width:min(720px,100%);border-radius:24px;margin:16px auto;display:block}
+#price{font-size:26px;color:var(--y);font-weight:800;margin:6px 0 14px}
+#buy,.arrows{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px}
+#fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 4px 16px #000a}
+#cart{position:fixed;inset:0;z-index:7;overflow-y:auto;background:var(--bg);padding:16px max(16px,calc(50% - 260px)) 40px;text-align:center}
+input,textarea{display:block;width:min(420px,100%);margin:10px auto;font:500 17px 'Baloo 2',sans-serif;padding:10px 14px;border-radius:14px;border:0}
+.line{display:flex;align-items:center;gap:8px;text-align:left;background:#ffffff14;border-radius:14px;padding:8px 12px;margin:8px 0}.line span{flex:1}
+.cine{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-height:560px;padding:30px 18px;background:radial-gradient(circle at 70% 45%,#4a1a0c,#090404 70%)}
+.copy{flex:1 1 280px;max-width:420px;text-align:center;z-index:2;animation:rise 1s both}.copy h1{font-size:clamp(46px,9vw,90px);text-transform:uppercase}.copy p{color:var(--y);margin:10px 0 18px}
+.scene{position:relative;flex:1 1 320px;max-width:640px;aspect-ratio:1}
+.scene img{position:absolute;aspect-ratio:1;object-fit:cover;object-position:50% 70%;border-radius:50%;border:5px solid #1c1210;box-shadow:0 30px 60px #000c,0 0 50px #ff7a1840;animation:land 1.2s cubic-bezier(.2,1.2,.4,1) both,bob 4s 1.2s ease-in-out infinite alternate}
+.scene .d1{width:66%;left:17%;top:20%;z-index:1}.scene .d2{width:38%;left:0;top:2%;animation-delay:.3s,1.5s}.scene .d3{width:38%;right:0;bottom:2%;z-index:1;animation-delay:.6s,1.8s}
+@keyframes land{from{transform:translateY(-160px) rotate(-90deg) scale(.3);opacity:0}}@keyframes bob{to{transform:translateY(-16px) rotate(4deg)}}
+#fly i{position:absolute;font-style:normal;font-size:clamp(24px,5vw,42px);z-index:2;animation:swirl 5s ease-in-out infinite alternate}
+#fly i.steam{width:40px;height:90px;border-radius:50%;background:#fff5;filter:blur(18px);animation:steam 3.5s linear infinite}
+@keyframes swirl{from{transform:translate(-14px,20px) rotate(-30deg)}to{transform:translate(18px,-28px) rotate(60deg)}}@keyframes steam{from{transform:translateY(40px);opacity:0}40%{opacity:1}to{transform:translateY(-120px) scale(1.8);opacity:0}}
 
-
-    }
-    body {
-      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-      background-color: #f9fafb;
-      color: #111111;
-    }
-    h1, h2, h3, .brand-font {
-      font-family: 'Montserrat', 'Noto Sans Devanagari', sans-serif;
-    }
-    .bg-brand-red { background-color: var(--red); }
-    .text-brand-red { color: var(--red); }
-    .bg-brand-black { background-color: var(--black); }
-    .bg-brand-yellow { background-color: var(--yellow); }
-    .text-brand-yellow { color: var(--yellow); }
-    .border-brand-yellow { border-color: var(--yellow); }
-  </style>
+nav{position:absolute;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:4;background:#0005;backdrop-filter:blur(10px);border-radius:40px}
+h1,#big,.price b,#num{font-family:Anton,'Baloo 2',sans-serif;font-weight:400}
+#show{display:grid;grid-template-columns:1fr minmax(0,1.7fr) 1fr;grid-template-rows:1fr auto;align-items:center;gap:8px;min-height:max(620px,100svh);padding:80px 3vw 14px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c),#fff 22%),var(--c) 45%,color-mix(in srgb,var(--c),#000 55%))}
+#big{top:14%;font-size:clamp(90px,23vw,360px);line-height:1;opacity:.22;color:#000}
+.txt{grid-area:1/1;text-align:left;position:relative;z-index:2}.txt h1{font-size:clamp(36px,4.6vw,76px);text-transform:uppercase;margin:8px 0;line-height:1.05}.txt p{margin-bottom:16px;max-width:30ch}
+.price{grid-area:1/3;text-align:right;position:relative;z-index:2}.price b{display:block;font-size:clamp(48px,6vw,96px)}.price p{margin-bottom:12px}
+#show .plate{grid-area:1/2;max-width:none;width:100%;aspect-ratio:1;max-height:66vh;perspective:900px;z-index:1}
+#tilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+#show #hero{width:100%;height:100%;object-fit:contain;-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 45px 30px #000a);translate:0 0;animation:hover3d 4s ease-in-out infinite alternate}
+#show #hero.in{animation:pop .8s cubic-bezier(.2,1.3,.4,1),hover3d 4s .8s ease-in-out infinite alternate}
+@keyframes hover3d{to{translate:0 -20px;rotate:2deg;scale:1.04}}
+.bar{grid-area:2/1/3/4;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;position:relative;z-index:2}
+.count{display:flex;align-items:center;gap:10px}#num{font-size:30px}.count span{width:80px;height:3px;background:#fff4}.count i{display:block;height:100%;background:#fff;animation:fill 4.5s linear infinite}@keyframes fill{from{width:0}}
+.count button,.nav2 button{background:#ffffff26;color:#fff;width:42px;height:42px;padding:0;border-radius:50%}.nav2{justify-self:end;display:flex;gap:8px}
+#show #dots{padding:6px;background:#0004;border-radius:50px;max-width:100%}#show #dots button{width:52px;height:52px;padding:3px;border-radius:50%;background:none}#show #dots img{width:100%;height:100%;object-fit:contain}#show #dots button[aria-pressed=true]{background:#fff;scale:1.1}
+@media(max-width:760px){#show{display:flex;flex-direction:column;padding-inline:14px}#show>*{max-width:100%}.txt,.price{text-align:center;order:3}.price{order:4}.txt p{margin-inline:auto}#show .plate{order:1;max-height:46vh}.bar{order:5;display:flex;flex-direction:column;width:100%}.nav2{display:none}nav span a{margin-left:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="pb-20">
-
-  <!-- Top Promo Banner -->
-  <div class="bg-brand-yellow text-black text-center py-2 px-4 text-xs sm:text-sm font-bold tracking-wide sticky top-0 z-50 shadow-sm">
-    <span data-en="🎉 FIRST ORDER? GET FREE DELIVERY! • Min. Order ₹100 • Open 11 AM - 11 PM"
-          data-hi="🎉 पहला ऑर्डर? पाएं बिल्कुल फ्री डिलीवरी! • न्यूनतम ऑर्डर ₹100 • सुबह 11 से रात 11">
-      🎉 FIRST ORDER? GET FREE DELIVERY! • Min. Order ₹100 • Open 11 AM - 11 PM
-    </span>
-  </div>
-
-  <!-- Header -->
-  <header class="bg-brand-black text-white sticky top-[36px] z-40 shadow-lg border-b-4 border-brand-yellow">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="CHATKORA.png" alt="CHATKORA Logo" class="h-12 w-auto rounded-lg bg-white p-0.5 object-contain" onerror="this.style.display='none'">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-black tracking-wider text-brand-yellow leading-none">CHATKORA</h1>
-          <p class="text-[10px] sm:text-xs text-gray-300 font-medium" data-en="Chinese | Momos | Fast Food" data-hi="चाइनीज़ | मोमोज़ | फ़ास्ट फ़ूड">Chinese | Momos | Fast Food</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Bilingual Toggle -->
-        <button id="langToggle" onclick="toggleLanguage()" class="bg-brand-yellow text-black font-bold text-xs px-3 py-1.5 rounded-full hover:bg-yellow-300 transition shadow">
-          हिंदी / EN
-        </button>
-        <!-- Cart Button -->
-        <button onclick="openCart()" class="relative bg-brand-red text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full flex items-center gap-1.5 hover:bg-red-700 transition shadow">
-          <span>🛒</span>
-          <span id="cartCount" class="bg-brand-yellow text-black text-xs font-extrabold px-1.5 rounded-full">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="bg-brand-black text-white py-10 px-4 text-center relative overflow-hidden">
-    <div class="max-w-3xl mx-auto">
-      <span class="inline-block bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wider"
-            data-en="Chhaigaon Makhan, Madhya Pradesh" data-hi="छैगांव माखन, मध्य प्रदेश">
-        Chhaigaon Makhan, Madhya Pradesh
-      </span>
-      <h2 class="text-3xl sm:text-5xl font-black text-brand-yellow mb-3 uppercase leading-tight"
-          data-en="Har Bite Mein Maza!" data-hi="हर बाइट में मज़ा!">
-        Har Bite Mein Maza!
-      </h2>
-      <p class="text-gray-300 text-sm sm:text-base mb-6 max-w-xl mx-auto"
-         data-en="Freshly steamed & fried Momos, sizzling Chinese noodles, crispy starters, and fast food delivered hot to your doorstep."
-         data-hi="गरमा-गरम स्टीम्ड और फ्राइड मोमोज़, स्वादिष्ट चाइनीज़ नूडल्स और क्रिस्पी फ़ास्ट फ़ूड अब सीधे आपके घर पर।">
-        Freshly steamed & fried Momos, sizzling Chinese noodles, crispy starters, and fast food delivered hot to your doorstep.
-      </p>
-      <div class="flex flex-wrap justify-center gap-3">
-        <a href="#menu" class="bg-brand-yellow text-black font-extrabold px-6 py-3 rounded-full text-sm hover:bg-yellow-300 transition shadow-lg"
-           data-en="Order Now" data-hi="अभी ऑर्डर करें">Order Now</a>
-        <a href="https://wa.me/919753039166" target="_blank" class="bg-green-600 text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-green-700 transition shadow-lg"
-           data-en="WhatsApp Order" data-hi="व्हाट्सएप ऑर्डर">WhatsApp Order</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Special Offer Banner -->
-  <section class="max-w-5xl mx-auto px-4 -mt-5 relative z-10">
-    <div class="bg-brand-red text-white rounded-2xl p-4 sm:p-5 shadow-xl border-2 border-brand-yellow flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div>
-        <h3 class="font-black text-lg sm:text-xl text-brand-yellow"
-            data-en="🔥 Special Offer: First Order FREE Delivery!" data-hi="🔥 स्पेशल ऑफ़र: पहले ऑर्डर पर फ्री डिलीवरी!">
-          🔥 Special Offer: First Order FREE Delivery!
-        </h3>
-        <p class="text-xs sm:text-sm text-white/90"
-           data-en="Minimum order value ₹100. Free delivery is applied automatically on your first order."
-           data-hi="न्यूनतम ऑर्डर ₹100। आपके पहले ऑर्डर पर डिलीवरी चार्ज अपने आप माफ़ हो जाएगा।">
-          Minimum order value ₹100. Free delivery is applied automatically on your first order.
-        </p>
-      </div>
-      <span class="bg-white text-brand-red font-black text-xs px-4 py-2 rounded-full whitespace-nowrap">
-        UPI: 9753039166@ybl
-      </span>
-    </div>
-  </section>
-
-  <!-- Menu Section -->
-  <section id="menu" class="max-w-5xl mx-auto px-4 py-10">
-    <div class="text-center mb-6">
-      <h2 class="text-2xl sm:text-3xl font-black uppercase text-black" data-en="Our Menu" data-hi="हमारा मेन्यू">Our Menu</h2>
-      <div class="w-16 h-1 bg-brand-red mx-auto mt-2 rounded"></div>
-    </div>
-
-    <!-- Category Filters -->
-    <div class="flex flex-wrap justify-center gap-2 mb-8">
-      <button onclick="filterMenu('all')" class="cat-btn bg-brand-black text-brand-yellow font-bold text-xs px-4 py-2 rounded-full">All</button>
-      <button onclick="filterMenu('momos')" class="cat-btn bg-white text-black border border-gray-300 font-bold text-xs px-4 py-2 rounded-full">Momos</button>
-      <button onclick="filterMenu('chinese')" class="cat-btn bg-white text-black border border-gray-300 font-bold text-xs px-4 py-2 rounded-full">Chinese</button>
-      <button onclick="filterMenu('fastfood')" class="cat-btn bg-white text-black border border-gray-300 font-bold text-xs px-4 py-2 rounded-full">Fast Food</button>
-      <button onclick="filterMenu('combo')" class="cat-btn bg-white text-black border border-gray-300 font-bold text-xs px-4 py-2 rounded-full">Combos</button>
-    </div>
-
-    <!-- Menu Grid -->
-    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-  </section>
-
-  <!-- Meet the Founders (Owner & Co-Owner) -->
-  <section class="bg-brand-black text-white py-12 px-4">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-2xl sm:text-3xl font-black text-brand-yellow uppercase mb-2"
-          data-en="Meet the Founders" data-hi="हमारे संस्थापक">Meet the Founders</h2>
-      <p class="text-gray-400 text-xs sm:text-sm mb-8"
-         data-en="The passion and taste behind CHATKORA" data-hi="चाटकोरा के स्वाद और मेहनत के पीछे">
-        The passion and taste behind CHATKORA
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
-        <!-- Owner Card -->
-        <div class="bg-zinc-900 rounded-2xl p-5 border-2 border-brand-yellow shadow-lg">
-          <img src="owner.jpg" alt="Karan Dhakse" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-brand-red mb-4 bg-zinc-800"
-               onerror="this.src='https://via.placeholder.com/150/111111/FFC72C?text=Karan+Dhakse'">
-          <h3 class="text-lg font-black text-brand-yellow" data-en="Karan Dhakse" data-hi="करण धाकसे">Karan Dhakse</h3>
-          <p class="text-xs font-bold text-brand-red uppercase tracking-wider mb-2" data-en="Owner & Founder" data-hi="ओनर और फाउंडर">Owner & Founder</p>
-          <p class="text-xs text-gray-300" data-en="Bringing the freshest and tastiest momos & Chinese street food to Chhaigaon Makhan."
-             data-hi="छैगांव माखन में सबसे ताज़ा और स्वादिष्ट मोमोज़ और चाइनीज़ फ़ास्ट फ़ूड लाने का संकल्प।">
-            Bringing the freshest and tastiest momos & Chinese street food to Chhaigaon Makhan.
-          </p>
-        </div>
-
-        <!-- Co-Owner Card -->
-        <div class="bg-zinc-900 rounded-2xl p-5 border-2 border-brand-yellow shadow-lg">
-          <img src="co-owner.jpg" alt="Pradeep Neeraj" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-brand-red mb-4 bg-zinc-800"
-               onerror="this.src='https://via.placeholder.com/150/111111/FFC72C?text=Pradeep+Neeraj'">
-          <h3 class="text-lg font-black text-brand-yellow" data-en="Pradeep Neeraj" data-hi="प्रदीप नीरज">Pradeep Neeraj</h3>
-          <p class="text-xs font-bold text-brand-red uppercase tracking-wider mb-2" data-en="Co-Owner" data-hi="को-ओनर">Co-Owner</p>
-          <p class="text-xs text-gray-300" data-en="Dedicated to hygiene, great service, and making every bite memorable."
-             data-hi="साफ-सफाई, बेहतरीन सर्विस और हर बाइट को यादगार बनाने के लिए समर्पित।">
-            Dedicated to hygiene, great service, and making every bite memorable.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Customer Reviews Section -->
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="text-center mb-8">
-      <h2 class="text-2xl sm:text-3xl font-black uppercase text-black" data-en="Customer Reviews" data-hi="कस्टमर रिव्यू">Customer Reviews</h2>
-      <p class="text-sm text-gray-600 mt-1" id="avgRatingText">⭐ 4.9 / 5 Based on customer love</p>
-    </div>
-
-    <div id="reviewsList" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"></div>
-
-    <!-- Add a Review Form -->
-    <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-brand-red max-w-xl mx-auto">
-      <h3 class="font-black text-lg mb-4" data-en="Write a Review" data-hi="अपना रिव्यू लिखें">Write a Review</h3>
-      <form onsubmit="submitReview(event)" class="space-y-3">
-        <input type="text" id="revName" required placeholder="Your Name / आपका नाम" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-        <select id="revStars" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-          <option value="5">⭐⭐⭐⭐⭐ (5/5 - Amazing!)</option>
-          <option value="4">⭐⭐⭐⭐ (4/5 - Very Good)</option>
-          <option value="3">⭐⭐⭐ (3/5 - Good)</option>
-          <option value="2">⭐⭐ (2/5 - Average)</option>
-          <option value="1">⭐ (1/5 - Needs Improvement)</option>
-        </select>
-        <textarea id="revText" required rows="3" placeholder="Tell us what you loved! / आपको क्या पसंद आया?" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"></textarea>
-        <button type="submit" class="w-full bg-brand-red text-white font-bold py-2.5 rounded-lg hover:bg-red-700 transition text-sm"
-                data-en="Submit Review" data-hi="रिव्यू सबमिट करें">Submit Review</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Location & Footer -->
-  <footer class="bg-brand-black text-white pt-10 pb-6 px-4 border-t-4 border-brand-yellow">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm mb-8">
-      <div>
-        <h4 class="font-black text-brand-yellow text-lg mb-2">CHATKORA</h4>
-        <p class="text-gray-400 text-xs">Chhaigaon Makhan, Madhya Pradesh</p>
-        <p class="text-gray-400 text-xs mt-1">Maps: R6GH+4PX Balkhand Sura, MP</p>
-        <p class="text-gray-400 text-xs mt-1">Hours: 11:00 AM - 11:00 PM (Daily)</p>
-      </div>
-      <div>
-        <h4 class="font-bold text-brand-yellow mb-2" data-en="Contact & Order" data-hi="संपर्क और ऑर्डर">Contact & Order</h4>
-        <p class="text-xs text-gray-300 mb-1">📞 <a href="tel:+919753039166" class="hover:text-brand-yellow">+91 97530 39166 (WhatsApp & UPI)</a></p>
-        <p class="text-xs text-gray-300 mb-1">📞 <a href="tel:+919685677446" class="hover:text-brand-yellow">+91 96856 77446</a></p>
-        <p class="text-xs text-gray-300">💳 UPI ID: <strong class="text-brand-yellow">9753039166@ybl</strong></p>
-      </div>
-      <div>
-        <h4 class="font-bold text-brand-yellow mb-2" data-en="Follow Us" data-hi="हमें फॉलो करें">Follow Us</h4>
-        <a href="https://www.instagram.com/chatkora_21?hvrq=bXY0czE4ZGVoemNu" target="_blank" class="inline-block bg-brand-red text-white font-bold text-xs px-4 py-2 rounded-full hover:bg-red-700 transition">
-          Instagram @chatkora_21
-        </a>
-      </div>
-    </div>
-    <p class="text-center text-gray-500 text-xs border-t border-zinc-800 pt-4">© 2026 CHATKORA. All rights reserved.</p>
-  </footer>
-
-  <!-- Cart Drawer Modal -->
-  <div id="cartModal" class="fixed inset-0 bg-black/70 z-50 hidden flex justify-end">
-    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-5 overflow-y-auto">
-      <div>
-        <div class="flex justify-between items-center border-b pb-3 mb-4">
-          <h3 class="font-black text-xl text-black" data-en="Your Order" data-hi="आपका ऑर्डर">Your Order</h3>
-          <button onclick="closeCart()" class="text-2xl font-bold text-gray-600">&times;</button>
-        </div>
-        <div id="cartItems" class="space-y-3 mb-4"></div>
-      </div>
-
-      <div class="border-t pt-4 space-y-3">
-        <div class="flex justify-between text-sm">
-          <span data-en="Subtotal" data-hi="कुल सामान">Subtotal</span>
-          <span id="cartSubtotal" class="font-bold">₹0</span>
-        </div>
-        <div class="flex justify-between text-sm text-green-700 font-bold">
-          <span data-en="Delivery Fee" data-hi="डिलीवरी चार्ज">Delivery Fee</span>
-          <span id="deliveryFeeText">₹0 (First Order FREE!)</span>
-        </div>
-        <div class="flex justify-between text-lg font-black border-t pt-2">
-          <span data-en="Total Payable" data-hi="कुल देय राशि">Total Payable</span>
-          <span id="cartTotal">₹0</span>
-        </div>
-
-        <input type="text" id="custName" placeholder="Your Name / आपका नाम" class="w-full border rounded-lg px-3 py-2 text-sm">
-        <input type="tel" id="custPhone" placeholder="Mobile Number / मोबाइल नंबर" class="w-full border rounded-lg px-3 py-2 text-sm">
-        <textarea id="custAddress" rows="2" placeholder="Delivery Address or Pickup / पता लिखें" class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
-
-        <div class="bg-yellow-50 border border-brand-yellow p-3 rounded-lg text-xs">
-          <p class="font-bold text-black mb-1">UPI Payment: <span class="text-brand-red">9753039166@ybl</span></p>
-          <button onclick="copyUPI()" class="bg-black text-brand-yellow px-3 py-1 rounded font-bold text-[11px]">Copy UPI ID</button>
-        </div>
-
-        <button onclick="placeWhatsAppOrder()" class="w-full bg-green-600 text-white font-black py-3 rounded-xl hover:bg-green-700 transition text-sm"
-                data-en="Order on WhatsApp (Min. ₹100)" data-hi="व्हाट्सएप पर ऑर्डर करें (न्यूनतम ₹100)">
-          Order on WhatsApp (Min. ₹100)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    let currentLang = 'en';
-    let cart = [];
-
-    const menuData = [
-      { id: 1, cat: 'momos', name_en: 'Veg Steamed Momos (8 pcs)', name_hi: 'वेज स्टीम्ड मोमोज़ (8 पीस)', price: 60 },
-      { id: 2, cat: 'momos', name_en: 'Veg Fried Momos (8 pcs)', name_hi: 'वेज फ्राइड मोमोज़ (8 पीस)', price: 70 },
-      { id: 3, cat: 'momos', name_en: 'Kurkure Momos (8 pcs)', name_hi: 'कुरकुरे मोमोज़ (8 पीस)', price: 100 },
-      { id: 4, cat: 'chinese', name_en: 'Veg Hakka Noodles', name_hi: 'वेज हक्का नूडल्स', price: 90 },
-      { id: 5, cat: 'chinese', name_en: 'Veg Manchurian (Dry/Gravy)', name_hi: 'वेज मंचूरियन (ड्राई/ग्रेवी)', price: 100 },
-      { id: 6, cat: 'chinese', name_en: 'Schezwan Fried Rice', name_hi: 'शेज़वान फ्राइड राइस', price: 100 },
-      { id: 7, cat: 'fastfood', name_en: 'Crispy Chilli Potato', name_hi: 'क्रिस्पी चिली पोटैटो', price: 90 },
-      { id: 8, cat: 'fastfood', name_en: 'Veg Burger', name_hi: 'वेज बर्गर', price: 50 },
-      { id: 9, cat: 'combo', name_en: 'Chatkora Special Combo', name_hi: 'चाटकोरा स्पेशल कॉम्बो', price: 160 }
-    ];
-
-    const defaultReviews = [
-      { name: 'Rahul Verma', stars: 5, text: 'Best Kurkure Momos in Chhaigaon Makhan! Chutney is super tasty.' },
-      { name: 'Sneha Patel', stars: 5, text: 'Got free delivery on my first order. Hot noodles and quick service!' }
-    ];
-
-    function renderMenu(filter = 'all') {
-      const grid = document.getElementById('menuGrid');
-      grid.innerHTML = '';
-      const items = filter === 'all' ? menuData : menuData.filter(i => i.cat === filter);
-      items.forEach(item => {
-        const title = currentLang === 'en' ? item.name_en : item.name_hi;
-        const btnText = currentLang === 'en' ? '+ Add' : '+ जोड़ें';
-        grid.innerHTML += `
-          <div class="bg-white rounded-xl p-4 shadow border border-gray-200 flex justify-between items-center">
-            <div>
-              <h4 class="font-bold text-sm sm:text-base text-black">${title}</h4>
-              <p class="text-brand-red font-black text-base mt-1">₹${item.price}</p>
-            </div>
-            <button onclick="addToCart(${item.id})" class="bg-brand-yellow text-black font-extrabold text-xs px-4 py-2 rounded-full hover:bg-yellow-300 transition shadow">
-              ${btnText}
-            </button>
-          </div>
-        `;
-      });
-    }
-
-    function filterMenu(cat) {
-      document.querySelectorAll('.cat-btn').forEach(b => {
-        b.classList.remove('bg-brand-black', 'text-brand-yellow');
-        b.classList.add('bg-white', 'text-black', 'border', 'border-gray-300');
-      });
-      event.target.classList.add('bg-brand-black', 'text-brand-yellow');
-      event.target.classList.remove('bg-white', 'text-black', 'border', 'border-gray-300');
-      renderMenu(cat);
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'hi' : 'en';
-      document.querySelectorAll('[data-en]').forEach(el => {
-        el.innerText = el.getAttribute(`data-${currentLang}`);
-      });
-      renderMenu('all');
-    }
-
-    function addToCart(id) {
-      const item = menuData.find(i => i.id === id);
-      const existing = cart.find(c => c.id === id);
-      if (existing) existing.qty++;
-      else cart.push({ ...item, qty: 1 });
-      updateCartUI();
-    }
-
-    function updateQty(id, delta) {
-      const idx = cart.findIndex(c => c.id === id);
-      if (idx > -1) {
-        cart[idx].qty += delta;
-        if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const count = cart.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById('cartCount').innerText = count;
-      const itemsDiv = document.getElementById('cartItems');
-      itemsDiv.innerHTML = '';
-      let subtotal = 0;
-
-      if (cart.length === 0) {
-        itemsDiv.innerHTML = `<p class="text-sm text-gray-500 text-center py-6">${currentLang === 'en' ? 'Your cart is empty.' : 'आपका कार्ट खाली है।'}</p>`;
-      } else {
-        cart.forEach(item => {
-          subtotal += item.price * item.qty;
-          const title = currentLang === 'en' ? item.name_en : item.name_hi;
-          itemsDiv.innerHTML += `
-            <div class="flex justify-between items-center bg-gray-50 p-2.5 rounded-lg">
-              <div>
-                <p class="font-bold text-xs sm:text-sm">
+<body>
+<nav>Chatkora<span><a href="#show">Menu</a><a href="#about">About</a><a href="#order">Order</a></span></nav>
+<section id="show"><div id="big" aria-hidden="true"></div>
+<div class="txt"><small>Chinese • Momos • Fast Food</small><h1 id="title"></h1><p id="line"></p><button id="see">Items dekho</button></div>
+<div class="plate"><div id="tilt"><img id="hero" alt=""></div><div id="bits"></div></div>
+<div class="price"><b id="price0"></b><p id="from"></p><a class="btn" href="#order">Order karo</a></div>
+<div class="bar"><div class="count"><b id="num"></b><span><i id="prog"></i></span><button id="play" aria-label="Slideshow roko">❚❚</button></div>
+<div id="dots"></div><div class="nav2"><button id="l" aria-label="Pichla">‹</button><button id="r" aria-label="Agla">›</button></div></div></section>
+<div class="intro"><div id="tape"></div></div>
+<h2 style="margin-top:50px">Sabke favourite</h2><div class="belt"><div id="row"></div></div>
+<section><h2>Humari team</h2><div class="people">
+<figure><img src="pradeep.jpg" alt="Pradeep Neeraj"><figcaption>Pradeep Neeraj<small>Owner</small></figcaption></figure>
+<figure><img src="karan.jpg" alt="Karan Dhakse"><figcaption>Karan Dhakse<small>Co-owner</small></figcaption></figure>
+</div></section>
+<section class="info" id="about"><h2>Humare baare me</h2><p>Chatkora me milta hai Chinese, momos aur fast food: Manchurian, noodles, rice, paneer, fries, Maggi aur patties. Full aur Half plate ke option bhi hain. Har bite mein maza!</p></section>
+<section class="info" id="order"><h2>Order karo</h2><p>Menu se item cart me daalo, ya seedha humse baat karo.</p><p><a class="btn" href="https://wa.me/919685677446" target="_blank" rel="noopener">WhatsApp 9685677446</a> <a class="btn" href="tel:+919685677446">Call karo</a> <a class="btn" href="https://instagram.com/chatkora_21" target="_blank" rel="noopener">Instagram @chatkora_21</a></p><h3>Humara pata</h3><p>Chhaigaon Makhan, Balkhad Sura, Madhya Pradesh 450771</p><p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Chhaigaon+Makhan+Madhya+Pradesh+450771" target="_blank" rel="noopener">Map par dekho</a></p></section>
+<footer>Good food, good mood</footer>
+<div id="stage" hidden role="dialog" aria-modal="true" aria-label="Menu items"><button id="back">Wapas</button><h2 id="cat"></h2>
+<div id="grid"></div><div id="detail" hidden><img id="dish" alt=""><h2 id="name" style="margin:0"></h2><div id="price"></div><div id="buy"></div>
+<p class="arrows"><button id="prev">Pichla</button><button id="next">Agla</button></p></div></div>
+<script src="art.js"></script>
+<script>
+const M=[
+['momos','Momos','#a85a12','🥟🌶️🧄🥬',[['Veg Steam Momos',60],['Veg Fry Momos',70],['Paneer Momos',80],['Cheese Corn Momos',80]]],
+['manchurian','Manchurian','#9e1016','🌶️🧅🫑🧄',[['Dry Manchurian',70,50],['Gravy Manchurian',70,50],['Semi Manchurian',70,50]]],
+['noodles','Noodles','#8a3d0b','🌶️🥕🫑🥢',[['Veg Noodles',70,50],['Hakka Noodles',70,50],['Schezwan Noodles',70,50],['Garlic Noodles',70,50],['Singapore Noodles',80,50],['Noodles Mix Manchurian',80,60]]],
+['rice','Rice','#3f6b1f','🥕🌽🫛🌿',[['Fried Rice',70,50],['Paneer Rice',100],['Schezwan Rice',70,50],['Rice Mix Manchurian',80,50]]],
+['paneer','Paneer & Potato','#a3210f','🌶️🫑🧅🌿',[['Chilly Paneer',120],['Dry Chilly Paneer',120],['Paneer 65',140],['Honey Chilly Potato',90],['Crispy Chilly Potato',100]]],
+['fries','Fries','#9a6a00','🍟🧂🌶️🍅',[['Salted Fries',70,50],['Peri Peri Fries',70,50],['Masala Fries',70,50]]],
+['maggi','Maggi','#8d5200','🌽🧀🌶️🫛',[['Masala Maggi',30],['Cheese Corn Maggi',50],['Veg Maggi',40],['Punjabi Tadka Maggi',60],['Peri Peri Maggi',35]]],
+['patty','Patties','#7a4310','🌿🌶️🧀🧅',[['Masala Patties',30],['Paneer Patties',40],['Cheese Patties',35]]]
+];
+const $=id=>document.getElementById(id),slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const rate=(f,h)=>h?`Full ₹${f}, Half ₹${h}`:`₹${f}`;
+function pic(el,cat,t){el.onerror=()=>{el.onerror=null;el.src=art(cat,t)};el.src='photos/'+slug(t)+'.jpg'}
+let c=M[0],n=0,s=0,auto;
+const LINE={momos:['Garma garam momos.','Steam ya fry, lal chutney ke saath.'],manchurian:['Teekha manchurian.','Dry, Gravy ya Semi, jaisa mann ho.'],noodles:['Noodles ka maza.','Veg se Singapore tak, chhe tarah ke.'],rice:['Fried rice, full swad.','Schezwan, Paneer ya Manchurian ke saath.'],paneer:['Paneer ka tadka.','Chilly, 65 aur chatpate aloo.'],fries:['Kurkure fries.','Salted, Peri Peri ya Masala.'],maggi:['Maggi time.','Masala se Punjabi Tadka tak.'],patty:['Garam patties.','Masala, Paneer ya Cheese.']};
+function cut(el,m){el.onerror=()=>{el.onerror=null;el.src=art(m[0],m[4][0][0])};el.src='cut/'+m[0]+'.webp'}
+M.forEach((m,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',m[1]);b.innerHTML='<img alt="">';cut(b.firstChild,m);b.onclick=()=>{stop();spot(i)};$('dots').append(b)});
+function spot(i){s=(i+M.length)%M.length;const m=M[s];$('show').style.setProperty('--c',m[2]);$('big').textContent=m[0]==='paneer'?'Paneer':m[1];$('title').textContent=LINE[m[0]][0];$('line').textContent=LINE[m[0]][1];
+$('price0').textContent='₹'+Math.min(...m[4].map(x=>x[2]||x[1]));$('from').textContent=`se shuru, ${m[4].length} items`;
+$('num').textContent=`0${s+1} / 0${M.length}`;const pr=$('prog');pr.style.animationName='none';void pr.offsetWidth;pr.style.animationName='';
+const im=$('hero');cut(im,m);im.alt=m[1];im.classList.remove('in');void im.offsetWidth;im.classList.add('in');
+const e=[...new Intl.Segmenter().segment(m[3])].map(x=>x.segment);
+$('bits').innerHTML=[[0,10],[90,8],[-2,70],[92,66],[18,-2],[76,88]].map((p,j)=>`<i aria-hidden="true" style="left:${p[0]}%;top:${p[1]}%;animation-delay:-${j*.6}s">${e[j%e.length]}</i>`).join('');
+[...$('dots').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===s))}
+const stop=()=>{clearInterval(auto);auto=0;$('prog').style.animationPlayState='paused';$('play').textContent='▶';$('play').setAttribute('aria-label','Slideshow chalao')};
+const go=()=>{auto=setInterval(()=>spot(s+1),4500);$('prog').style.animationPlayState='';$('play').textContent='❚❚';$('play').setAttribute('aria-label','Slideshow roko');spot(s)};
+$('play').onclick=()=>auto?stop():go();
+const tilt=(px,py)=>{$('tilt').style.setProperty('--ry',(px/innerWidth-.5)*28+'deg');$('tilt').style.setProperty('--rx',(.5-py/innerHeight)*18+'deg')};
+$('show').addEventListener('pointermove',e=>tilt(e.clientX,e.clientY));
+function list(){$('detail').hidden=true;$('grid').hidden=false;$('stage').scrollTop=0}
+function open_(m){stop();c=m;$('stage').hidden=false;document.body.style.overflow='hidden';$('stage').style.setProperty('--c',m[2]);$('cat').textContent=m[1];$('grid').innerHTML='';
+m[4].forEach(([t,f,h],i)=>{const b=document.createElement('button');b.innerHTML=`<img alt="">${t}<b>${rate(f,h)}</b>`;b.style.animationDelay=i*.08+'s';pic(b.firstChild,m[0],t);b.onclick=()=>show(i);$('grid').append(b)});list()}
+function show(i){const L=c[4];n=(i+L.length)%L.length;const[t,f,h]=L[n];$('grid').hidden=true;$('detail').hidden=false;$('stage').scrollTop=0;
+$('name').textContent=t;$('price').textContent=rate(f,h);$('dish').alt=t;pic($('dish'),c[0],t);$('buy').innerHTML='';
+(h?['Full','Half']:['']).forEach(z=>{const b=document.createElement('button');b.textContent=(z?z+' ':'')+'Cart me daalo';b.onclick=()=>{addCart(z?`${t} (${z})`:t,z==='Half'?h:f);b.textContent='Jud gaya ✓'};$('buy').append(b)})}
+function shut(){$('stage').hidden=true;document.body.style.overflow=''}
+const back=()=>$('detail').hidden?shut():list();
+$('back').onclick=back;$('prev').onclick=()=>show(n-1);$('next').onclick=()=>show(n+1);
+$('see').onclick=()=>open_(M[s]);$('l').onclick=()=>{stop();spot(s-1)};$('r').onclick=()=>{stop();spot(s+1)};
+let x,y;$('show').addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+$('show').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(!e.target.closest('#dots')&&Math.abs(d)>60&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-y)){stop();spot(s+(d<0?1:-1))}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stage').hidden)back()});
+const fav=[[0,0],[2,5],[3,0],[4,2],[6,1],[0,3],[3,3],[5,1],[2,2],[4,0]];
+[0,1].forEach(k=>fav.forEach(([a,b])=>{const m=M[a],t=m[4][b][0],e=document.createElement('button');e.innerHTML=`<img alt="" loading="lazy">${t}`;pic(e.firstChild,m[0],t);e.onclick=()=>{open_(m);show(b)};if(k){e.tabIndex=-1;e.setAttribute('aria-hidden','true')}$('row').append(e)}));
+$('tape').textContent='Har bite mein maza ✦ Momos ✦ Manchurian ✦ Noodles ✦ Maggi ✦ '.repeat(6);
+go();
+const r=M.find(m=>'#'+m[0]===location.hash);if(r)open_(r);
+</script>
+<script src="order.js"></script>
+<script src="offers.js"></script>
+</body>
+</html>
