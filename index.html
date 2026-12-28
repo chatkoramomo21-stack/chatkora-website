@@ -1,275 +1,320 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHATKORA — Unleash Your Cravings | Chinese • Momos • Fast Food</title>
-  <meta name="description" content="Order fresh Manchurian, Noodles, Fried Rice, Paneer Specials, Momos, Fries, Maggi & Bread Samosa from CHATKORA." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0b0b0c;
-      --card: #141416;
-      --accent-red: #8b1e1e;
-      --accent-orange: #ea580c;
-      --gold: #d4af37;
-      --cream: #faf6f0;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--cream);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-    }
-    .font-display { font-family: 'Cinzel', serif; }
-    .glass {
-      background: rgba(20, 20, 22, 0.78);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.16);
-    }
-    .gold-gradient {
-      background: linear-gradient(135deg, #f5e6b3 0%, #d4af37 45%, #ea580c 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
-</head>
-<body class="pb-24 md:pb-0">
-
-  <!-- NAVBAR -->
-  <header class="fixed top-0 inset-x-0 z-50 glass border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-2">
-        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#8b1e1e] to-[#ea580c] flex items-center justify-center font-display font-bold text-white shadow-lg">C</span>
-        <div>
-          <span class="font-display font-bold tracking-widest text-lg text-[#faf6f0]">CHATKORA</span>
-          <span class="block text-[10px] tracking-[0.2em] text-[#d4af37] -mt-1">UNLEASH YOUR CRAVINGS</span>
-        </div>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm text-[#faf6f0]/80">
-        <a href="#home" class="hover:text-[#d4af37] transition">Home</a>
-        <a href="#menu" class="hover:text-[#d4af37] transition">Menu</a>
-        <a href="#about" class="hover:text-[#d4af37] transition">About</a>
-        <a href="#contact" class="hover:text-[#d4af37] transition">Contact</a>
-        <a href="https://www.instagram.com/chatkora_21?gwpx=bXY0czE4ZGVoemNu" target="_blank" rel="noopener noreferrer" class="text-[#ea580c] hover:underline">@chatkora_21</a>
-      </nav>
-      <button onclick="openCart()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#8b1e1e] to-[#ea580c] text-white text-sm font-semibold shadow-lg hover:brightness-110 transition">
-        <span>Cart</span>
-        <span id="nav-cart-count" class="bg-black/40 px-2 py-0.5 rounded-full text-xs">0</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- 3D CINEMATIC HERO -->
-  <section id="home" class="relative min-h-screen pt-16 flex flex-col lg:flex-row items-center overflow-hidden bg-[radial-gradient(circle_at_70%_40%,rgba(139,30,30,0.28),transparent_55%),radial-gradient(circle_at_20%_80%,rgba(234,88,12,0.14),transparent_45%)]">
-    <div class="relative z-10 max-w-2xl px-6 lg:pl-16 py-12 lg:py-0 text-center lg:text-left">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d4af37]/30 bg-white/5 text-xs tracking-widest uppercase text-[#d4af37] mb-5">
-        Interactive 3D Food Experience
-      </div>
-      <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-tight tracking-wide">
-        <span class="gold-gradient">CHATKORA</span><br />
-        <span class="text-[#faf6f0] text-2xl sm:text-4xl font-semibold tracking-wider">Har Bite Mein Maza!</span>
-      </h1>
-      <p class="mt-4 text-[#faf6f0]/75 text-sm sm:text-base max-w-lg mx-auto lg:mx-0">
-        Chinese • Momos • Fast Food — handcrafted hot in a dark-luxury kitchen. Drag the 3D bowl to rotate 360° or switch signature dishes below.
-      </p>
-      <div class="mt-7 flex flex-wrap gap-3 justify-center lg:justify-start">
-        <a href="#menu" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#8b1e1e] to-[#ea580c] text-white font-semibold shadow-xl hover:scale-[1.02] transition">Explore Menu</a>
-        <a href="https://wa.me/919685677446?text=Hi%20CHATKORA!%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-[#d4af37]/50 text-[#faf6f0] font-semibold hover:bg-white/5 transition">Order on WhatsApp</a>
-      </div>
-      <!-- 3D Dish Switcher -->
-      <div class="mt-8 flex flex-wrap gap-2 justify-center lg:justify-start">
-        <button onclick="switchDish('noodles')" id="btn-noodles" class="dish-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-[#d4af37] bg-[#d4af37] text-black transition">3D Noodles Bowl</button>
-        <button onclick="switchDish('momos')" id="btn-momos" class="dish-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-white/20 bg-white/5 text-[#faf6f0] hover:border-[#d4af37] transition">3D Steamed Momos</button>
-        <button onclick="switchDish('manchurian')" id="btn-manchurian" class="dish-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-white/20 bg-white/5 text-[#faf6f0] hover:border-[#d4af37] transition">3D Manchurian</button>
-      </div>
-    </div>
-
-    <!-- Three.js Canvas Container -->
-    <div id="hero-3d-wrap" class="relative w-full lg:w-1/2 h-[380px] sm:h-[480px] lg:h-[620px] cursor-grab active:cursor-grabbing">
-      <div class="absolute bottom-4 right-4 z-10 text-[11px] text-[#faf6f0]/50 bg-black/50 px-3 py-1 rounded-full pointer-events-none">
-        Drag to rotate 360°
-      </div>
-    </div>
-  </section>
-
-  <!-- MENU SECTION -->
-  <section id="menu" class="max-w-7xl mx-auto px-4 py-16">
-    <div class="text-center mb-10">
-      <p class="text-[#d4af37] text-xs tracking-[0.25em] uppercase mb-2">Freshly Prepared</p>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold">Our Full Menu</h2>
-      <p class="text-sm text-[#faf6f0]/60 mt-2">Choose Half or Full plate where available and add straight to your WhatsApp order.</p>
-    </div>
-
-    <!-- Category Tabs -->
-    <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-8 justify-start md:justify-center"></div>
-
-    <!-- Menu Grid -->
-    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </section>
-
-  <!-- ABOUT SECTION -->
-  <section id="about" class="max-w-5xl mx-auto px-4 py-14">
-    <div class="glass rounded-3xl p-8 sm:p-12 text-center">
-      <p class="text-[#d4af37] text-xs tracking-[0.25em] uppercase mb-2">Our Story</p>
-      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Why CHATKORA?</h2>
-      <p class="text-[#faf6f0]/75 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-        At CHATKORA, every wok toss, steamed momo, and crispy fry is made fresh to order with bold Indo-Chinese spices and rich sauces. Whether you are craving fiery Schezwan noodles, cheesy corn Maggi, or piping hot Manchurian, we bring the flavor straight to your table.
-      </p>
-    </div>
-  </section>
-
-  <!-- CONTACT & PAYMENT SECTION -->
-  <section id="contact" class="max-w-7xl mx-auto px-4 py-14">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="glass rounded-3xl p-7">
-        <h3 class="font-display text-xl font-bold mb-3 text-[#d4af37]">Contact & Ordering</h3>
-        <p class="text-sm text-[#faf6f0]/75 mb-5">Order directly via WhatsApp for quick confirmation and fresh preparation.</p>
-        <div class="space-y-3 text-sm">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2">
-            <span class="text-[#faf6f0]/60">WhatsApp</span>
-            <a href="https://wa.me/919685677446" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ea580c] hover:underline">+91 96856 77446</a>
-          </div>
-          <div class="flex items-center justify-between border-b border-white/10 pb-2">
-            <span class="text-[#faf6f0]/60">Instagram</span>
-            <a href="https://www.instagram.com/chatkora_21?gwpx=bXY0czE4ZGVoemNu" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#d4af37] hover:underline">@chatkora_21</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass rounded-3xl p-7">
-        <h3 class="font-display text-xl font-bold mb-3 text-[#d4af37]">UPI Payment Info</h3>
-        <p class="text-sm text-[#faf6f0]/75 mb-4">Pay easily via any UPI app and share the payment screenshot on WhatsApp with your order.</p>
-        <div class="bg-black/40 border border-[#d4af37]/25 rounded-2xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-xs text-[#faf6f0]/50">UPI ID</div>
-            <div id="upi-text" class="font-semibold text-[#faf6f0] tracking-wide">9691897740@sbi</div>
-            <div class="text-xs text-[#faf6f0]/60 mt-1">Pradeep Neeraj • SBI (9823)</div>
-          </div>
-          <button onclick="copyUPI()" id="copy-upi-btn" class="px-3 py-1.5 rounded-lg bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#d4af37] text-xs font-semibold hover:bg-[#d4af37]/25 transition">Copy</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-white/10 py-8 text-center text-xs text-[#faf6f0]/50 px-4">
-    <p class="font-display text-[#d4af37] tracking-widest text-sm mb-1">CHATKORA</p>
-    <p>© 2026 CHATKORA — Unleash Your Cravings. All rights reserved.</p>
-  </footer>
-
-  <!-- MOBILE STICKY CART BAR -->
-  <div id="sticky-cart-bar" class="fixed bottom-3 inset-x-3 z-40 hidden md:hidden">
-    <button onclick="openCart()" class="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-[#8b1e1e] to-[#ea580c] text-white font-semibold shadow-2xl flex items-center justify-between">
-      <span id="sticky-cart-count">0 Items</span>
-      <span id="sticky-cart-total">₹0 • View Cart →</span>
-    </button>
-  </div>
-
-  <!-- CART & CHECKOUT DRAWER -->
-  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
-    <div onclick="closeCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#111113] border-l border-white/10 flex flex-col">
-      <div class="p-5 border-b border-white/10 flex items-center justify-between">
-        <h3 class="font-display text-lg font-bold text-[#d4af37]">Your Order</h3>
-        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white">✕</button>
-      </div>
-
-      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-
-      <div class="p-5 border-t border-white/10 bg-[#0d0d0f] space-y-3">
-        <div class="flex justify-between text-sm">
-          <span class="text-[#faf6f0]/70">Total Amount</span>
-          <span id="cart-total" class="font-bold text-lg text-[#d4af37]">₹0</span>
-        </div>
-
-        <input id="cust-name" type="text" placeholder="Your Name" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm outline-none focus:border-[#d4af37]" />
-        <input id="cust-phone" type="tel" placeholder="Mobile Number" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm outline-none focus:border-[#d4af37]" />
-        <input id="cust-address" type="text" placeholder="Delivery Address / Pickup" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm outline-none focus:border-[#d4af37]" />
-
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="payWithUPI()" class="py-2.5 px-3 rounded-xl border border-[#d4af37]/50 text-[#d4af37] text-xs font-semibold hover:bg-[#d4af37]/10 transition">Pay via UPI App</button>
-          <button onclick="checkoutWhatsApp()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#16a34a] to-[#15803d] text-white text-xs font-semibold hover:brightness-110 transition">Order on WhatsApp</button>
-        </div>
-        <p class="text-[11px] text-[#faf6f0]/50 text-center">If paying via UPI (9691897740@sbi), please send the screenshot on WhatsApp (+91 96856 77446).</p>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ==============================
-    // 1. MENU DATA (22 UPLOADED IMAGES + REVISED PRICES)
-    // ==============================
-    const WHATSAPP_NUMBER = "919685677446";
-    const UPI_ID = "9691897740@sbi";
-    const PAYEE_NAME = "Pradeep Neeraj";
-
-    const MENU_ITEMS = [
-      // Manchurian
-      { id: 1, category: "Manchurian", name: "Dry Manchurian", halfPrice: 60, fullPrice: 90, image: "./images/1000633518.png", desc: "Crispy veg balls tossed in bold soy-garlic dry masala with sesame & peppers." },
-      { id: 2, category: "Manchurian", name: "Gravy Manchurian", halfPrice: 60, fullPrice: 90, image: "./images/1000633520.png", desc: "Soft veg Manchurian simmered in rich dark aromatic Chinese gravy." },
-      { id: 3, category: "Manchurian", name: "Semi Manchurian", halfPrice: 60, fullPrice: 90, image: "./images/1000633523.png", desc: "The perfect balance of glossy thick sauce, crunchy bell peppers & spice." },
-
-      // Noodles
-      { id: 4, category: "Noodles", name: "Veg Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633402.png", desc: "Wok-tossed noodles with crunchy cabbage, carrot, capsicum & soy." },
-      { id: 5, category: "Noodles", name: "Hakka Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633402.png", desc: "Classic smoky street-style Hakka noodles finished with spring onions." },
-      { id: 6, category: "Noodles", name: "Schezwan Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633404.png", desc: "Fiery red chilli-garlic Schezwan tossed noodles for spice lovers." },
-      { id: 7, category: "Noodles", name: "Garlic Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633402.png", desc: "Aromatic golden burnt-garlic noodles tossed over high flame." },
-      { id: 8, category: "Noodles", name: "Singapore Noodles", halfPrice: 60, fullPrice: 100, image: "./images/1000633409.png", desc: "Thin golden noodles tossed with sprouts, bell peppers & sesame seeds." },
-      { id: 9, category: "Noodles", name: "Noodles Mix Manchurian", halfPrice: 70, fullPrice: 100, image: "./images/1000633410.png", desc: "Signature wok noodles topped with glazed crispy Manchurian balls." },
-
-      // Rice
-      { id: 10, category: "Rice", name: "Fried Rice", halfPrice: 60, fullPrice: 90, image: "./images/1000633414.png", desc: "Fluffy long-grain rice stir-fried with veggies & light soy seasoning." },
-      { id: 11, category: "Rice", name: "Paneer Rice", halfPrice: null, fullPrice: 120, image: "./images/1000633413.png", desc: "Golden seared paneer cubes tossed with aromatic veggie fried rice." },
-      { id: 12, category: "Rice", name: "Schezwan Rice", halfPrice: 60, fullPrice: 90, image: "./images/1000633412.png", desc: "Spicy red Schezwan fried rice loaded with peas, carrots & scallions." },
-      { id: 13, category: "Rice", name: "Rice Mix Manchurian", halfPrice: 60, fullPrice: 100, image: "./images/1000633414.png", desc: "Hot fried rice crowned with juicy Manchurian balls in dark glaze." },
-
-      // Paneer
-      { id: 14, category: "Paneer", name: "Chilly Paneer", price: 140, image: "./images/1000633420.png", desc: "Cottage cheese cubes tossed with capsicum, onion & spicy chilli sauce." },
-      { id: 15, category: "Paneer", name: "Dry Chilly Paneer", price: 140, image: "./images/1000633420.png", desc: "Crispy golden paneer bites coated in smoky dry chilli-garlic glaze." },
-      { id: 16, category: "Paneer", name: "Paneer 65", price: 160, image: "./images/1000633420.png", desc: "Fiery South-Indian-inspired spiced crispy paneer starter." },
-      { id: 17, category: "Paneer", name: "Honey Chilly Potato", price: 110, image: "./images/1000633427.png", desc: "Crispy potato fingers glazed in sweet honey & red chilli crunch." },
-      { id: 18, category: "Paneer", name: "Crispy Chilly Potato", price: 120, image: "./images/1000633427.png", desc: "Double-fried crispy potato strips tossed in tangy spicy sauce." },
-
-      // Momos
-      { id: 19, category: "Momos", name: "Veg Steam Momos", fullPrice: 80, image: "./images/1000634255.jpg", desc: "Soft pleated steamed dumplings served with fiery red chutney." },
-      { id: 20, category: "Momos", name: "Veg Fry Momos", fullPrice: 90, image: "./images/1000633422.png", desc: "Golden crispy fried momos garnished with scallions & spicy dip." },
-      { id: 21, category: "Momos", name: "Paneer Momos", fullPrice: 100, image: "./images/1000634255.jpg", desc: "Steamed dumplings stuffed with spiced fresh paneer filling." },
-      { id: 22, category: "Momos", name: "Cheese Corn Momos", fullPrice: 100, image: "./images/1000633423.png", desc: "Steaming momos oozing with melted cheese and sweet corn." },
-
-      // Fries
-      { id: 23, category: "Fries", name: "Salted Fries", halfPrice: 60, fullPrice: 90, image: "./images/1000634257.jpg", desc: "Classic golden salted potato fries served with rich tomato ketchup." },
-      { id: 24, category: "Fries", name: "Peri Peri Fries", halfPrice: 60, fullPrice: 90, image: "./images/1000633427.png", desc: "Crispy skin-on fries dusted with bold peri-peri seasoning." },
-      { id: 25, category: "Fries", name: "Masala Fries", halfPrice: 60, fullPrice: 90, image: "./images/1000634257.jpg", desc: "Crunchy fries tossed in CHATKORA signature desi masala blend." },
-
-      // Maggi
-      { id: 26, category: "Maggi", name: "Maggi Masala", price: 50, image: "./images/1000633433.png", desc: "Comforting hot masala Maggi finished with fresh herbs." },
-      { id: 27, category: "Maggi", name: "Cheese Corn Maggi", price: 70, image: "./images/1000633431.png", desc: "Creamy melted cheese Maggi loaded with sweet corn & veggies." },
-      { id: 28, category: "Maggi", name: "Veg Maggi", price: 60, image: "./images/1000633433.png", desc: "Masala Maggi packed with crunchy carrots, peas & capsicum." },
-      { id: 29, category: "Maggi", name: "Punjabi Tadka Maggi", price: 80, image: "./images/1000633433.png", desc: "Desi tadka Maggi tempered with whole red chillies & spices." },
-      { id: 30, category: "Maggi", name: "Peri Peri Maggi", price: 55, image: "./images/1000633434.png", desc: "Zesty peri-peri spiced Maggi finished with a hint of fresh lime." },
-
-      // Bread Samosa
-      { id: 31, category: "Bread Samosa", name: "Masala Bread Samosa", price: 50, image: "./images/1000633638.png", desc: "Crispy flaky pastry stuffed with spiced potato & green peas." },
-      { id: 32, category: "Bread Samosa", name: "Paneer Bread Samosa", price: 60, image: "./images/1000633638.png", desc: "Golden crispy puff filled with savory masala paneer." },
-      { id: 33, category: "Bread Samosa", name: "Cheese Bread Samosa", price: 55, image: "./images/1000633638.png", desc: "Hot flaky puff layered with gooey melted cheese & herbs." }
-    ];
-
-    const CATEGORIES = ["All", "Manchurian", "Noodles", "Rice", "Paneer", "Momos", "Fries", "Maggi", "Bread Samosa"];
-    let activeCategory = "All";
-    let selectedSizes = {};
-    let cart = [];
-
     function renderCategories() {
       const container = document.getElementById("category-tabs");
       container.innerHTML = CATEGORIES.map(cat => `
         <button onclick="setCategory('${cat}')"
           class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition ${
-            activeCategory 
+            activeCategory === cat
+              ? 'bg-[#d4af37] text-black border-[#d4af37]'
+              : 'bg-white/5 text-[#faf6f0]/80 border-white/15 hover:border-[#d4af37]/50'
+          }">${cat}</button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function selectSize(id, size) {
+      selectedSizes[id] = size;
+      renderMenu();
+    }
+
+    function getItemPrice(item) {
+      if (item.price !== undefined) return { label: "Regular", price: item.price };
+      const chosen = selectedSizes[item.id] || (item.fullPrice ? "Full" : "Half");
+      if (chosen === "Half" && item.halfPrice) return { label: "Half", price: item.halfPrice };
+      return { label: "Full", price: item.fullPrice };
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      const items = activeCategory === "All" ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeCategory);
+
+      grid.innerHTML = items.map(item => {
+        const current = getItemPrice(item);
+        const hasVariants = item.halfPrice && item.fullPrice;
+        return `
+          <div class="glass rounded-2xl overflow-hidden flex flex-col hover:border-[#d4af37]/50 transition group">
+            <div class="relative aspect-[4/3] overflow-hidden bg-black/50">
+              <img src="${item.image}" alt="${item.name}" loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="hidden w-full h-full flex items-center justify-center bg-[#18181b] text-[#d4af37] text-xs font-semibold tracking-widest">
+                CHATKORA
+              </div>
+              <span class="absolute top-3 left-3 w-5 h-5 rounded bg-black/70 border border-green-500 flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-black/70 text-[10px] tracking-wider uppercase text-[#d4af37]">${item.category}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-semibold text-base text-[#faf6f0]">${item.name}</h3>
+                <span class="font-bold text-[#d4af37] text-base">₹${current.price}</span>
+              </div>
+              <p class="text-xs text-[#faf6f0]/60 mt-1.5 flex-1">${item.desc}</p>
+
+              ${hasVariants ? `
+                <div class="flex gap-2 mt-3">
+                  <button onclick="selectSize(${item.id}, 'Half')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border transition ${current.label === 'Half' ? 'bg-[#d4af37] text-black border-[#d4af37]' : 'border-white/15 bg-white/5 text-[#faf6f0]/80'}">Half ₹${item.halfPrice}</button>
+                  <button onclick="selectSize(${item.id}, 'Full')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border transition ${current.label === 'Full' ? 'bg-[#d4af37] text-black border-[#d4af37]' : 'border-white/15 bg-white/5 text-[#faf6f0]/80'}">Full ₹${item.fullPrice}</button>
+                </div>
+              ` : ''}
+
+              <button onclick="addToCart(${item.id})" class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-[#8b1e1e] to-[#ea580c] text-white text-xs font-semibold hover:brightness-110 transition">
+                + Add to Cart
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      const { label, price } = getItemPrice(item);
+      const key = `${id}-${label}`;
+      const existing = cart.find(c => c.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, id, name: item.name, size: label, price, qty: 1 });
+      updateCartUI();
+    }
+
+    function changeQty(key, delta) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = getCartTotal();
+      document.getElementById("nav-cart-count").innerText = count;
+      document.getElementById("cart-total").innerText = `₹${total}`;
+
+      const sticky = document.getElementById("sticky-cart-bar");
+      if (count > 0) {
+        sticky.classList.remove("hidden");
+        document.getElementById("sticky-cart-count").innerText = `${count} Item${count > 1 ? 's' : ''}`;
+        document.getElementById("sticky-cart-total").innerText = `₹${total} • View Cart →`;
+      } else {
+        sticky.classList.add("hidden");
+      }
+
+      const list = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="text-center text-[#faf6f0]/50 text-sm py-12">Your cart is empty. Add something delicious!</div>`;
+        return;
+      }
+      list.innerHTML = cart.map(item => `
+        <div class="glass rounded-xl p-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-semibold">${item.name}</div>
+            <div class="text-xs text-[#d4af37]">${item.size} • ₹${item.price}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty('${item.key}', -1)" class="w-7 h-7 rounded-lg bg-white/10 text-sm font-bold">-</button>
+            <span class="w-5 text-center text-sm font-semibold">${item.qty}</span>
+            <button onclick="changeQty('${item.key}', 1)" class="w-7 h-7 rounded-lg bg-white/10 text-sm font-bold">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCart() { document.getElementById("cart-modal").classList.remove("hidden"); }
+    function closeCart() { document.getElementById("cart-modal").classList.add("hidden"); }
+
+    function copyUPI() {
+      navigator.clipboard.writeText(UPI_ID);
+      const btn = document.getElementById("copy-upi-btn");
+      btn.innerText = "Copied!";
+      setTimeout(() => btn.innerText = "Copy", 1800);
+    }
+
+    function payWithUPI() {
+      const total = getCartTotal();
+      if (total <= 0) return alert("Pehle cart mein koi item add karein.");
+      window.location.href = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${total}&cu=INR`;
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return alert("Pehle cart mein koi item add karein.");
+      const name = document.getElementById("cust-name").value.trim() || "Customer";
+      const phone = document.getElementById("cust-phone").value.trim() || "Not provided";
+      const addr = document.getElementById("cust-address").value.trim() || "Pickup / Not provided";
+      const total = getCartTotal();
+
+      const lines = cart.map(i => `• ${i.name} (${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join("\n");
+      const msg = `🔥 *NEW CHATKORA ORDER*\n\n${lines}\n\n*Total:* ₹${total}\n*Name:* ${name}\n*Phone:* ${phone}\n*Address:* ${addr}\n*UPI ID:* ${UPI_ID}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    // ==============================
+    // 2. THREE.JS 3D HERO SCENE
+    // ==============================
+    let scene, camera, renderer, dishGroup, steamParticles = [];
+    let isDragging = false, prevX = 0, targetRotY = 0.4, currentRotY = 0.4;
+
+    function init3D() {
+      const wrap = document.getElementById("hero-3d-wrap");
+      if (!wrap || typeof THREE === "undefined") return;
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+      camera.position.set(0, 2.3, 5.4);
+      camera.lookAt(0, 0.2, 0);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      wrap.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      const keyLight = new THREE.DirectionalLight(0xffd2a1, 1.4);
+      keyLight.position.set(5, 8, 5);
+      scene.add(keyLight);
+      const rimLight = new THREE.PointLight(0xea580c, 2.2, 14);
+      rimLight.position.set(-4, 2, -2);
+      scene.add(rimLight);
+
+      dishGroup = new THREE.Group();
+      scene.add(dishGroup);
+
+      buildNoodlesBowl();
+      createSteam();
+
+      wrap.addEventListener("pointerdown", e => { isDragging = true; prevX = e.clientX; });
+      window.addEventListener("pointerup", () => isDragging = false);
+      window.addEventListener("pointermove", e => {
+        if (!isDragging) return;
+        targetRotY += (e.clientX - prevX) * 0.01;
+        prevX = e.clientX;
+      });
+      window.addEventListener("resize", () => {
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      });
+
+      animate3D();
+    }
+
+    function clearDish() {
+      while (dishGroup.children.length > 0) dishGroup.remove(dishGroup.children[0]);
+    }
+
+    function addBowl() {
+      const bowlMat = new THREE.MeshStandardMaterial({ color: 0x161618, roughness: 0.35, metalness: 0.25, side: THREE.DoubleSide });
+      const points = [
+        new THREE.Vector2(0, -0.6), new THREE.Vector2(0.8, -0.58),
+        new THREE.Vector2(1.4, -0.2), new THREE.Vector2(1.7, 0.35),
+        new THREE.Vector2(1.78, 0.4)
+      ];
+      dishGroup.add(new THREE.Mesh(new THREE.LatheGeometry(points, 48), bowlMat));
+    }
+
+    function buildNoodlesBowl() {
+      clearDish();
+      addBowl();
+      const noodleMat = new THREE.MeshStandardMaterial({ color: 0xe6a84c, roughness: 0.45 });
+      for (let i = 0; i < 18; i++) {
+        const pts = [];
+        for (let t = 0; t <= 12; t++) {
+          const ang = (t / 12) * Math.PI * 2 + i * 0.35;
+          const r = 0.25 + (i % 5) * 0.22 + Math.sin(t * 1.4) * 0.1;
+          pts.push(new THREE.Vector3(Math.cos(ang) * r, 0.15 + Math.sin(t * 2 + i) * 0.16, Math.sin(ang) * r));
+        }
+        dishGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.045, 8, false), noodleMat));
+      }
+      const greenMat = new THREE.MeshStandardMaterial({ color: 0x2f8f46 });
+      for (let i = 0; i < 16; i++) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.02, 6, 12), greenMat);
+        ring.position.set((Math.random() - 0.5) * 1.6, 0.42 + Math.random() * 0.2, (Math.random() - 0.5) * 1.6);
+        ring.rotation.set(Math.random() * 2, Math.random() * 2, 0);
+        dishGroup.add(ring);
+      }
+    }
+
+    function buildMomosPlate() {
+      clearDish();
+      addBowl();
+      const momoMat = new THREE.MeshStandardMaterial({ color: 0xf0e1c6, roughness: 0.65 });
+      const sauceMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.2 });
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.36, 0.26, 24), sauceMat);
+      cup.position.set(0, 0.28, 0);
+      dishGroup.add(cup);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), momoMat);
+        m.scale.set(1.2, 0.72, 0.9);
+        m.position.set(Math.cos(a) * 1.05, 0.28, Math.sin(a) * 1.05);
+        m.rotation.y = -a;
+        dishGroup.add(m);
+      }
+    }
+
+    function buildManchurianBowl() {
+      clearDish();
+      addBowl();
+      const ballMat = new THREE.MeshStandardMaterial({ color: 0x6b2214, roughness: 0.22, metalness: 0.15 });
+      [
+        [0, 0.45, 0], [0.55, 0.32, 0.35], [-0.55, 0.32, 0.35], [0.5, 0.32, -0.4],
+        [-0.5, 0.32, -0.4], [0, 0.28, 0.72], [0, 0.28, -0.75], [0.85, 0.25, -0.05], [-0.85, 0.25, -0.05]
+      ].forEach(([x, y, z]) => {
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.28, 20, 16), ballMat);
+        ball.position.set(x, y, z);
+        dishGroup.add(ball);
+      });
+    }
+
+    function createSteam() {
+      const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.12 });
+      for (let i = 0; i < 14; i++) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(0.18 + Math.random() * 0.2, 8, 8), mat.clone());
+        s.position.set((Math.random() - 0.5) * 1.2, 0.6 + Math.random() * 1.6, (Math.random() - 0.5) * 1.2);
+        s.userData = { speed: 0.008 + Math.random() * 0.008, baseX: s.position.x };
+        scene.add(s);
+        steamParticles.push(s);
+      }
+    }
+
+    function switchDish(type) {
+      document.querySelectorAll(".dish-btn").forEach(b => {
+        b.className = "dish-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-white/20 bg-white/5 text-[#faf6f0] hover:border-[#d4af37] transition";
+      });
+      document.getElementById(`btn-${type}`).className = "dish-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-[#d4af37] bg-[#d4af37] text-black transition";
+      if (type === "noodles") buildNoodlesBowl();
+      if (type === "momos") buildMomosPlate();
+      if (type === "manchurian") buildManchurianBowl();
+    }
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      if (!isDragging) targetRotY += 0.003;
+      currentRotY += (targetRotY - currentRotY) * 0.08;
+      dishGroup.rotation.y = currentRotY;
+      dishGroup.position.y = Math.sin(Date.now() * 0.0018) * 0.08;
+
+      steamParticles.forEach(p => {
+        p.position.y += p.userData.speed;
+        p.position.x = p.userData.baseX + Math.sin(Date.now() * 0.002 + p.position.y) * 0.15;
+        if (p.position.y > 2.8) p.position.y = 0.6;
+      });
+      renderer.render(scene, camera);
+    }
+
+    // INIT
+    renderCategories();
+    renderMenu();
+    updateCartUI();
+    window.addEventListener("load", init3D);
+  </script>
+</body>
+</html>
