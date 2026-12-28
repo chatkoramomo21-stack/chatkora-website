@@ -43,7 +43,6 @@
 </head>
 <body class="pb-24 md:pb-0">
 
-  <!-- NAVBAR -->
   <header class="fixed top-0 inset-x-0 z-50 glass border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
       <a href="#home" class="flex items-center gap-2">
@@ -67,7 +66,6 @@
     </div>
   </header>
 
-  <!-- 3D CINEMATIC HERO -->
   <section id="home" class="relative min-h-screen pt-16 flex flex-col lg:flex-row items-center overflow-hidden bg-[radial-gradient(circle_at_70%_40%,rgba(139,30,30,0.28),transparent_55%),radial-gradient(circle_at_20%_80%,rgba(234,88,12,0.14),transparent_45%)]">
     <div class="relative z-10 max-w-2xl px-6 lg:pl-16 py-12 lg:py-0 text-center lg:text-left">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d4af37]/30 bg-white/5 text-xs tracking-widest uppercase text-[#d4af37] mb-5">
@@ -98,7 +96,6 @@
     </div>
   </section>
 
-  <!-- MENU SECTION -->
   <section id="menu" class="max-w-7xl mx-auto px-4 py-16">
     <div class="text-center mb-10">
       <p class="text-[#d4af37] text-xs tracking-[0.25em] uppercase mb-2">Freshly Prepared</p>
@@ -109,7 +106,6 @@
     <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- ABOUT SECTION -->
   <section id="about" class="max-w-5xl mx-auto px-4 py-14">
     <div class="glass rounded-3xl p-8 sm:p-12 text-center">
       <p class="text-[#d4af37] text-xs tracking-[0.25em] uppercase mb-2">Our Story</p>
@@ -120,7 +116,6 @@
     </div>
   </section>
 
-  <!-- CONTACT & PAYMENT SECTION -->
   <section id="contact" class="max-w-7xl mx-auto px-4 py-14">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="glass rounded-3xl p-7">
@@ -153,110 +148,4 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-white/10 py-8 text-center text-xs text-[#faf6f0]/50 px-4">
-    <p class="font-display text-[#d4af37] tracking-widest text-sm mb-1">CHATKORA</p>
-    <p>© 2026 CHATKORA — Unleash Your Cravings. All rights reserved.</p>
-  </footer>
-
-  <!-- MOBILE STICKY CART BAR -->
-  <div id="sticky-cart-bar" class="fixed bottom-3 inset-x-3 z-40 hidden md:hidden">
-    <button onclick="openCart()" class="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-[#8b1e1e] to-[#ea580c] text-white font-semibold shadow-2xl flex items-center justify-between">
-      <span id="sticky-cart-count">0 Items</span>
-      <span id="sticky-cart-total">₹0 • View Cart →</span>
-    </button>
-  </div>
-
-  <!-- CART & CHECKOUT DRAWER -->
-  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
-    <div onclick="closeCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#111113] border-l border-white/10 flex flex-col">
-      <div class="p-5 border-b border-white/10 flex items-center justify-between">
-        <h3 class="font-display text-lg font-bold text-[#d4af37]">Your Order</h3>
-        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white">✕</button>
-      </div>
-      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-      <div class="p-5 border-t border-white/10 bg-[#0d0d0f] space-y-3">
-        <div class="flex justify-between text-sm">
-          <span class="text-[#faf6f0]/70">Total Amount</span>
-          <span id="cart-total" class="font-bold text-lg text-[#d4af37]">₹0</span>
-        </div>
-        <input id="cust-name" type="text" placeholder="Your Name" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm outline-none focus:border-[#d4af37]" />
-        <input id="cust-phone" type="tel" placeholder="Mobile Number" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm outline-none focus:border-[#d4af37]" />
-        <input id="cust-address" type="text" placeholder="Delivery Address / Pickup" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm outline-none focus:border-[#d4af37]" />
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="payWithUPI()" class="py-2.5 px-3 rounded-xl border border-[#d4af37]/50 text-[#d4af37] text-xs font-semibold hover:bg-[#d4af37]/10 transition">Pay via UPI App</button>
-          <button onclick="checkoutWhatsApp()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#16a34a] to-[#15803d] text-white text-xs font-semibold hover:brightness-110 transition">Order on WhatsApp</button>
-        </div>
-        <p class="text-[11px] text-[#faf6f0]/50 text-center">If paying via UPI (9691897740@sbi), please send the screenshot on WhatsApp (+91 96856 77446).</p>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const WHATSAPP_NUMBER = "919685677446";
-    const UPI_ID = "9691897740@sbi";
-    const PAYEE_NAME = "Pradeep Neeraj";
-
-    const MENU_ITEMS = [
-      { id: 1, category: "Manchurian", name: "Dry Manchurian", halfPrice: 60, fullPrice: 90, image: "./images/1000633518.png", desc: "Crispy veg balls tossed in bold soy-garlic dry masala with sesame & peppers." },
-      { id: 2, category: "Manchurian", name: "Gravy Manchurian", halfPrice: 60, fullPrice: 90, image: "./images/1000633520.png", desc: "Soft veg Manchurian simmered in rich dark aromatic Chinese gravy." },
-      { id: 3, category: "Manchurian", name: "Semi Manchurian", halfPrice: 60, fullPrice: 90, image: "./images/1000633523.png", desc: "The perfect balance of glossy thick sauce, crunchy bell peppers & spice." },
-      { id: 4, category: "Noodles", name: "Veg Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633402.png", desc: "Wok-tossed noodles with crunchy cabbage, carrot, capsicum & soy." },
-      { id: 5, category: "Noodles", name: "Hakka Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633402.png", desc: "Classic smoky street-style Hakka noodles finished with spring onions." },
-      { id: 6, category: "Noodles", name: "Schezwan Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633404.png", desc: "Fiery red chilli-garlic Schezwan tossed noodles for spice lovers." },
-      { id: 7, category: "Noodles", name: "Garlic Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633402.png", desc: "Aromatic golden burnt-garlic noodles tossed over high flame." },
-      { id: 8, category: "Noodles", name: "Singapore Noodles", halfPrice: 60, fullPrice: 100, image: "./images/1000633409.png", desc: "Thin golden noodles tossed with sprouts, bell peppers & sesame seeds." },
-      { id: 9, category: "Noodles", name: "Noodles Mix Manchurian", halfPrice: 70, fullPrice: 100, image: "./images/1000633410.png", desc: "Signature wok noodles topped with glazed crispy Manchurian balls." },
-      { id: 10, category: "Rice", name: "Fried Rice", halfPrice: 60, fullPrice: 90, image: "./images/1000633414.png", desc: "Fluffy long-grain rice stir-fried with veggies & light soy seasoning." },
-      { id: 11, category: "Rice", name: "Paneer Rice", halfPrice: null, fullPrice: 120, image: "./images/1000633413.png", desc: "Golden seared paneer cubes tossed with aromatic veggie fried rice." },
-      { id: 12, category: "Rice", name: "Schezwan Rice", halfPrice: 60, fullPrice: 90, image: "./images/1000633412.png", desc: "Spicy red Schezwan fried rice loaded with peas, carrots & scallions." },
-      { id: 13, category: "Rice", name: "Rice Mix Manchurian", halfPrice: 60, fullPrice: 100, image: "./images/1000633414.png", desc: "Hot fried rice crowned with juicy Manchurian balls in dark glaze." },
-      { id: 14, category: "Paneer", name: "Chilly Paneer", price: 140, image: "./images/1000633420.png", desc: "Cottage cheese cubes tossed with capsicum, onion & spicy chilli sauce." },
-      { id: 15, category: "Paneer", name: "Dry Chilly Paneer", price: 140, image: "./images/1000633420.png", desc: "Crispy golden paneer bites coated in smoky dry chilli-garlic glaze." },
-      { id: 16, category: "Paneer", name: "Paneer 65", price: 160, image: "./images/1000633420.png", desc: "Fiery South-Indian-inspired spiced crispy paneer starter." },
-      { id: 17, category: "Paneer", name: "Honey Chilly Potato", price: 110, image: "./images/1000633427.png", desc: "Crispy potato fingers glazed in sweet honey & red chilli crunch." },
-      { id: 18, category: "Paneer", name: "Crispy Chilly Potato", price: 120, image: "./images/1000633427.png", desc: "Double-fried crispy potato strips tossed in tangy spicy sauce." },
-      { id: 19, category: "Momos", name: "Veg Steam Momos", fullPrice: 80, image: "./images/1000634255.jpg", desc: "Soft pleated steamed dumplings served with fiery red chutney." },
-      { id: 20, category: "Momos", name: "Veg Fry Momos", fullPrice: 90, image: "./images/1000633422.png", desc: "Golden crispy fried momos garnished with scallions & spicy dip." },
-      { id: 21, category: "Momos", name: "Paneer Momos", fullPrice: 100, image: "./images/1000634255.jpg", desc: "Steamed dumplings stuffed with spiced fresh paneer filling." },
-      { id: 22, category: "Momos", name: "Cheese Corn Momos", fullPrice: 100, image: "./images/1000633423.png", desc: "Steaming momos oozing with melted cheese and sweet corn." },
-      { id: 23, category: "Fries", name: "Salted Fries", halfPrice: 60, fullPrice: 90, image: "./images/1000634257.jpg", desc: "Classic golden salted potato fries served with rich tomato ketchup." },
-      { id: 24, category: "Fries", name: "Peri Peri Fries", halfPrice: 60, fullPrice: 90, image: "./images/1000633427.png", desc: "Crispy skin-on fries dusted with bold peri-peri seasoning." },
-      { id: 25, category: "Fries", name: "Masala Fries", halfPrice: 60, fullPrice: 90, image: "./images/1000634257.jpg", desc: "Crunchy fries tossed in CHATKORA signature desi masala blend." },
-      { id: 26, category: "Maggi", name: "Maggi Masala", price: 50, image: "./images/1000633433.png", desc: "Comforting hot masala Maggi finished with fresh herbs." },
-      { id: 27, category: "Maggi", name: "Cheese Corn Maggi", price: 70, image: "./images/1000633431.png", desc: "Creamy melted cheese Maggi loaded with sweet corn & veggies." },
-      { id: 28, category: "Maggi", name: "Veg Maggi", price: 60, image: "./images/1000633433.png", desc: "Masala Maggi packed with crunchy carrots, peas & capsicum." },
-      { id: 29, category: "Maggi", name: "Punjabi Tadka Maggi", price: 80, image: "./images/1000633433.png", desc: "Desi tadka Maggi tempered with whole red chillies & spices." },
-      { id: 30, category: "Maggi", name: "Peri Peri Maggi", price: 55, image: "./images/1000633434.png", desc: "Zesty peri-peri spiced Maggi finished with a hint of fresh lime." },
-      { id: 31, category: "Bread Samosa", name: "Masala Bread Samosa", price: 50, image: "./images/1000633638.png", desc: "Crispy flaky pastry stuffed with spiced potato & green peas." },
-      { id: 32, category: "Bread Samosa", name: "Paneer Bread Samosa", price: 60, image: "./images/1000633638.png", desc: "Golden crispy puff filled with savory masala paneer." },
-      { id: 33, category: "Bread Samosa", name: "Cheese Bread Samosa", price: 55, image: "./images/1000633638.png", desc: "Hot flaky puff layered with gooey melted cheese & herbs." }
-    ];
-
-    const CATEGORIES = ["All", "Manchurian", "Noodles", "Rice", "Paneer", "Momos", "Fries", "Maggi", "Bread Samosa"];
-    let activeCategory = "All";
-    let selectedSizes = {};
-    let cart = [];
-
-    function renderCategories() {
-      const container = document.getElementById("category-tabs");
-      container.innerHTML = CATEGORIES.map(cat => `
-        <button onclick="setCategory('${cat}')"
-          class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition ${
-            activeCategory === cat
-              ? 'bg-[#d4af37] text-black border-[#d4af37]'
-              : 'bg-white/5 text-[#faf6f0]/80 border-white/15 hover:border-[#d4af37]/50'
-          }">${cat}</button>
-      `).join("");
-    }
-
-    function setCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
-      renderMenu();
-    }
-
-    function selectSize(id, size) {
-      selectedSizes[id] = size;
-      rend
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-[#faf6f0]/
