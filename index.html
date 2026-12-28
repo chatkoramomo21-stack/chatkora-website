@@ -1,156 +1,275 @@
-<!doctype html>
-<html lang="hi-Latn">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chatkora: Chinese, Momos, Fast Food</title>
-<meta name="description" content="Chatkora: Chinese, momos aur fast food, Chhaigaon Makhan, Madhya Pradesh 450771. Menu, price aur WhatsApp order: 9685677446.">
-<meta name="claude:search" content="Website for Chatkora, a Chinese, momos and fast food cafe. Open a menu folder to see each dish with its price on an animated colour stage. Has an intro video, full menu card and owner section.">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#120706;--y:#ffc61a;--ink:#fff6e8;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:500 17px/1.5 'Baloo 2',system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-weight:800;line-height:1.1}h2{font-size:clamp(30px,6vw,52px);text-align:center;margin-bottom:24px}
-section{max-width:1100px;margin:auto;padding:56px 18px}
-button,.btn{font:800 16px 'Baloo 2',system-ui,sans-serif;border:0;border-radius:40px;padding:9px 22px;background:var(--y);color:#2a0b00;cursor:pointer;text-decoration:none;display:inline-block}
-nav{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;font-weight:800;font-size:26px;color:var(--y)}
-nav span a{color:var(--ink);font-size:16px;margin-left:16px;text-decoration:none}
-.hero{position:relative;background:#000;text-align:center}
-.hero video{width:100%;max-height:80vh;display:block;object-fit:contain}
-.hero p{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px}
-.intro{overflow:hidden;white-space:nowrap;background:#c4161c;font-size:24px;font-weight:800;padding:8px 0;transform:rotate(-1deg)}
-.intro div,#row{display:inline-flex;animation:run 22s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
-#show{position:relative;max-width:none;min-height:620px;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 45%,var(--c),#120706 90%);transition:background .6s;padding-top:28px}
-#big{position:absolute;top:60px;left:0;right:0;font-size:clamp(70px,19vw,250px);font-weight:800;opacity:.16;white-space:nowrap;text-transform:uppercase}
-.plate{position:relative;max-width:620px;margin:auto;aspect-ratio:4/3;max-height:52vh}
-.plate img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 68%,transparent);mask-image:radial-gradient(ellipse closest-side,#000 68%,transparent)}
-.in{animation:pop .8s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{transform:translateX(120px) scale(.6) rotate(12deg);opacity:0}}
-.plate i{position:absolute;font-style:normal;font-size:clamp(28px,6vw,48px);animation:float 3s ease-in-out infinite alternate}
-@keyframes float{to{transform:translateY(-30px) rotate(45deg)}}
-#title{position:relative;font-size:clamp(36px,8vw,64px)}#from{font-size:22px;color:var(--y);margin-bottom:12px}
-#dots{display:flex;gap:8px;justify-content:safe center;overflow-x:auto;padding:14px 4px}
-#dots button{flex:none;background:#ffffff22;color:#fff;padding:5px 14px}#dots button[aria-pressed=true]{background:var(--y);color:#2a0b00}
-.belt{overflow:hidden;padding:0 0 30px}.belt:hover #row,.belt:focus-within #row{animation-play-state:paused}#row{animation-duration:60s}
-#row button{width:230px;margin-right:16px;padding:8px;border-radius:120px 120px 20px 20px;background:#fff6e8}
-#row img{width:100%;height:220px;object-fit:cover;border-radius:110px 110px 14px 14px;display:block}
-.people{display:flex;flex-wrap:wrap;justify-content:center;gap:26px}figure{width:min(300px,100%);text-align:center;font-size:22px;font-weight:800}
-figure img{width:100%;border-radius:150px 150px 20px 20px;border:4px solid var(--y)}figcaption small{display:block;color:var(--y)}
-.info{text-align:center}.info p{max-width:60ch;margin:0 auto 16px}.info h3{color:var(--y);margin:26px 0 8px}.info .btn{margin:4px}
-footer{text-align:center;padding:30px 30px 90px;background:#c4161c;font-size:24px;font-weight:800}
-#stage{position:fixed;inset:0;z-index:5;overflow-y:auto;background:radial-gradient(circle at 50% 30%,var(--c),#120706 80%);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 90px;text-align:center}
-#stage[hidden],#grid[hidden],#detail[hidden],#cart[hidden]{display:none}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px;max-width:1050px;margin:20px auto}
-#grid button{padding:10px 10px 16px;border-radius:22px;background:#ffffff14;color:#fff;font-size:24px;animation:rise .5s both}
-#grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}#grid b{display:block;color:var(--y)}
-@keyframes rise{from{transform:translateY(40px);opacity:0}}
-#dish{width:min(720px,100%);border-radius:24px;margin:16px auto;display:block}
-#price{font-size:26px;color:var(--y);font-weight:800;margin:6px 0 14px}
-#buy,.arrows{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px}
-#fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 4px 16px #000a}
-#cart{position:fixed;inset:0;z-index:7;overflow-y:auto;background:var(--bg);padding:16px max(16px,calc(50% - 260px)) 40px;text-align:center}
-input,textarea{display:block;width:min(420px,100%);margin:10px auto;font:500 17px 'Baloo 2',sans-serif;padding:10px 14px;border-radius:14px;border:0}
-.line{display:flex;align-items:center;gap:8px;text-align:left;background:#ffffff14;border-radius:14px;padding:8px 12px;margin:8px 0}.line span{flex:1}
-.cine{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-height:560px;padding:30px 18px;background:radial-gradient(circle at 70% 45%,#4a1a0c,#090404 70%)}
-.copy{flex:1 1 280px;max-width:420px;text-align:center;z-index:2;animation:rise 1s both}.copy h1{font-size:clamp(46px,9vw,90px);text-transform:uppercase}.copy p{color:var(--y);margin:10px 0 18px}
-.scene{position:relative;flex:1 1 320px;max-width:640px;aspect-ratio:1}
-.scene img{position:absolute;aspect-ratio:1;object-fit:cover;object-position:50% 70%;border-radius:50%;border:5px solid #1c1210;box-shadow:0 30px 60px #000c,0 0 50px #ff7a1840;animation:land 1.2s cubic-bezier(.2,1.2,.4,1) both,bob 4s 1.2s ease-in-out infinite alternate}
-.scene .d1{width:66%;left:17%;top:20%;z-index:1}.scene .d2{width:38%;left:0;top:2%;animation-delay:.3s,1.5s}.scene .d3{width:38%;right:0;bottom:2%;z-index:1;animation-delay:.6s,1.8s}
-@keyframes land{from{transform:translateY(-160px) rotate(-90deg) scale(.3);opacity:0}}@keyframes bob{to{transform:translateY(-16px) rotate(4deg)}}
-#fly i{position:absolute;font-style:normal;font-size:clamp(24px,5vw,42px);z-index:2;animation:swirl 5s ease-in-out infinite alternate}
-#fly i.steam{width:40px;height:90px;border-radius:50%;background:#fff5;filter:blur(18px);animation:steam 3.5s linear infinite}
-@keyframes swirl{from{transform:translate(-14px,20px) rotate(-30deg)}to{transform:translate(18px,-28px) rotate(60deg)}}@keyframes steam{from{transform:translateY(40px);opacity:0}40%{opacity:1}to{transform:translateY(-120px) scale(1.8);opacity:0}}
-
-nav{position:absolute;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:4;background:#0005;backdrop-filter:blur(10px);border-radius:40px}
-h1,#big,.price b,#num{font-family:Anton,'Baloo 2',sans-serif;font-weight:400}
-#show{display:grid;grid-template-columns:1fr minmax(0,1.7fr) 1fr;grid-template-rows:1fr auto;align-items:center;gap:8px;min-height:max(620px,100svh);padding:80px 3vw 14px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c),#fff 22%),var(--c) 45%,color-mix(in srgb,var(--c),#000 55%))}
-#big{top:14%;font-size:clamp(90px,23vw,360px);line-height:1;opacity:.22;color:#000}
-.txt{grid-area:1/1;text-align:left;position:relative;z-index:2}.txt h1{font-size:clamp(36px,4.6vw,76px);text-transform:uppercase;margin:8px 0;line-height:1.05}.txt p{margin-bottom:16px;max-width:30ch}
-.price{grid-area:1/3;text-align:right;position:relative;z-index:2}.price b{display:block;font-size:clamp(48px,6vw,96px)}.price p{margin-bottom:12px}
-#show .plate{grid-area:1/2;max-width:none;width:100%;aspect-ratio:1;max-height:66vh;perspective:900px;z-index:1}
-#tilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
-#show #hero{width:100%;height:100%;object-fit:contain;-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 45px 30px #000a);translate:0 0;animation:hover3d 4s ease-in-out infinite alternate}
-#show #hero.in{animation:pop .8s cubic-bezier(.2,1.3,.4,1),hover3d 4s .8s ease-in-out infinite alternate}
-@keyframes hover3d{to{translate:0 -20px;rotate:2deg;scale:1.04}}
-.bar{grid-area:2/1/3/4;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;position:relative;z-index:2}
-.count{display:flex;align-items:center;gap:10px}#num{font-size:30px}.count span{width:80px;height:3px;background:#fff4}.count i{display:block;height:100%;background:#fff;animation:fill 4.5s linear infinite}@keyframes fill{from{width:0}}
-.count button,.nav2 button{background:#ffffff26;color:#fff;width:42px;height:42px;padding:0;border-radius:50%}.nav2{justify-self:end;display:flex;gap:8px}
-#show #dots{padding:6px;background:#0004;border-radius:50px;max-width:100%}#show #dots button{width:52px;height:52px;padding:3px;border-radius:50%;background:none}#show #dots img{width:100%;height:100%;object-fit:contain}#show #dots button[aria-pressed=true]{background:#fff;scale:1.1}
-@media(max-width:760px){#show{display:flex;flex-direction:column;padding-inline:14px}#show>*{max-width:100%}.txt,.price{text-align:center;order:3}.price{order:4}.txt p{margin-inline:auto}#show .plate{order:1;max-height:46vh}.bar{order:5;display:flex;flex-direction:column;width:100%}.nav2{display:none}nav span a{margin-left:10px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHATKORA — Unleash Your Cravings | Chinese • Momos • Fast Food</title>
+  <meta name="description" content="Order fresh Manchurian, Noodles, Fried Rice, Paneer Specials, Momos, Fries, Maggi & Bread Samosa from CHATKORA." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --card: #141416;
+      --accent-red: #8b1e1e;
+      --accent-orange: #ea580c;
+      --gold: #d4af37;
+      --cream: #faf6f0;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Cinzel', serif; }
+    .glass {
+      background: rgba(20, 20, 22, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f5e6b3 0%, #d4af37 45%, #ea580c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body>
-<nav>Chatkora<span><a href="#show">Menu</a><a href="#about">About</a><a href="#order">Order</a></span></nav>
-<section id="show"><div id="big" aria-hidden="true"></div>
-<div class="txt"><small>Chinese • Momos • Fast Food</small><h1 id="title"></h1><p id="line"></p><button id="see">Items dekho</button></div>
-<div class="plate"><div id="tilt"><img id="hero" alt=""></div><div id="bits"></div></div>
-<div class="price"><b id="price0"></b><p id="from"></p><a class="btn" href="#order">Order karo</a></div>
-<div class="bar"><div class="count"><b id="num"></b><span><i id="prog"></i></span><button id="play" aria-label="Slideshow roko">❚❚</button></div>
-<div id="dots"></div><div class="nav2"><button id="l" aria-label="Pichla">‹</button><button id="r" aria-label="Agla">›</button></div></div></section>
-<div class="intro"><div id="tape"></div></div>
-<h2 style="margin-top:50px">Sabke favourite</h2><div class="belt"><div id="row"></div></div>
-<section><h2>Humari team</h2><div class="people">
-<figure><img src="pradeep.jpg" alt="Pradeep Neeraj"><figcaption>Pradeep Neeraj<small>Owner</small></figcaption></figure>
-<figure><img src="karan.jpg" alt="Karan Dhakse"><figcaption>Karan Dhakse<small>Co-owner</small></figcaption></figure>
-</div></section>
-<section class="info" id="about"><h2>Humare baare me</h2><p>Chatkora me milta hai Chinese, momos aur fast food: Manchurian, noodles, rice, paneer, fries, Maggi aur patties. Full aur Half plate ke option bhi hain. Har bite mein maza!</p></section>
-<section class="info" id="order"><h2>Order karo</h2><p>Menu se item cart me daalo, ya seedha humse baat karo.</p><p><a class="btn" href="https://wa.me/919685677446" target="_blank" rel="noopener">WhatsApp 9685677446</a> <a class="btn" href="tel:+919685677446">Call karo</a> <a class="btn" href="https://instagram.com/chatkora_21" target="_blank" rel="noopener">Instagram @chatkora_21</a></p><h3>Humara pata</h3><p>Chhaigaon Makhan, Balkhad Sura, Madhya Pradesh 450771</p><p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Chhaigaon+Makhan+Madhya+Pradesh+450771" target="_blank" rel="noopener">Map par dekho</a></p></section>
-<footer>Good food, good mood</footer>
-<div id="stage" hidden role="dialog" aria-modal="true" aria-label="Menu items"><button id="back">Wapas</button><h2 id="cat"></h2>
-<div id="grid"></div><div id="detail" hidden><img id="dish" alt=""><h2 id="name" style="margin:0"></h2><div id="price"></div><div id="buy"></div>
-<p class="arrows"><button id="prev">Pichla</button><button id="next">Agla</button></p></div></div>
-<script src="art.js"></script>
-<script>
-const M=[
-['momos','Momos','#a85a12','🥟🌶️🧄🥬',[['Veg Steam Momos',60],['Veg Fry Momos',70],['Paneer Momos',80],['Cheese Corn Momos',80]]],
-['manchurian','Manchurian','#9e1016','🌶️🧅🫑🧄',[['Dry Manchurian',70,50],['Gravy Manchurian',70,50],['Semi Manchurian',70,50]]],
-['noodles','Noodles','#8a3d0b','🌶️🥕🫑🥢',[['Veg Noodles',70,50],['Hakka Noodles',70,50],['Schezwan Noodles',70,50],['Garlic Noodles',70,50],['Singapore Noodles',80,50],['Noodles Mix Manchurian',80,60]]],
-['rice','Rice','#3f6b1f','🥕🌽🫛🌿',[['Fried Rice',70,50],['Paneer Rice',100],['Schezwan Rice',70,50],['Rice Mix Manchurian',80,50]]],
-['paneer','Paneer & Potato','#a3210f','🌶️🫑🧅🌿',[['Chilly Paneer',120],['Dry Chilly Paneer',120],['Paneer 65',140],['Honey Chilly Potato',90],['Crispy Chilly Potato',100]]],
-['fries','Fries','#9a6a00','🍟🧂🌶️🍅',[['Salted Fries',70,50],['Peri Peri Fries',70,50],['Masala Fries',70,50]]],
-['maggi','Maggi','#8d5200','🌽🧀🌶️🫛',[['Masala Maggi',30],['Cheese Corn Maggi',50],['Veg Maggi',40],['Punjabi Tadka Maggi',60],['Peri Peri Maggi',35]]],
-['patty','Patties','#7a4310','🌿🌶️🧀🧅',[['Masala Patties',30],['Paneer Patties',40],['Cheese Patties',35]]]
-];
-const $=id=>document.getElementById(id),slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const rate=(f,h)=>h?`Full ₹${f}, Half ₹${h}`:`₹${f}`;
-function pic(el,cat,t){el.onerror=()=>{el.onerror=null;el.src=art(cat,t)};el.src='photos/'+slug(t)+'.jpg'}
-let c=M[0],n=0,s=0,auto;
-const LINE={momos:['Garma garam momos.','Steam ya fry, lal chutney ke saath.'],manchurian:['Teekha manchurian.','Dry, Gravy ya Semi, jaisa mann ho.'],noodles:['Noodles ka maza.','Veg se Singapore tak, chhe tarah ke.'],rice:['Fried rice, full swad.','Schezwan, Paneer ya Manchurian ke saath.'],paneer:['Paneer ka tadka.','Chilly, 65 aur chatpate aloo.'],fries:['Kurkure fries.','Salted, Peri Peri ya Masala.'],maggi:['Maggi time.','Masala se Punjabi Tadka tak.'],patty:['Garam patties.','Masala, Paneer ya Cheese.']};
-function cut(el,m){el.onerror=()=>{el.onerror=null;el.src=art(m[0],m[4][0][0])};el.src='cut/'+m[0]+'.webp'}
-M.forEach((m,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',m[1]);b.innerHTML='<img alt="">';cut(b.firstChild,m);b.onclick=()=>{stop();spot(i)};$('dots').append(b)});
-function spot(i){s=(i+M.length)%M.length;const m=M[s];$('show').style.setProperty('--c',m[2]);$('big').textContent=m[0]==='paneer'?'Paneer':m[1];$('title').textContent=LINE[m[0]][0];$('line').textContent=LINE[m[0]][1];
-$('price0').textContent='₹'+Math.min(...m[4].map(x=>x[2]||x[1]));$('from').textContent=`se shuru, ${m[4].length} items`;
-$('num').textContent=`0${s+1} / 0${M.length}`;const pr=$('prog');pr.style.animationName='none';void pr.offsetWidth;pr.style.animationName='';
-const im=$('hero');cut(im,m);im.alt=m[1];im.classList.remove('in');void im.offsetWidth;im.classList.add('in');
-const e=[...new Intl.Segmenter().segment(m[3])].map(x=>x.segment);
-$('bits').innerHTML=[[0,10],[90,8],[-2,70],[92,66],[18,-2],[76,88]].map((p,j)=>`<i aria-hidden="true" style="left:${p[0]}%;top:${p[1]}%;animation-delay:-${j*.6}s">${e[j%e.length]}</i>`).join('');
-[...$('dots').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===s))}
-const stop=()=>{clearInterval(auto);auto=0;$('prog').style.animationPlayState='paused';$('play').textContent='▶';$('play').setAttribute('aria-label','Slideshow chalao')};
-const go=()=>{auto=setInterval(()=>spot(s+1),4500);$('prog').style.animationPlayState='';$('play').textContent='❚❚';$('play').setAttribute('aria-label','Slideshow roko');spot(s)};
-$('play').onclick=()=>auto?stop():go();
-const tilt=(px,py)=>{$('tilt').style.setProperty('--ry',(px/innerWidth-.5)*28+'deg');$('tilt').style.setProperty('--rx',(.5-py/innerHeight)*18+'deg')};
-$('show').addEventListener('pointermove',e=>tilt(e.clientX,e.clientY));
-function list(){$('detail').hidden=true;$('grid').hidden=false;$('stage').scrollTop=0}
-function open_(m){stop();c=m;$('stage').hidden=false;document.body.style.overflow='hidden';$('stage').style.setProperty('--c',m[2]);$('cat').textContent=m[1];$('grid').innerHTML='';
-m[4].forEach(([t,f,h],i)=>{const b=document.createElement('button');b.innerHTML=`<img alt="">${t}<b>${rate(f,h)}</b>`;b.style.animationDelay=i*.08+'s';pic(b.firstChild,m[0],t);b.onclick=()=>show(i);$('grid').append(b)});list()}
-function show(i){const L=c[4];n=(i+L.length)%L.length;const[t,f,h]=L[n];$('grid').hidden=true;$('detail').hidden=false;$('stage').scrollTop=0;
-$('name').textContent=t;$('price').textContent=rate(f,h);$('dish').alt=t;pic($('dish'),c[0],t);$('buy').innerHTML='';
-(h?['Full','Half']:['']).forEach(z=>{const b=document.createElement('button');b.textContent=(z?z+' ':'')+'Cart me daalo';b.onclick=()=>{addCart(z?`${t} (${z})`:t,z==='Half'?h:f);b.textContent='Jud gaya ✓'};$('buy').append(b)})}
-function shut(){$('stage').hidden=true;document.body.style.overflow=''}
-const back=()=>$('detail').hidden?shut():list();
-$('back').onclick=back;$('prev').onclick=()=>show(n-1);$('next').onclick=()=>show(n+1);
-$('see').onclick=()=>open_(M[s]);$('l').onclick=()=>{stop();spot(s-1)};$('r').onclick=()=>{stop();spot(s+1)};
-let x,y;$('show').addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
-$('show').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(!e.target.closest('#dots')&&Math.abs(d)>60&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-y)){stop();spot(s+(d<0?1:-1))}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stage').hidden)back()});
-const fav=[[0,0],[2,5],[3,0],[4,2],[6,1],[0,3],[3,3],[5,1],[2,2],[4,0]];
-[0,1].forEach(k=>fav.forEach(([a,b])=>{const m=M[a],t=m[4][b][0],e=document.createElement('button');e.innerHTML=`<img alt="" loading="lazy">${t}`;pic(e.firstChild,m[0],t);e.onclick=()=>{open_(m);show(b)};if(k){e.tabIndex=-1;e.setAttribute('aria-hidden','true')}$('row').append(e)}));
-$('tape').textContent='Har bite mein maza ✦ Momos ✦ Manchurian ✦ Noodles ✦ Maggi ✦ '.repeat(6);
-go();
-const r=M.find(m=>'#'+m[0]===location.hash);if(r)open_(r);
-</script>
-<script src="order.js"></script>
-<script src="offers.js"></script>
-</body>
-</html>
+<body class="pb-24 md:pb-0">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#8b1e1e] to-[#ea580c] flex items-center justify-center font-display font-bold text-white shadow-lg">C</span>
+        <div>
+          <span class="font-display font-bold tracking-widest text-lg text-[#faf6f0]">CHATKORA</span>
+          <span class="block text-[10px] tracking-[0.2em] text-[#d4af37] -mt-1">UNLEASH YOUR CRAVINGS</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-[#faf6f0]/80">
+        <a href="#home" class="hover:text-[#d4af37] transition">Home</a>
+        <a href="#menu" class="hover:text-[#d4af37] transition">Menu</a>
+        <a href="#about" class="hover:text-[#d4af37] transition">About</a>
+        <a href="#contact" class="hover:text-[#d4af37] transition">Contact</a>
+        <a href="https://www.instagram.com/chatkora_21?gwpx=bXY0czE4ZGVoemNu" target="_blank" rel="noopener noreferrer" class="text-[#ea580c] hover:underline">@chatkora_21</a>
+      </nav>
+      <button onclick="openCart()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#8b1e1e] to-[#ea580c] text-white text-sm font-semibold shadow-lg hover:brightness-110 transition">
+        <span>Cart</span>
+        <span id="nav-cart-count" class="bg-black/40 px-2 py-0.5 rounded-full text-xs">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3D CINEMATIC HERO -->
+  <section id="home" class="relative min-h-screen pt-16 flex flex-col lg:flex-row items-center overflow-hidden bg-[radial-gradient(circle_at_70%_40%,rgba(139,30,30,0.28),transparent_55%),radial-gradient(circle_at_20%_80%,rgba(234,88,12,0.14),transparent_45%)]">
+    <div class="relative z-10 max-w-2xl px-6 lg:pl-16 py-12 lg:py-0 text-center lg:text-left">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d4af37]/30 bg-white/5 text-xs tracking-widest uppercase text-[#d4af37] mb-5">
+        Interactive 3D Food Experience
+      </div>
+      <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-tight tracking-wide">
+        <span class="gold-gradient">CHATKORA</span><br />
+        <span class="text-[#faf6f0] text-2xl sm:text-4xl font-semibold tracking-wider">Har Bite Mein Maza!</span>
+      </h1>
+      <p class="mt-4 text-[#faf6f0]/75 text-sm sm:text-base max-w-lg mx-auto lg:mx-0">
+        Chinese • Momos • Fast Food — handcrafted hot in a dark-luxury kitchen. Drag the 3D bowl to rotate 360° or switch signature dishes below.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3 justify-center lg:justify-start">
+        <a href="#menu" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#8b1e1e] to-[#ea580c] text-white font-semibold shadow-xl hover:scale-[1.02] transition">Explore Menu</a>
+        <a href="https://wa.me/919685677446?text=Hi%20CHATKORA!%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-[#d4af37]/50 text-[#faf6f0] font-semibold hover:bg-white/5 transition">Order on WhatsApp</a>
+      </div>
+      <!-- 3D Dish Switcher -->
+      <div class="mt-8 flex flex-wrap gap-2 justify-center lg:justify-start">
+        <button onclick="switchDish('noodles')" id="btn-noodles" class="dish-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-[#d4af37] bg-[#d4af37] text-black transition">3D Noodles Bowl</button>
+        <button onclick="switchDish('momos')" id="btn-momos" class="dish-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-white/20 bg-white/5 text-[#faf6f0] hover:border-[#d4af37] transition">3D Steamed Momos</button>
+        <button onclick="switchDish('manchurian')" id="btn-manchurian" class="dish-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-white/20 bg-white/5 text-[#faf6f0] hover:border-[#d4af37] transition">3D Manchurian</button>
+      </div>
+    </div>
+
+    <!-- Three.js Canvas Container -->
+    <div id="hero-3d-wrap" class="relative w-full lg:w-1/2 h-[380px] sm:h-[480px] lg:h-[620px] cursor-grab active:cursor-grabbing">
+      <div class="absolute bottom-4 right-4 z-10 text-[11px] text-[#faf6f0]/50 bg-black/50 px-3 py-1 rounded-full pointer-events-none">
+        Drag to rotate 360°
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu" class="max-w-7xl mx-auto px-4 py-16">
+    <div class="text-center mb-10">
+      <p class="text-[#d4af37] text-xs tracking-[0.25em] uppercase mb-2">Freshly Prepared</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold">Our Full Menu</h2>
+      <p class="text-sm text-[#faf6f0]/60 mt-2">Choose Half or Full plate where available and add straight to your WhatsApp order.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-8 justify-start md:justify-center"></div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="max-w-5xl mx-auto px-4 py-14">
+    <div class="glass rounded-3xl p-8 sm:p-12 text-center">
+      <p class="text-[#d4af37] text-xs tracking-[0.25em] uppercase mb-2">Our Story</p>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Why CHATKORA?</h2>
+      <p class="text-[#faf6f0]/75 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        At CHATKORA, every wok toss, steamed momo, and crispy fry is made fresh to order with bold Indo-Chinese spices and rich sauces. Whether you are craving fiery Schezwan noodles, cheesy corn Maggi, or piping hot Manchurian, we bring the flavor straight to your table.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT & PAYMENT SECTION -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="glass rounded-3xl p-7">
+        <h3 class="font-display text-xl font-bold mb-3 text-[#d4af37]">Contact & Ordering</h3>
+        <p class="text-sm text-[#faf6f0]/75 mb-5">Order directly via WhatsApp for quick confirmation and fresh preparation.</p>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2">
+            <span class="text-[#faf6f0]/60">WhatsApp</span>
+            <a href="https://wa.me/919685677446" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ea580c] hover:underline">+91 96856 77446</a>
+          </div>
+          <div class="flex items-center justify-between border-b border-white/10 pb-2">
+            <span class="text-[#faf6f0]/60">Instagram</span>
+            <a href="https://www.instagram.com/chatkora_21?gwpx=bXY0czE4ZGVoemNu" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#d4af37] hover:underline">@chatkora_21</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl p-7">
+        <h3 class="font-display text-xl font-bold mb-3 text-[#d4af37]">UPI Payment Info</h3>
+        <p class="text-sm text-[#faf6f0]/75 mb-4">Pay easily via any UPI app and share the payment screenshot on WhatsApp with your order.</p>
+        <div class="bg-black/40 border border-[#d4af37]/25 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs text-[#faf6f0]/50">UPI ID</div>
+            <div id="upi-text" class="font-semibold text-[#faf6f0] tracking-wide">9691897740@sbi</div>
+            <div class="text-xs text-[#faf6f0]/60 mt-1">Pradeep Neeraj • SBI (9823)</div>
+          </div>
+          <button onclick="copyUPI()" id="copy-upi-btn" class="px-3 py-1.5 rounded-lg bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#d4af37] text-xs font-semibold hover:bg-[#d4af37]/25 transition">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-[#faf6f0]/50 px-4">
+    <p class="font-display text-[#d4af37] tracking-widest text-sm mb-1">CHATKORA</p>
+    <p>© 2026 CHATKORA — Unleash Your Cravings. All rights reserved.</p>
+  </footer>
+
+  <!-- MOBILE STICKY CART BAR -->
+  <div id="sticky-cart-bar" class="fixed bottom-3 inset-x-3 z-40 hidden md:hidden">
+    <button onclick="openCart()" class="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-[#8b1e1e] to-[#ea580c] text-white font-semibold shadow-2xl flex items-center justify-between">
+      <span id="sticky-cart-count">0 Items</span>
+      <span id="sticky-cart-total">₹0 • View Cart →</span>
+    </button>
+  </div>
+
+  <!-- CART & CHECKOUT DRAWER -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#111113] border-l border-white/10 flex flex-col">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-[#d4af37]">Your Order</h3>
+        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white">✕</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 border-t border-white/10 bg-[#0d0d0f] space-y-3">
+        <div class="flex justify-between text-sm">
+          <span class="text-[#faf6f0]/70">Total Amount</span>
+          <span id="cart-total" class="font-bold text-lg text-[#d4af37]">₹0</span>
+        </div>
+
+        <input id="cust-name" type="text" placeholder="Your Name" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm outline-none focus:border-[#d4af37]" />
+        <input id="cust-phone" type="tel" placeholder="Mobile Number" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm outline-none focus:border-[#d4af37]" />
+        <input id="cust-address" type="text" placeholder="Delivery Address / Pickup" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm outline-none focus:border-[#d4af37]" />
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="payWithUPI()" class="py-2.5 px-3 rounded-xl border border-[#d4af37]/50 text-[#d4af37] text-xs font-semibold hover:bg-[#d4af37]/10 transition">Pay via UPI App</button>
+          <button onclick="checkoutWhatsApp()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#16a34a] to-[#15803d] text-white text-xs font-semibold hover:brightness-110 transition">Order on WhatsApp</button>
+        </div>
+        <p class="text-[11px] text-[#faf6f0]/50 text-center">If paying via UPI (9691897740@sbi), please send the screenshot on WhatsApp (+91 96856 77446).</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==============================
+    // 1. MENU DATA (22 UPLOADED IMAGES + REVISED PRICES)
+    // ==============================
+    const WHATSAPP_NUMBER = "919685677446";
+    const UPI_ID = "9691897740@sbi";
+    const PAYEE_NAME = "Pradeep Neeraj";
+
+    const MENU_ITEMS = [
+      // Manchurian
+      { id: 1, category: "Manchurian", name: "Dry Manchurian", halfPrice: 60, fullPrice: 90, image: "./images/1000633518.png", desc: "Crispy veg balls tossed in bold soy-garlic dry masala with sesame & peppers." },
+      { id: 2, category: "Manchurian", name: "Gravy Manchurian", halfPrice: 60, fullPrice: 90, image: "./images/1000633520.png", desc: "Soft veg Manchurian simmered in rich dark aromatic Chinese gravy." },
+      { id: 3, category: "Manchurian", name: "Semi Manchurian", halfPrice: 60, fullPrice: 90, image: "./images/1000633523.png", desc: "The perfect balance of glossy thick sauce, crunchy bell peppers & spice." },
+
+      // Noodles
+      { id: 4, category: "Noodles", name: "Veg Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633402.png", desc: "Wok-tossed noodles with crunchy cabbage, carrot, capsicum & soy." },
+      { id: 5, category: "Noodles", name: "Hakka Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633402.png", desc: "Classic smoky street-style Hakka noodles finished with spring onions." },
+      { id: 6, category: "Noodles", name: "Schezwan Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633404.png", desc: "Fiery red chilli-garlic Schezwan tossed noodles for spice lovers." },
+      { id: 7, category: "Noodles", name: "Garlic Noodles", halfPrice: 60, fullPrice: 90, image: "./images/1000633402.png", desc: "Aromatic golden burnt-garlic noodles tossed over high flame." },
+      { id: 8, category: "Noodles", name: "Singapore Noodles", halfPrice: 60, fullPrice: 100, image: "./images/1000633409.png", desc: "Thin golden noodles tossed with sprouts, bell peppers & sesame seeds." },
+      { id: 9, category: "Noodles", name: "Noodles Mix Manchurian", halfPrice: 70, fullPrice: 100, image: "./images/1000633410.png", desc: "Signature wok noodles topped with glazed crispy Manchurian balls." },
+
+      // Rice
+      { id: 10, category: "Rice", name: "Fried Rice", halfPrice: 60, fullPrice: 90, image: "./images/1000633414.png", desc: "Fluffy long-grain rice stir-fried with veggies & light soy seasoning." },
+      { id: 11, category: "Rice", name: "Paneer Rice", halfPrice: null, fullPrice: 120, image: "./images/1000633413.png", desc: "Golden seared paneer cubes tossed with aromatic veggie fried rice." },
+      { id: 12, category: "Rice", name: "Schezwan Rice", halfPrice: 60, fullPrice: 90, image: "./images/1000633412.png", desc: "Spicy red Schezwan fried rice loaded with peas, carrots & scallions." },
+      { id: 13, category: "Rice", name: "Rice Mix Manchurian", halfPrice: 60, fullPrice: 100, image: "./images/1000633414.png", desc: "Hot fried rice crowned with juicy Manchurian balls in dark glaze." },
+
+      // Paneer
+      { id: 14, category: "Paneer", name: "Chilly Paneer", price: 140, image: "./images/1000633420.png", desc: "Cottage cheese cubes tossed with capsicum, onion & spicy chilli sauce." },
+      { id: 15, category: "Paneer", name: "Dry Chilly Paneer", price: 140, image: "./images/1000633420.png", desc: "Crispy golden paneer bites coated in smoky dry chilli-garlic glaze." },
+      { id: 16, category: "Paneer", name: "Paneer 65", price: 160, image: "./images/1000633420.png", desc: "Fiery South-Indian-inspired spiced crispy paneer starter." },
+      { id: 17, category: "Paneer", name: "Honey Chilly Potato", price: 110, image: "./images/1000633427.png", desc: "Crispy potato fingers glazed in sweet honey & red chilli crunch." },
+      { id: 18, category: "Paneer", name: "Crispy Chilly Potato", price: 120, image: "./images/1000633427.png", desc: "Double-fried crispy potato strips tossed in tangy spicy sauce." },
+
+      // Momos
+      { id: 19, category: "Momos", name: "Veg Steam Momos", fullPrice: 80, image: "./images/1000634255.jpg", desc: "Soft pleated steamed dumplings served with fiery red chutney." },
+      { id: 20, category: "Momos", name: "Veg Fry Momos", fullPrice: 90, image: "./images/1000633422.png", desc: "Golden crispy fried momos garnished with scallions & spicy dip." },
+      { id: 21, category: "Momos", name: "Paneer Momos", fullPrice: 100, image: "./images/1000634255.jpg", desc: "Steamed dumplings stuffed with spiced fresh paneer filling." },
+      { id: 22, category: "Momos", name: "Cheese Corn Momos", fullPrice: 100, image: "./images/1000633423.png", desc: "Steaming momos oozing with melted cheese and sweet corn." },
+
+      // Fries
+      { id: 23, category: "Fries", name: "Salted Fries", halfPrice: 60, fullPrice: 90, image: "./images/1000634257.jpg", desc: "Classic golden salted potato fries served with rich tomato ketchup." },
+      { id: 24, category: "Fries", name: "Peri Peri Fries", halfPrice: 60, fullPrice: 90, image: "./images/1000633427.png", desc: "Crispy skin-on fries dusted with bold peri-peri seasoning." },
+      { id: 25, category: "Fries", name: "Masala Fries", halfPrice: 60, fullPrice: 90, image: "./images/1000634257.jpg", desc: "Crunchy fries tossed in CHATKORA signature desi masala blend." },
+
+      // Maggi
+      { id: 26, category: "Maggi", name: "Maggi Masala", price: 50, image: "./images/1000633433.png", desc: "Comforting hot masala Maggi finished with fresh herbs." },
+      { id: 27, category: "Maggi", name: "Cheese Corn Maggi", price: 70, image: "./images/1000633431.png", desc: "Creamy melted cheese Maggi loaded with sweet corn & veggies." },
+      { id: 28, category: "Maggi", name: "Veg Maggi", price: 60, image: "./images/1000633433.png", desc: "Masala Maggi packed with crunchy carrots, peas & capsicum." },
+      { id: 29, category: "Maggi", name: "Punjabi Tadka Maggi", price: 80, image: "./images/1000633433.png", desc: "Desi tadka Maggi tempered with whole red chillies & spices." },
+      { id: 30, category: "Maggi", name: "Peri Peri Maggi", price: 55, image: "./images/1000633434.png", desc: "Zesty peri-peri spiced Maggi finished with a hint of fresh lime." },
+
+      // Bread Samosa
+      { id: 31, category: "Bread Samosa", name: "Masala Bread Samosa", price: 50, image: "./images/1000633638.png", desc: "Crispy flaky pastry stuffed with spiced potato & green peas." },
+      { id: 32, category: "Bread Samosa", name: "Paneer Bread Samosa", price: 60, image: "./images/1000633638.png", desc: "Golden crispy puff filled with savory masala paneer." },
+      { id: 33, category: "Bread Samosa", name: "Cheese Bread Samosa", price: 55, image: "./images/1000633638.png", desc: "Hot flaky puff layered with gooey melted cheese & herbs." }
+    ];
+
+    const CATEGORIES = ["All", "Manchurian", "Noodles", "Rice", "Paneer", "Momos", "Fries", "Maggi", "Bread Samosa"];
+    let activeCategory = "All";
+    let selectedSizes = {};
+    let cart = [];
+
+    function renderCategories() {
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="setCategory('${cat}')"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition ${
+            activeCategory 
