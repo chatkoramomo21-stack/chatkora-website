@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHATKORA | Futuristic Food Experience</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -61,14 +60,10 @@ header{padding:15px 6%;display:flex;justify-content:space-between;align-items:ce
 .banner p{color:#bbb}
 footer{padding:35px;text-align:center;background:#050505;color:#888}
 footer strong{color:var(--red);letter-spacing:3px}
-
-/* FIXED CART BAR */
 #cartBar{position:fixed;bottom:0;left:0;width:100%;z-index:30;background:#171012;border-top:2px solid var(--red);padding:12px 5%;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -5px 25px #000}
 #cartSummary{font-weight:bold}
 #cartSummary small{display:block;color:#bbb;font-weight:normal;margin-top:4px}
 #viewCartBtn{background:linear-gradient(135deg,#ff3545,#a50012);color:white;border:0;border-radius:8px;padding:14px 22px;font-weight:bold;cursor:pointer}
-
-/* MODALS */
 .modal{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:15px}
 .modalBox{background:#171214;border:1px solid #77303b;border-radius:16px;padding:22px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
 .modalHead{display:flex;justify-content:space-between;align-items:center}
@@ -83,6 +78,7 @@ input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;background:#2525
 label{font-size:13px;color:#ddd}
 #checkoutMessage{color:#ffb4bc;overflow-wrap:anywhere}
 .note{color:#aaa;font-size:12px;line-height:1.5}
+#deliveryChargeInfo{color:var(--gold);font-weight:bold;font-size:14px;margin:4px 0 14px}
 @media(max-width:900px){
 #categoryGrid,#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .heroVisual{right:-10%;opacity:.4;width:60%}
@@ -110,7 +106,6 @@ header{padding:12px 4%;flex-wrap:wrap}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -168,13 +163,11 @@ header{padding:12px 4%;flex-wrap:wrap}
 
 <footer><strong>CHATKORA</strong><p>PURE VEGETARIAN FOOD · MADE FRESH</p><small>© CHATKORA. All rights reserved.</small></footer>
 
-<!-- FIXED CART BAR -->
 <div id="cartBar">
 <div id="cartSummary">Your Cart<small>0 items · ₹0</small></div>
 <button id="viewCartBtn" onclick="openCart()">VIEW CART →</button>
 </div>
 
-<!-- CART MODAL -->
 <div class="modal" id="cartModal">
 <div class="modalBox">
 <div class="modalHead">
@@ -187,7 +180,6 @@ header{padding:12px 4%;flex-wrap:wrap}
 </div>
 </div>
 
-<!-- CHECKOUT MODAL -->
 <div class="modal" id="checkoutModal">
 <div class="modalBox">
 <div class="modalHead">
@@ -211,9 +203,12 @@ header{padding:12px 4%;flex-wrap:wrap}
 <div id="deliveryFields" style="display:none">
 <label>Delivery Address</label>
 <textarea id="deliveryAddress"></textarea>
+
 <label>Approximate Distance (KM)</label>
-<input id="deliveryDistance" type="number" min="0.1" max="5" step="0.1">
-<p class="note">Delivery charge ₹8/km, minimum ₹20. Maximum distance 5 KM. Distance is entered by the customer and is not independently verified.</p>
+<input id="deliveryDistance" type="number" min="0.1" max="20" step="0.1" placeholder="Enter distance up to 20 KM">
+
+<p class="note">Delivery charges: 0–7 km ₹20 | Above 7–10 km ₹30 | Above 10–15 km ₹40 | Above 15–20 km ₹50.</p>
+<p id="deliveryChargeInfo">Enter distance to calculate delivery charge.</p>
 </div>
 
 <label>Payment Method</label>
@@ -232,10 +227,7 @@ header{padding:12px 4%;flex-wrap:wrap}
 
 <script>
 const SUPABASE_URL="https://alecyqeeblrzshfrdybs.supabase.co";
-
-// GitHub file mein apni existing Publishable Key privately paste karein.
 const SUPABASE_KEY="sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
-
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let allProducts=[];
@@ -246,11 +238,9 @@ function safe(s){
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
-
 function clean(s){
  return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 }
-
 function groupOf(item){
  const s=clean((item.category||"")+" "+(item.name||""));
  if(s.includes("momo"))return "Momos";
@@ -320,20 +310,15 @@ function imageOf(item){
 async function loadMenu(){
  const status=document.getElementById("status");
  try{
-  const {data,error}=await db
-   .from("menu_items")
+  const {data,error}=await db.from("menu_items")
    .select("id,name,description,price,category,is_available")
-   .eq("is_available",true)
-   .order("name");
-
+   .eq("is_available",true).order("name");
   if(error)throw error;
   allProducts=data||[];
-
   if(!allProducts.length){
    status.textContent="No available menu items found.";
    return;
   }
-
   renderCategories();
   status.textContent="";
  }catch(e){
@@ -347,24 +332,14 @@ function renderCategories(){
   const g=groupOf(item);
   (groups[g]??=[]).push(item);
  });
-
  const priority=["Momos","Noodles","Manchurian","Rice","Maggi","Fries","Bread Samosa"];
- const names=[
-  ...priority.filter(n=>groups[n]),
-  ...Object.keys(groups).filter(n=>!priority.includes(n))
- ];
+ const names=[...priority.filter(n=>groups[n]),...Object.keys(groups).filter(n=>!priority.includes(n))];
 
  document.getElementById("categoryGrid").innerHTML=names.map(name=>`
   <div class="category" data-category="${safe(name)}">
-   <img src="${categoryPhotos[name]||"photos/chilly-paneer.jpg"}"
-    alt="${safe(name)}" loading="lazy"
-    onerror="this.style.display='none'">
-   <div class="catText">
-    <h3>${safe(name)}</h3>
-    <p>${groups[name].length} ITEMS · EXPLORE ↗</p>
-   </div>
-  </div>
- `).join("");
+   <img src="${categoryPhotos[name]||"photos/chilly-paneer.jpg"}" alt="${safe(name)}" loading="lazy" onerror="this.style.display='none'">
+   <div class="catText"><h3>${safe(name)}</h3><p>${groups[name].length} ITEMS · EXPLORE ↗</p></div>
+  </div>`).join("");
 
  document.querySelectorAll(".category").forEach(card=>{
   card.addEventListener("click",()=>openCategory(card.dataset.category));
@@ -373,147 +348,129 @@ function renderCategories(){
 
 function openCategory(name){
  const products=allProducts.filter(item=>groupOf(item)===name);
-
  document.getElementById("categoryTitle").textContent=name.toUpperCase();
-
  document.getElementById("productGrid").innerHTML=products.map(item=>{
   const inCart=cart.find(x=>x.id===item.id);
-  const qty=inCart?inCart.qty:0;
-
-  return `
-   <article class="product">
-    <img src="${imageOf(item)}" alt="${safe(item.name)}"
-     loading="lazy"
-     onerror="this.onerror=null;this.src='${categoryPhotos[name]||"photos/chilly-paneer.jpg"}'">
-    <div class="productInfo">
-     <h3>${safe(item.name)}</h3>
-     <p>${safe(item.description||"Freshly prepared vegetarian food.")}</p>
-     <div class="price">₹${Number(item.price).toFixed(0)}</div>
-     <div id="productControl-${safe(item.id)}">
-      ${productControl(item,qty)}
-     </div>
-    </div>
-   </article>
-  `;
+  return `<article class="product">
+   <img src="${imageOf(item)}" alt="${safe(item.name)}" loading="lazy"
+    onerror="this.onerror=null;this.src='${categoryPhotos[name]||"photos/chilly-paneer.jpg"}'">
+   <div class="productInfo">
+    <h3>${safe(item.name)}</h3>
+    <p>${safe(item.description||"Freshly prepared vegetarian food.")}</p>
+    <div class="price">₹${Number(item.price).toFixed(0)}</div>
+    <div id="productControl-${safe(item.id)}">${productControl(item,inCart?inCart.qty:0)}</div>
+   </div>
+  </article>`;
  }).join("");
-
  document.getElementById("productSection").style.display="block";
  document.getElementById("productSection").scrollIntoView({behavior:"smooth"});
 }
 
 function productControl(item,qty){
- if(qty===0){
-  return `<button class="addBtn" onclick="addToCart('${safe(item.id)}')">+ ADD TO CART</button>`;
- }
-
- return `
-  <div class="qtyControls">
-   <button onclick="updateQty('${safe(item.id)}',-1)">−</button>
-   <span>${qty} ADDED</span>
-   <button onclick="updateQty('${safe(item.id)}',1)">+</button>
-  </div>
- `;
+ if(qty===0)return `<button class="addBtn" onclick="addToCart('${safe(item.id)}')">+ ADD TO CART</button>`;
+ return `<div class="qtyControls">
+  <button onclick="updateQty('${safe(item.id)}',-1)">−</button>
+  <span>${qty} ADDED</span>
+  <button onclick="updateQty('${safe(item.id)}',1)">+</button>
+ </div>`;
 }
-
 function addToCart(id){
  const product=allProducts.find(x=>x.id===id);
  if(!product)return;
-
  const found=cart.find(x=>x.id===id);
  if(found)found.qty++;
- else cart.push({
-  id:product.id,
-  name:product.name,
-  price:Number(product.price),
-  qty:1
- });
-
+ else cart.push({id:product.id,name:product.name,price:Number(product.price),qty:1});
  refreshProductControl(id);
  updateCartUI();
 }
-
 function updateQty(id,amount){
  const found=cart.find(x=>x.id===id);
  if(!found)return;
-
  found.qty+=amount;
  if(found.qty<=0)cart=cart.filter(x=>x.id!==id);
-
  refreshProductControl(id);
  updateCartUI();
 }
-
 function refreshProductControl(id){
  const product=allProducts.find(x=>x.id===id);
  const control=document.getElementById("productControl-"+id);
  if(!product||!control)return;
-
  const found=cart.find(x=>x.id===id);
  control.innerHTML=productControl(product,found?found.qty:0);
 }
+function cartCount(){return cart.reduce((sum,x)=>sum+x.qty,0)}
+function cartTotal(){return cart.reduce((sum,x)=>sum+x.price*x.qty,0)}
 
-function cartCount(){
- return cart.reduce((sum,x)=>sum+x.qty,0);
+function deliveryCharge(km){
+ if(!Number.isFinite(km)||km<=0||km>20)return null;
+ if(km<=7)return 20;
+ if(km<=10)return 30;
+ if(km<=15)return 40;
+ return 50;
 }
 
-function cartTotal(){
- return cart.reduce((sum,x)=>sum+x.price*x.qty,0);
+function updateCheckoutEstimate(){
+ const orderType=document.getElementById("orderType").value;
+ const info=document.getElementById("deliveryChargeInfo");
+ const distanceInput=document.getElementById("deliveryDistance");
+ const km=Number(distanceInput.value);
+ let charge=0;
+
+ if(orderType==="delivery"){
+  charge=deliveryCharge(km);
+  if(charge===null){
+   info.textContent=km>20?"Delivery is not available above 20 KM.":"Enter delivery distance.";
+   info.style.color="#ff6b78";
+   document.getElementById("checkoutTotal").textContent="Food Total: ₹"+cartTotal();
+   return;
+  }
+  info.style.color="var(--gold)";
+  info.textContent="Delivery Charge: ₹"+charge;
+ }else{
+  info.textContent="";
+ }
+
+ document.getElementById("checkoutTotal").textContent=
+  "Total: ₹"+(cartTotal()+charge);
 }
 
 function updateCartUI(){
  const count=cartCount();
- const bar=document.getElementById("cartBar");
-
- bar.style.display=count>0?"flex":"none";
-
+ document.getElementById("cartBar").style.display=count>0?"flex":"none";
  document.getElementById("cartSummary").innerHTML=
   `YOUR CART <small>${count} items · ₹${cartTotal()}</small>`;
-
  renderCart();
 }
-
 function renderCart(){
  const box=document.getElementById("cartItems");
-
  if(!cart.length){
   box.innerHTML='<p class="note">Your cart is empty.</p>';
  }else{
   box.innerHTML=cart.map(x=>`
    <div class="cartLine">
-    <div>
-     <strong>${safe(x.name)}</strong><br>
-     <small>₹${x.price} × ${x.qty} = ₹${x.price*x.qty}</small>
-    </div>
+    <div><strong>${safe(x.name)}</strong><br>
+    <small>₹${x.price} × ${x.qty} = ₹${x.price*x.qty}</small></div>
     <div>
      <button onclick="updateQty('${safe(x.id)}',-1)">−</button>
      <button onclick="updateQty('${safe(x.id)}',1)">+</button>
     </div>
-   </div>
-  `).join("");
+   </div>`).join("");
  }
-
  document.getElementById("cartTotal").textContent="Total: ₹"+cartTotal();
- document.getElementById("checkoutTotal").textContent="Total: ₹"+cartTotal();
+ updateCheckoutEstimate();
 }
-
 function openCart(){
  renderCart();
  document.getElementById("cartModal").style.display="flex";
 }
-
 function openCheckout(){
- if(!cart.length){
-  alert("Please add products to your cart.");
-  return;
- }
+ if(!cart.length){alert("Please add products to your cart.");return;}
  closeModal("cartModal");
  renderCart();
  document.getElementById("checkoutModal").style.display="flex";
+ updateCheckoutEstimate();
 }
-
-function closeModal(id){
- document.getElementById(id).style.display="none";
-}
+function closeModal(id){document.getElementById(id).style.display="none"}
 
 document.querySelectorAll(".modal").forEach(modal=>{
  modal.addEventListener("click",e=>{
@@ -525,52 +482,44 @@ function showCategories(){
  document.getElementById("productSection").style.display="none";
  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
 }
-
 function toggleDelivery(){
  const delivery=document.getElementById("orderType").value==="delivery";
  document.getElementById("deliveryFields").style.display=delivery?"block":"none";
  document.getElementById("deliveryAddress").required=delivery;
  document.getElementById("deliveryDistance").required=delivery;
+ updateCheckoutEstimate();
 }
-
 document.getElementById("orderType").addEventListener("change",toggleDelivery);
+document.getElementById("deliveryDistance").addEventListener("input",updateCheckoutEstimate);
 
 document.getElementById("checkoutForm").addEventListener("submit",async function(e){
  e.preventDefault();
-
- if(!cart.length){
-  alert("Your cart is empty.");
-  return;
- }
+ if(!cart.length){alert("Your cart is empty.");return;}
 
  const customerName=document.getElementById("customerName").value.trim();
  const phone=document.getElementById("customerPhone").value.trim();
  const orderType=document.getElementById("orderType").value;
  const address=document.getElementById("deliveryAddress").value.trim();
  const paymentMethod=document.getElementById("paymentMethod").value;
-
  let deliveryKm=0;
+ let charge=0;
 
  if(orderType==="delivery"){
   deliveryKm=Number(document.getElementById("deliveryDistance").value);
-  if(address.length<5||deliveryKm<0.1||deliveryKm>5){
-   alert("Enter a valid delivery address and distance up to 5 KM.");
+  charge=deliveryCharge(deliveryKm);
+  if(address.length<5||charge===null){
+   alert("Enter a valid address and delivery distance up to 20 KM.");
    return;
   }
  }
 
  const button=document.getElementById("placeOrderBtn");
  const message=document.getElementById("checkoutMessage");
-
  button.disabled=true;
  message.textContent="Placing your order...";
 
  try{
-  const cartItems=cart.map(item=>({
-   id:item.id,
-   quantity:item.qty
-  }));
-
+  const cartItems=cart.map(item=>({id:item.id,quantity:item.qty}));
   const {data,error}=await db.rpc("place_chatkora_order",{
    p_customer_name:customerName,
    p_phone:phone,
@@ -580,22 +529,18 @@ document.getElementById("checkoutForm").addEventListener("submit",async function
    p_delivery_km:deliveryKm,
    p_items:cartItems
   });
-
   if(error)throw error;
 
   message.textContent="Your order has been placed! Order ID: "+data;
   alert("CHATKORA: Your order has been placed successfully!");
-
   cart=[];
   updateCartUI();
   document.getElementById("checkoutForm").reset();
   toggleDelivery();
-
   setTimeout(()=>{
    closeModal("checkoutModal");
    message.textContent="";
   },2500);
-
  }catch(error){
   message.textContent="Order failed: "+error.message;
  }finally{
@@ -607,6 +552,5 @@ loadMenu();
 toggleDelivery();
 updateCartUI();
 </script>
-
 </body>
 </html>
