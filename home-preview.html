@@ -4,122 +4,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHATKORA | Premium Veg Chinese</title>
+<title>CHATKORA | Futuristic Food Experience</title>
+<meta name="description" content="Discover delicious vegetarian Chinese food at CHATKORA.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;background:#111;border-bottom:1px solid #3b1111}
-.logo{font-size:30px;font-weight:900;color:#ff3434;letter-spacing:2px}
-header a,.btn{background:#e51c2a;color:white;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:bold}
-.hero{min-height:390px;padding:70px 7%;display:flex;align-items:center;background:radial-gradient(circle at 80% 40%,#681010,#170707 45%,#080808 75%)}
-.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.05;margin:0 0 18px}
-.hero h1 span{color:#ff3434}
-.hero p{color:#ccc;font-size:17px;max-width:480px;line-height:1.6}
-.section{padding:45px 6%}
-.heading{font-size:30px;margin:0 0 25px}
-.heading span{color:#ff3434}
-#categoryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.category{height:220px;position:relative;border:1px solid #492020;border-radius:17px;overflow:hidden;cursor:pointer;background:#1a1010;transition:.25s}
-.category:hover{transform:translateY(-6px);border-color:#ff3434;box-shadow:0 10px 30px #7c101044}
-.category img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
-.category:hover img{transform:scale(1.07)}
-.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.95),rgba(0,0,0,.05) 80%)}
-.categoryText{position:absolute;z-index:1;bottom:17px;left:18px;right:12px}
-.category h3{font-size:23px;margin:0 0 7px}
-.category p{margin:0;color:#ddd;font-size:13px}
-#productSection{display:none}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.back{border:1px solid #a52b2b;background:#1a0b0b;color:white;padding:10px 16px;border-radius:8px;cursor:pointer}
-#productGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.product{background:#151515;border:1px solid #292020;border-radius:15px;overflow:hidden;transition:.2s}
-.product:hover{transform:translateY(-4px);border-color:#9d2929}
-.product img{width:100%;height:190px;object-fit:cover;display:block;background:#241010}
-.productInfo{padding:17px}
-.productInfo h3{margin:0 0 8px;font-size:19px}
-.productInfo p{color:#aaa;font-size:13px;min-height:32px}
-.price{font-size:20px;color:#ff5555;font-weight:bold;margin:12px 0}
-.orderBtn{width:100%;border:0;background:#e51c2a;color:white;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer}
-#status{color:#bbb;padding:18px 0}
-footer{text-align:center;padding:30px;color:#888;border-top:1px solid #292020}
-@media(max-width:600px){
- header{padding:17px 5%}.logo{font-size:23px}
- .hero{padding:55px 6%}.section{padding:32px 5%}
- .category{height:190px}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
+:root{--red:#ff2638;--gold:#ffb84a;--muted:#aaa}
+a{text-decoration:none;color:inherit}
+header{height:78px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#090909ed;border-bottom:1px solid #291013;position:sticky;top:0;z-index:20;backdrop-filter:blur(15px)}
+.logo{font-size:29px;font-weight:1000;letter-spacing:3px;color:var(--red);text-shadow:0 0 20px #ff263855}
+.nav{display:flex;align-items:center;gap:25px;color:#ddd;font-size:13px}
+.nav a:hover{color:var(--red)}
+.orderLink{background:linear-gradient(135deg,#ff3645,#a90013);padding:13px 20px;border-radius:8px;font-weight:bold;box-shadow:0 0 25px #ff263833}
+.hero{min-height:650px;position:relative;display:flex;align-items:center;padding:70px 8%;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#501018 0%,#20090d 30%,#080808 70%)}
+.hero:before{content:"";position:absolute;width:500px;height:500px;border:1px solid #ff263822;border-radius:50%;right:7%;top:10%;box-shadow:0 0 90px #ff263822,inset 0 0 80px #ff263811}
+.heroText{position:relative;z-index:3;max-width:570px}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(55px,8vw,105px);line-height:.95;margin:22px 0;font-weight:1000;letter-spacing:-5px}
+.hero h1 span{color:var(--red);text-shadow:0 0 35px #ff263866}
+.hero p{font-size:17px;line-height:1.8;color:#c4c4c4;max-width:460px}
+.heroButtons{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.primaryBtn,.secondaryBtn{padding:16px 24px;border-radius:8px;font-size:13px;font-weight:bold;display:inline-block}
+.primaryBtn{background:linear-gradient(135deg,#ff3545,#a50012);box-shadow:0 0 30px #ff263833}
+.secondaryBtn{border:1px solid #74313a;background:#160b0d}
+.heroVisual{position:absolute;right:5%;width:43%;max-width:590px;aspect-ratio:1;display:grid;place-items:center;perspective:900px}
+.heroRing{position:absolute;width:90%;height:90%;border:1px solid #ff344455;border-radius:50%;transform:rotateX(65deg);box-shadow:0 0 40px #ff263822}
+.heroRing.two{width:70%;height:70%;transform:rotateX(65deg) rotateZ(35deg)}
+.heroFood{width:80%;height:80%;object-fit:cover;border-radius:50%;border:3px solid #5c1b24;box-shadow:0 0 70px #ff263844;animation:float 5s ease-in-out infinite;transform:translateZ(40px)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+.section{padding:85px 7%}
+.sectionHead{text-align:center;margin-bottom:42px}
+.kicker{color:var(--red);font-size:11px;font-weight:bold;letter-spacing:5px}
+.sectionHead h2{font-size:clamp(32px,5vw,52px);margin:12px 0}
+.sectionHead h2 span{color:var(--red)}
+.sectionHead p{color:var(--muted);font-size:14px}
+#categoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.category{height:275px;position:relative;border-radius:15px;overflow:hidden;border:1px solid #42151c;cursor:pointer;background:#160b0d;transform-style:preserve-3d;transition:.35s}
+.category:hover{transform:perspective(800px) rotateY(-5deg) translateY(-8px);border-color:var(--red);box-shadow:0 20px 45px #ff263822}
+.category img{height:100%;width:100%;object-fit:cover;transition:.5s}
+.category:hover img{transform:scale(1.1)}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050505 0%,#050505aa 30%,transparent 85%)}
+.catText{position:absolute;z-index:2;bottom:20px;left:20px}
+.catText h3{font-size:23px;margin:0 0 7px}
+.catText p{font-size:12px;color:#ddd;margin:0}
+#status{color:#aaa;text-align:center;padding:20px}
+#productSection{display:none;background:#0d090a}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px;flex-wrap:wrap}
+.topline h2{font-size:34px;margin:0}
+.back{background:#1a0c0f;color:white;border:1px solid #6b202a;padding:12px 17px;border-radius:8px;cursor:pointer}
+#productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{background:linear-gradient(145deg,#1c1113,#0c0c0c);border:1px solid #352025;border-radius:14px;overflow:hidden;transition:.3s}
+.product:hover{transform:translateY(-7px);border-color:#a32b3b;box-shadow:0 15px 35px #ff26381a}
+.product img{width:100%;height:205px;object-fit:cover;display:block}
+.productInfo{padding:18px}
+.productInfo h3{font-size:17px;margin:0 0 9px}
+.productInfo p{font-size:12px;color:#aaa;line-height:1.5;min-height:32px}
+.price{color:var(--gold);font-size:22px;font-weight:bold;margin:14px 0}
+.orderBtn{width:100%;border:0;background:linear-gradient(135deg,#ff3545,#a50012);color:white;padding:13px;border-radius:7px;font-weight:bold;cursor:pointer}
+.banner{margin:0 7% 70px;padding:55px 7%;border:1px solid #52202a;border-radius:18px;background:radial-gradient(ellipse at right,#54101b,#16090c 65%);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.banner h2{font-size:clamp(28px,4vw,45px);margin:10px 0}
+.banner p{color:#bbb}
+footer{padding:40px 7%;background:#050505;border-top:1px solid #291013;color:#777;text-align:center}
+footer strong{color:var(--red);letter-spacing:3px}
+.reveal{animation:appear .7s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+ #categoryGrid,#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .heroVisual{right:-10%;opacity:.5;width:65%}
+ .heroText{z-index:4}
+}
+@media(max-width:560px){
+ header{height:65px;padding:0 5%}
+ .logo{font-size:23px}
+ .nav{gap:10px}
+ .nav .hideMobile{display:none}
+ .orderLink{padding:11px 12px;font-size:11px}
+ .hero{min-height:580px;padding:65px 6%}
+ .hero h1{letter-spacing:-3px}
+ .heroVisual{width:95%;right:-30%;opacity:.27}
+ .section{padding:60px 5%}
+ #categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .category{height:195px}
+ .catText{left:12px;bottom:14px}
+ .catText h3{font-size:17px}
+ #productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .product img{height:135px}
+ .productInfo{padding:12px}
+ .productInfo h3{font-size:14px}
+ .price{font-size:18px}
+ .banner{margin:0 5% 45px;padding:30px 20px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">CHATKORA</div>
- <a href="order.html">ORDER NOW</a>
+ <a href="#" class="logo">CHATKORA</a>
+ <nav class="nav">
+  <a class="hideMobile" href="#home">HOME</a>
+  <a class="hideMobile" href="#menu">MENU</a>
+  <a class="orderLink" href="order.html">ORDER NOW ↗</a>
+ </nav>
 </header>
 
-<section class="hero">
- <div>
-  <h1>CRAVE IT.<br><span>TASTE IT.</span></h1>
-  <p>Discover delicious vegetarian Chinese food. Freshly prepared, full of flavour and made for your cravings.</p>
-  <a class="btn" href="#menu">EXPLORE MENU</a>
+<section class="hero" id="home">
+ <div class="heroText reveal">
+  <div class="eyebrow">THE FUTURE OF FOOD</div>
+  <h1>FEEL THE<br><span>FLAVOUR.</span></h1>
+  <p>Bold flavours. Fresh vegetarian food. A whole new way to experience your favourite Chinese street food.</p>
+  <div class="heroButtons">
+   <a href="#menu" class="primaryBtn">EXPLORE MENU ↗</a>
+   <a href="order.html" class="secondaryBtn">ORDER ONLINE</a>
+  </div>
+ </div>
+ <div class="heroVisual">
+  <div class="heroRing"></div>
+  <div class="heroRing two"></div>
+  <img class="heroFood" src="photos/veg-steam-momos.jpg" alt="Vegetarian steamed momos">
  </div>
 </section>
 
 <section class="section" id="menu">
- <h2 class="heading">EXPLORE <span>OUR MENU</span></h2>
- <div id="status">Loading delicious food...</div>
+ <div class="sectionHead">
+  <div class="kicker">DISCOVER YOUR CRAVINGS</div>
+  <h2>EXPLORE <span>THE MENU</span></h2>
+  <p>Choose your favourite category and discover the flavours.</p>
+ </div>
+ <div id="status">Loading menu...</div>
  <div id="categoryGrid"></div>
 </section>
 
 <section class="section" id="productSection">
  <div class="topline">
-  <h2 class="heading" id="categoryTitle">Our Food</h2>
-  <button class="back" onclick="showCategories()">← All Categories</button>
+  <h2 id="categoryTitle">Our Menu</h2>
+  <button class="back" onclick="showCategories()">← ALL CATEGORIES</button>
  </div>
  <div id="productGrid"></div>
 </section>
 
-<footer>© CHATKORA · Pure Vegetarian Food</footer>
+<section class="banner">
+ <div>
+  <div class="kicker">YOUR CRAVINGS. OUR PASSION.</div>
+  <h2>READY TO TASTE<br>THE DIFFERENCE?</h2>
+  <p>Freshly prepared vegetarian favourites are waiting for you.</p>
+ </div>
+ <a href="order.html" class="primaryBtn">ORDER NOW ↗</a>
+</section>
+
+<footer>
+ <strong>CHATKORA</strong>
+ <p>PURE VEGETARIAN FOOD · MADE FRESH</p>
+ <small>© CHATKORA. All rights reserved.</small>
+</footer>
 
 <script>
 const SUPABASE_URL="https://alecyqeeblrzshfrdybs.supabase.co";
-const SUPABASE_KEY="sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
-const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+/* Yahan apni existing Publishable Key privately add karein.
+   Service role ya secret key kabhi use na karein. */
+const SUPABASE_KEY="sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
+
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let allProducts=[];
 
-const photo={
- "cheese-corn-maggi.jpg":"cheese corn maggi",
- "cheese-corn-momos.jpg":"cheese corn momos",
- "chilly-paneer.jpg":"chilli paneer",
- "dry-chilly-paneer.jpg":"dry chilli paneer",
- "dry-manchurian.jpg":"dry manchurian",
- "fried-rice.jpg":"fried rice",
- "garlic-noodles.jpg":"garlic noodles",
- "gravy-manchurian.jpg":"gravy manchurian",
- "hakka-noodles.jpg":"hakka noodles",
- "masala-fries.jpg":"masala fries",
- "masala-maggi.jpg":"masala maggi",
- "masala-patties.jpg":"masala patties",
- "noodles-mix-manchurian.jpg":"noodles mix manchurian",
- "paneer-65.jpg":"paneer 65",
- "paneer-patties.jpg":"paneer patties",
- "paneer-rice.jpg":"paneer rice",
- "peri-peri-fries.jpg":"peri peri fries",
- "peri-peri-maggi.jpg":"peri peri maggi",
- "punjabi-tadka-maggi.jpg":"punjabi tadka maggi",
- "rice-mix-manchurian.jpg":"rice mix manchurian",
- "salted-fries.jpg":"salted fries",
- "schezwan-noodles.jpg":"schezwan noodles",
- "schezwan-rice.jpg":"schezwan rice",
- "semi-manchurian.jpg":"semi manchurian",
- "singapore-noodles.jpg":"singapore noodles",
- "veg-fry-momos.jpg":"veg fry momos",
- "veg-maggi.jpg":"veg maggi",
- "veg-noodles.jpg":"veg noodles",
- "veg-steam-momos.jpg":"veg steam momos"
-};
-
-const categoryPhoto={
+const categoryPhotos={
  "Momos":"photos/veg-steam-momos.jpg",
  "Noodles":"photos/hakka-noodles.jpg",
  "Manchurian":"photos/dry-manchurian.jpg",
@@ -130,15 +181,12 @@ const categoryPhoto={
  "Other Items":"photos/chilly-paneer.jpg"
 };
 
-function normalize(s){
- return String(s||"").toLowerCase()
- .replace(/full|half/g," ")
- .replace(/[^a-z0-9]+/g," ")
- .trim();
+function clean(s){
+ return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 }
 
-function getGroup(item){
- const s=normalize((item.category||"")+" "+(item.name||""));
+function groupOf(item){
+ const s=clean((item.category||"")+" "+(item.name||""));
  if(s.includes("momo"))return "Momos";
  if(s.includes("noodle"))return "Noodles";
  if(s.includes("manchurian"))return "Manchurian";
@@ -150,56 +198,59 @@ function getGroup(item){
  return c?c.replace(/\b\w/g,x=>x.toUpperCase()):"Other Items";
 }
 
-function getPhoto(item){
- const s=normalize(item.name);
- const rules=[
-  ["cheese-corn-maggi.jpg",["cheese corn maggi"]],
-  ["cheese-corn-momos.jpg",["cheese corn momo"]],
-  ["dry-chilly-paneer.jpg",["dry chilli paneer","dry chilly paneer"]],
-  ["chilly-paneer.jpg",["chilli paneer","chilly paneer"]],
-  ["dry-manchurian.jpg",["dry manchurian"]],
-  ["gravy-manchurian.jpg",["gravy manchurian"]],
-  ["semi-manchurian.jpg",["semi manchurian"]],
-  ["noodles-mix-manchurian.jpg",["noodles mix manchurian"]],
-  ["rice-mix-manchurian.jpg",["rice mix manchurian"]],
-  ["paneer-65.jpg",["paneer 65"]],
-  ["paneer-rice.jpg",["paneer rice"]],
-  ["fried-rice.jpg",["fried rice"]],
-  ["schezwan-rice.jpg",["schezwan rice"]],
-  ["garlic-noodles.jpg",["garlic noodles"]],
-  ["singapore-noodles.jpg",["singapore noodles"]],
-  ["schezwan-noodles.jpg",["schezwan noodles"]],
-  ["hakka-noodles.jpg",["hakka noodles"]],
-  ["veg-noodles.jpg",["veg noodles"]],
-  ["veg-steam-momos.jpg",["steam momo","steamed momo"]],
-  ["veg-fry-momos.jpg",["fried momo","fry momo"]],
-  ["masala-fries.jpg",["masala fries"]],
-  ["peri-peri-fries.jpg",["peri peri fries"]],
-  ["salted-fries.jpg",["salted fries"]],
-  ["punjabi-tadka-maggi.jpg",["punjabi tadka"]],
-  ["peri-peri-maggi.jpg",["peri peri maggi"]],
-  ["masala-maggi.jpg",["masala maggi"]],
-  ["veg-maggi.jpg",["veg maggi"]],
-  ["paneer-patties.jpg",["paneer patties"]],
-  ["masala-patties.jpg",["masala patties"]]
+function imageOf(item){
+ const s=clean(item.name);
+ const matches=[
+ ["cheese corn maggi","cheese-corn-maggi.jpg"],
+ ["cheese corn momo","cheese-corn-momos.jpg"],
+ ["dry chilly paneer","dry-chilly-paneer.jpg"],
+ ["dry chilli paneer","dry-chilly-paneer.jpg"],
+ ["chilly paneer","chilly-paneer.jpg"],
+ ["chilli paneer","chilly-paneer.jpg"],
+ ["dry manchurian","dry-manchurian.jpg"],
+ ["gravy manchurian","gravy-manchurian.jpg"],
+ ["semi manchurian","semi-manchurian.jpg"],
+ ["noodles mix manchurian","noodles-mix-manchurian.jpg"],
+ ["rice mix manchurian","rice-mix-manchurian.jpg"],
+ ["paneer 65","paneer-65.jpg"],
+ ["paneer rice","paneer-rice.jpg"],
+ ["fried rice","fried-rice.jpg"],
+ ["schezwan rice","schezwan-rice.jpg"],
+ ["garlic noodles","garlic-noodles.jpg"],
+ ["singapore noodles","singapore-noodles.jpg"],
+ ["schezwan noodles","schezwan-noodles.jpg"],
+ ["hakka noodles","hakka-noodles.jpg"],
+ ["veg noodles","veg-noodles.jpg"],
+ ["steam momo","veg-steam-momos.jpg"],
+ ["steamed momo","veg-steam-momos.jpg"],
+ ["fried momo","veg-fry-momos.jpg"],
+ ["fry momo","veg-fry-momos.jpg"],
+ ["masala fries","masala-fries.jpg"],
+ ["peri peri fries","peri-peri-fries.jpg"],
+ ["salted fries","salted-fries.jpg"],
+ ["punjabi tadka","punjabi-tadka-maggi.jpg"],
+ ["peri peri maggi","peri-peri-maggi.jpg"],
+ ["masala maggi","masala-maggi.jpg"],
+ ["veg maggi","veg-maggi.jpg"],
+ ["paneer patties","paneer-patties.jpg"],
+ ["masala patties","masala-patties.jpg"]
  ];
-
- for(const [file,terms] of rules){
-  if(terms.some(term=>s.includes(term)))return "photos/"+file;
+ for(const [term,file] of matches){
+  if(s.includes(term))return "photos/"+file;
  }
- return categoryPhoto[getGroup(item)]||"photos/chilly-paneer.jpg";
+ return categoryPhotos[groupOf(item)]||"photos/chilly-paneer.jpg";
 }
 
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
 async function loadMenu(){
  const status=document.getElementById("status");
  if(SUPABASE_KEY.includes("PASTE_YOUR")){
-  status.textContent="Please add your existing Supabase Publishable Key in this file.";
+  status.textContent="Supabase Publishable Key add karein.";
   return;
  }
  try{
@@ -214,57 +265,50 @@ async function loadMenu(){
   }
   renderCategories();
   status.textContent="";
- }catch(err){
-  status.textContent="Menu load nahi hua: "+err.message;
+ }catch(e){
+  status.textContent="Menu load error: "+e.message;
  }
 }
 
 function renderCategories(){
  const groups={};
  allProducts.forEach(item=>{
-  const group=getGroup(item);
-  if(!groups[group])groups[group]=[];
-  groups[group].push(item);
+  const g=groupOf(item);
+  (groups[g]??=[]).push(item);
  });
- const preferred=["Momos","Noodles","Manchurian","Rice","Maggi","Fries","Bread Samosa"];
- const names=[
-  ...preferred.filter(n=>groups[n]),
-  ...Object.keys(groups).filter(n=>!preferred.includes(n))
- ];
- document.getElementById("categoryGrid").innerHTML=names.map(name=>{
-  const src=categoryPhoto[name]||"photos/chilly-paneer.jpg";
-  return `
-   <div class="category" data-category="${escapeHTML(name)}">
-    <img src="${src}" alt="${escapeHTML(name)}" loading="lazy"
-     onerror="this.style.display='none'">
-    <div class="categoryText">
-     <h3>${escapeHTML(name)}</h3>
-     <p>${groups[name].length} items · Explore now →</p>
-    </div>
-   </div>`;
- }).join("");
+ const priority=["Momos","Noodles","Manchurian","Rice","Maggi","Fries","Bread Samosa"];
+ const names=[...priority.filter(n=>groups[n]),...Object.keys(groups).filter(n=>!priority.includes(n))];
+
+ document.getElementById("categoryGrid").innerHTML=names.map(name=>`
+  <div class="category reveal" data-category="${safe(name)}">
+   <img src="${categoryPhotos[name]||"photos/chilly-paneer.jpg"}"
+    alt="${safe(name)}" loading="lazy"
+    onerror="this.style.display='none'">
+   <div class="catText">
+    <h3>${safe(name)}</h3>
+    <p>${groups[name].length} ITEMS · EXPLORE ↗</p>
+   </div>
+  </div>`).join("");
+
  document.querySelectorAll(".category").forEach(card=>{
   card.addEventListener("click",()=>openCategory(card.dataset.category));
  });
 }
 
 function openCategory(name){
- const items=allProducts.filter(item=>getGroup(item)===name);
- document.getElementById("categoryTitle").textContent=name;
- document.getElementById("productGrid").innerHTML=items.map(item=>{
-  const src=getPhoto(item);
-  return `
-   <div class="product">
-    <img src="${src}" alt="${escapeHTML(item.name)}" loading="lazy"
-     onerror="this.onerror=null;this.src='${categoryPhoto[name]||"photos/chilly-paneer.jpg"}'">
-    <div class="productInfo">
-     <h3>${escapeHTML(item.name)}</h3>
-     <p>${escapeHTML(item.description||"Freshly prepared vegetarian food.")}</p>
-     <div class="price">₹${Number(item.price).toFixed(0)}</div>
-     <button class="orderBtn" onclick="goOrder()">ORDER NOW</button>
-    </div>
-   </div>`;
- }).join("");
+ const items=allProducts.filter(item=>groupOf(item)===name);
+ document.getElementById("categoryTitle").textContent=name.toUpperCase();
+ document.getElementById("productGrid").innerHTML=items.map(item=>`
+  <article class="product reveal">
+   <img src="${imageOf(item)}" alt="${safe(item.name)}" loading="lazy"
+    onerror="this.onerror=null;this.src='${categoryPhotos[name]||"photos/chilly-paneer.jpg"}'">
+   <div class="productInfo">
+    <h3>${safe(item.name)}</h3>
+    <p>${safe(item.description||"Freshly prepared vegetarian food.")}</p>
+    <div class="price">₹${Number(item.price).toFixed(0)}</div>
+    <button class="orderBtn" onclick="goOrder()">ORDER NOW ↗</button>
+   </div>
+  </article>`).join("");
  document.getElementById("productSection").style.display="block";
  document.getElementById("productSection").scrollIntoView({behavior:"smooth"});
 }
@@ -273,7 +317,8 @@ function showCategories(){
  document.getElementById("productSection").style.display="none";
  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
 }
-function goOrder(){window.location.href="order.html"}
+function goOrder(){location.href="order.html"}
+
 loadMenu();
 </script>
 </body>
