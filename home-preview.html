@@ -5,166 +5,252 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHATKORA | Futuristic Food Experience</title>
-<meta name="description" content="Discover delicious vegetarian Chinese food at CHATKORA.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
-:root{--red:#ff2638;--gold:#ffb84a;--muted:#aaa}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+:root{--red:#ff2638;--gold:#ffb84a}
 a{text-decoration:none;color:inherit}
-header{min-height:75px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#090909ed;border-bottom:1px solid #291013;position:sticky;top:0;z-index:20;backdrop-filter:blur(15px)}
-.logo{font-size:29px;font-weight:1000;letter-spacing:3px;color:var(--red)}
-.nav{display:flex;align-items:center;gap:22px;color:#ddd;font-size:12px;font-weight:bold}
+header{padding:15px 6%;display:flex;justify-content:space-between;align-items:center;background:#090909ed;border-bottom:1px solid #39131a;position:sticky;top:0;z-index:20}
+.logo{font-size:27px;font-weight:1000;letter-spacing:3px;color:var(--red)}
+.nav{display:flex;gap:20px;font-size:12px;font-weight:bold}
 .nav a:hover{color:var(--red)}
-.orderLink{background:linear-gradient(135deg,#ff3645,#a90013);padding:13px 18px;border-radius:8px;font-weight:bold}
-.hero{min-height:650px;position:relative;display:flex;align-items:center;padding:70px 8%;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#501018,#20090d 30%,#080808 70%)}
-.hero:before{content:"";position:absolute;width:500px;height:500px;border:1px solid #ff263822;border-radius:50%;right:7%;top:10%;box-shadow:0 0 90px #ff263822}
-.heroText{position:relative;z-index:3;max-width:570px}
-.eyebrow{color:var(--gold);letter-spacing:5px;font-size:12px;font-weight:bold}
-.hero h1{font-size:clamp(55px,8vw,105px);line-height:.95;margin:22px 0;font-weight:1000;letter-spacing:-5px}
-.hero h1 span{color:var(--red);text-shadow:0 0 35px #ff263866}
-.hero p{font-size:17px;line-height:1.8;color:#c4c4c4;max-width:460px}
-.heroButtons{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
-.primaryBtn,.secondaryBtn{padding:16px 24px;border-radius:8px;font-size:13px;font-weight:bold;display:inline-block}
-.primaryBtn{background:linear-gradient(135deg,#ff3545,#a50012)}
-.secondaryBtn{border:1px solid #74313a;background:#160b0d}
-.heroVisual{position:absolute;right:5%;width:43%;max-width:590px;aspect-ratio:1;display:grid;place-items:center;perspective:900px}
-.heroRing{position:absolute;width:90%;height:90%;border:1px solid #ff344455;border-radius:50%;transform:rotateX(65deg)}
-.heroRing.two{width:70%;height:70%;transform:rotateX(65deg) rotateZ(35deg)}
-.heroFood{width:80%;height:80%;object-fit:cover;border-radius:50%;border:3px solid #5c1b24;box-shadow:0 0 70px #ff263844;animation:float 5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
-.section{padding:85px 7%}
-.sectionHead{text-align:center;margin-bottom:42px}
-.kicker{color:var(--red);font-size:11px;font-weight:bold;letter-spacing:5px}
-.sectionHead h2{font-size:clamp(32px,5vw,52px);margin:12px 0}
+.hero{min-height:570px;padding:70px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 50%,#501018,#080808 70%)}
+.heroText{position:relative;z-index:2;max-width:570px}
+.eyebrow,.kicker{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(55px,8vw,100px);line-height:.95;margin:22px 0;letter-spacing:-4px}
+.hero h1 span{color:var(--red);text-shadow:0 0 30px #ff263866}
+.hero p{color:#ccc;line-height:1.8;max-width:450px}
+.heroVisual{position:absolute;right:5%;width:42%;max-width:500px;aspect-ratio:1}
+.heroVisual img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #6b1c28;box-shadow:0 0 70px #ff263855;animation:float 5s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-16px) rotate(3deg)}}
+.primaryBtn{display:inline-block;background:linear-gradient(135deg,#ff3545,#a50012);padding:15px 22px;border-radius:8px;font-weight:bold;margin-top:18px}
+.section{padding:75px 7%}
+.sectionHead{text-align:center;margin-bottom:38px}
+.sectionHead h2{font-size:clamp(30px,5vw,48px);margin:12px 0}
 .sectionHead h2 span{color:var(--red)}
-.sectionHead p{color:var(--muted);font-size:14px}
-#categoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.category{height:275px;position:relative;border-radius:15px;overflow:hidden;border:1px solid #42151c;cursor:pointer;background:#160b0d;transition:.35s}
-.category:hover{transform:perspective(800px) rotateY(-5deg) translateY(-8px);border-color:var(--red)}
-.category img{height:100%;width:100%;object-fit:cover;transition:.5s}
+.sectionHead p{color:#aaa}
+#status{text-align:center;color:#aaa;padding:15px}
+#categoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.category{height:260px;position:relative;border-radius:15px;overflow:hidden;border:1px solid #42151c;cursor:pointer;background:#160b0d}
+.category img{height:100%;width:100%;object-fit:cover;transition:.4s}
 .category:hover img{transform:scale(1.1)}
-.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050505 0%,#050505aa 30%,transparent 85%)}
-.catText{position:absolute;z-index:2;bottom:20px;left:20px}
-.catText h3{font-size:23px;margin:0 0 7px}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050505 0%,#05050599 35%,transparent 85%)}
+.catText{position:absolute;z-index:2;bottom:18px;left:18px}
+.catText h3{font-size:22px;margin:0 0 7px}
 .catText p{font-size:12px;color:#ddd;margin:0}
-#status{color:#aaa;text-align:center;padding:20px}
 #productSection{display:none;background:#0d090a}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px;flex-wrap:wrap}
-.topline h2{font-size:34px;margin:0}
-.back{background:#1a0c0f;color:white;border:1px solid #6b202a;padding:12px 17px;border-radius:8px;cursor:pointer}
-#productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.product{background:linear-gradient(145deg,#1c1113,#0c0c0c);border:1px solid #352025;border-radius:14px;overflow:hidden;transition:.3s}
-.product:hover{transform:translateY(-7px);border-color:#a32b3b}
-.product img{width:100%;height:205px;object-fit:cover;display:block}
-.productInfo{padding:18px}
-.productInfo h3{font-size:17px;margin:0 0 9px}
-.productInfo p{font-size:12px;color:#aaa;line-height:1.5;min-height:32px}
-.price{color:var(--gold);font-size:22px;font-weight:bold;margin:14px 0}
-.orderBtn{width:100%;border:0;background:linear-gradient(135deg,#ff3545,#a50012);color:white;padding:13px;border-radius:7px;font-weight:bold;cursor:pointer}
-.banner{margin:0 7% 70px;padding:55px 7%;border:1px solid #52202a;border-radius:18px;background:radial-gradient(ellipse at right,#54101b,#16090c 65%);display:flex;align-items:center;justify-content:space-between;gap:25px}
-.banner h2{font-size:clamp(28px,4vw,45px);margin:10px 0}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px;flex-wrap:wrap}
+.topline h2{font-size:32px;margin:0;color:var(--red)}
+.back{background:#211216;color:#fff;border:1px solid #70303a;padding:12px 17px;border-radius:8px;cursor:pointer}
+#productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product{background:linear-gradient(145deg,#1c1113,#0c0c0c);border:1px solid #352025;border-radius:14px;overflow:hidden}
+.product img{width:100%;height:190px;object-fit:cover;display:block}
+.productInfo{padding:15px}
+.productInfo h3{font-size:16px;margin:0 0 8px}
+.productInfo p{font-size:12px;color:#aaa;min-height:30px;line-height:1.5}
+.price{color:var(--gold);font-size:21px;font-weight:bold;margin:12px 0}
+.addBtn{width:100%;border:0;background:linear-gradient(135deg,#ff3545,#a50012);color:#fff;padding:12px;border-radius:7px;font-weight:bold;cursor:pointer}
+.qtyControls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qtyControls button{background:#302024;color:white;border:1px solid #71303b;border-radius:7px;padding:8px 13px;font-size:18px;cursor:pointer}
+.qtyControls span{font-weight:bold;color:var(--gold)}
+.banner{margin:0 7% 60px;padding:40px;border:1px solid #52202a;border-radius:16px;background:radial-gradient(ellipse at right,#54101b,#16090c 65%)}
+.banner h2{font-size:35px}
 .banner p{color:#bbb}
-.paymentSection{background:linear-gradient(145deg,#13090c,#080808);border-top:1px solid #32131a;border-bottom:1px solid #32131a}
-.paymentWrap{max-width:900px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.payCard{background:#151012;border:1px solid #54202a;border-radius:17px;padding:28px;text-align:center}
-.payCard h3{font-size:23px}
-.payCard p{color:#aaa;font-size:13px;line-height:1.7}
-.qrBox{background:white;padding:14px;border-radius:13px;width:220px;max-width:100%;margin:20px auto}
-.qrBox img{display:block;width:100%}
-.upiId{font-size:17px;color:var(--gold);font-weight:bold;word-break:break-all;margin:15px 0}
-.payInput{width:100%;padding:13px;background:#090909;color:white;border:1px solid #63303a;border-radius:8px;font-size:15px;margin:10px 0}
-.payBtn{display:block;width:100%;border-radius:8px;padding:14px;background:linear-gradient(135deg,#ff3545,#a50012);color:white;font-weight:bold;margin-top:12px}
-.cashIcon{font-size:55px;margin:25px}
-.cashNote{background:#211317;border:1px solid #63303a;padding:15px;border-radius:9px;color:#eee;font-size:13px;line-height:1.7;margin-top:25px}
-.payDisclaimer{font-size:11px!important;color:#888!important;margin-top:18px}
-.contactSection{text-align:center;padding:65px 7%;background:#090909}
-.whatsappBtn{display:inline-flex;background:#168b4a;color:white;padding:16px 25px;border-radius:9px;font-weight:bold;margin-top:15px}
-.contactNumber{color:#ccc;font-size:14px;margin-top:14px}
-footer{padding:40px 7%;background:#050505;border-top:1px solid #291013;color:#777;text-align:center}
+footer{padding:35px;text-align:center;background:#050505;color:#888}
 footer strong{color:var(--red);letter-spacing:3px}
-.reveal{animation:appear .7s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:900px){#categoryGrid,#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.heroVisual{right:-10%;opacity:.5;width:65%}.heroText{z-index:4}}
-@media(max-width:650px){header{padding:12px 4%;flex-wrap:wrap}.logo{font-size:22px}.nav{width:100%;justify-content:space-between;gap:8px;font-size:10px}.nav a{white-space:nowrap}.orderLink{padding:10px}.hero{min-height:580px;padding:65px 6%}.hero h1{letter-spacing:-3px}.heroVisual{width:95%;right:-30%;opacity:.27}.section{padding:60px 5%}#categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.category{height:195px}.catText{left:12px;bottom:14px}.catText h3{font-size:17px}#productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product img{height:135px}.productInfo{padding:12px}.productInfo h3{font-size:14px}.price{font-size:18px}.banner{margin:0 5% 45px;padding:30px 20px;flex-direction:column;align-items:flex-start}.paymentWrap{grid-template-columns:1fr}}
+
+/* FIXED CART BAR */
+#cartBar{position:fixed;bottom:0;left:0;width:100%;z-index:30;background:#171012;border-top:2px solid var(--red);padding:12px 5%;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -5px 25px #000}
+#cartSummary{font-weight:bold}
+#cartSummary small{display:block;color:#bbb;font-weight:normal;margin-top:4px}
+#viewCartBtn{background:linear-gradient(135deg,#ff3545,#a50012);color:white;border:0;border-radius:8px;padding:14px 22px;font-weight:bold;cursor:pointer}
+
+/* MODALS */
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:15px}
+.modalBox{background:#171214;border:1px solid #77303b;border-radius:16px;padding:22px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.modalHead{display:flex;justify-content:space-between;align-items:center}
+.modalHead h2{color:var(--red);margin:0}
+.closeBtn{background:#382025;color:white;border:0;border-radius:7px;padding:9px 13px;cursor:pointer}
+.cartLine{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #38252a;padding:12px 0}
+.cartLine small{color:#aaa}
+.cartLine button{background:#382025;color:white;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+.modalTotal{font-size:22px;color:var(--gold);font-weight:bold}
+.checkoutBtn{width:100%;padding:15px;background:linear-gradient(135deg,#ff3545,#a50012);border:0;border-radius:8px;color:white;font-weight:bold;cursor:pointer;margin-top:15px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;background:#252525;color:white;border:1px solid #555;border-radius:8px;font-size:15px}
+label{font-size:13px;color:#ddd}
+#checkoutMessage{color:#ffb4bc;overflow-wrap:anywhere}
+.note{color:#aaa;font-size:12px;line-height:1.5}
+@media(max-width:900px){
+#categoryGrid,#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.heroVisual{right:-10%;opacity:.4;width:60%}
+}
+@media(max-width:600px){
+header{padding:12px 4%;flex-wrap:wrap}
+.logo{font-size:22px}
+.nav{width:100%;justify-content:space-between;gap:8px;font-size:10px}
+.hero{min-height:510px;padding:55px 6%}
+.heroVisual{width:85%;right:-30%;opacity:.25}
+.section{padding:55px 5%}
+#categoryGrid{gap:11px}
+.category{height:185px}
+.catText{left:12px;bottom:13px}
+.catText h3{font-size:17px}
+#productGrid{gap:11px}
+.product img{height:125px}
+.productInfo{padding:11px}
+.productInfo h3{font-size:14px}
+.productInfo p{font-size:11px}
+.price{font-size:18px}
+.banner{margin:0 5% 40px;padding:25px}
+#cartBar{padding:10px 4%}
+#viewCartBtn{padding:12px 15px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <a href="#home" class="logo">CHATKORA</a>
 <nav class="nav">
-<a href="#home">HOME</a><a href="#menu">MENU</a><a href="#payment">PAY / QR</a><a href="#contact">WHATSAPP</a><a class="orderLink" href="order.html">ORDER NOW ↗</a>
+<a href="#home">HOME</a>
+<a href="#menu">MENU</a>
+<a href="#contact">CONTACT</a>
 </nav>
 </header>
 
 <section class="hero" id="home">
-<div class="heroText reveal">
+<div class="heroText">
 <div class="eyebrow">THE FUTURE OF FOOD</div>
 <h1>CRAVE IT.<br><span>TASTE IT.</span></h1>
 <p>Bold flavours. Fresh vegetarian food. A whole new way to experience your favourite Chinese street food.</p>
-<div class="heroButtons"><a href="#menu" class="primaryBtn">EXPLORE MENU ↗</a><a href="order.html" class="secondaryBtn">ORDER ONLINE</a></div>
+<a href="#menu" class="primaryBtn">EXPLORE MENU ↗</a>
 </div>
 <div class="heroVisual">
-<div class="heroRing"></div><div class="heroRing two"></div>
-<img class="heroFood" src="photos/veg-steam-momos.jpg" alt="Vegetarian steamed momos">
+<img src="photos/veg-steam-momos.jpg" alt="Vegetarian steamed momos">
 </div>
 </section>
 
 <section class="section" id="menu">
-<div class="sectionHead"><div class="kicker">DISCOVER YOUR CRAVINGS</div><h2>EXPLORE <span>THE MENU</span></h2><p>Choose your favourite category and discover the flavours.</p></div>
-<div id="status">Loading menu...</div><div id="categoryGrid"></div>
+<div class="sectionHead">
+<div class="kicker">DISCOVER YOUR CRAVINGS</div>
+<h2>EXPLORE <span>THE MENU</span></h2>
+<p>Choose a category and add your favourite food directly to your cart.</p>
+</div>
+<div id="status">Loading menu...</div>
+<div id="categoryGrid"></div>
 </section>
 
 <section class="section" id="productSection">
-<div class="topline"><h2 id="categoryTitle">Our Menu</h2><button class="back" onclick="showCategories()">← ALL CATEGORIES</button></div>
+<div class="topline">
+<h2 id="categoryTitle">OUR MENU</h2>
+<button class="back" onclick="showCategories()">← ALL CATEGORIES</button>
+</div>
 <div id="productGrid"></div>
 </section>
 
-<section class="section paymentSection" id="payment">
-<div class="sectionHead"><div class="kicker">SIMPLE PAYMENT</div><h2>PAY YOUR <span>WAY</span></h2><p>Choose UPI payment or cash when you receive your order.</p></div>
-<div class="paymentWrap">
-<div class="payCard"><div class="kicker">DIGITAL PAYMENT</div><h3>SCAN & PAY</h3><p>Scan this QR code using any UPI app.</p><div class="qrBox"><img id="upiQr" alt="CHATKORA UPI payment QR code"></div><div class="upiId">9691897740@sbi</div><input class="payInput" id="payAmount" type="number" min="1" step="0.01" placeholder="Enter amount ₹ (optional)"><a class="payBtn" id="upiPayButton" href="#">PAY WITH UPI APP ↗</a><p class="payDisclaimer">Payment is not automatically verified by this website.</p></div>
-<div class="payCard"><div class="kicker">PAY ON RECEIVING</div><h3>CASH ON DELIVERY / PICKUP</h3><div class="cashIcon">₹</div><p>Place your order online and pay by cash when collecting or receiving it.</p><div class="cashNote"><strong>Cash payment available</strong><br>Select CASH during checkout.</div><a href="order.html" class="payBtn">PLACE YOUR ORDER ↗</a></div>
-</div>
+<section class="banner">
+<div class="kicker">YOUR CRAVINGS. OUR PASSION.</div>
+<h2>READY TO TASTE THE DIFFERENCE?</h2>
+<p>Freshly prepared vegetarian favourites are waiting for you.</p>
 </section>
 
-<section class="contactSection" id="contact"><div class="kicker">LET'S CONNECT</div><h2>NEED HELP WITH YOUR ORDER?</h2><p style="color:#aaa">Contact CHATKORA on WhatsApp.</p><a class="whatsappBtn" href="https://wa.me/919685677446" target="_blank" rel="noopener">WHATSAPP CHAT ↗</a><div class="contactNumber">9685677446 · Karan Dhakse</div></section>
+<section class="section" id="contact" style="text-align:center">
+<div class="kicker">LET'S CONNECT</div>
+<h2>NEED HELP WITH YOUR ORDER?</h2>
+<p style="color:#aaa">Contact CHATKORA on WhatsApp.</p>
+<a class="primaryBtn" href="https://wa.me/919685677446" target="_blank" rel="noopener">WHATSAPP CHAT ↗</a>
+<p class="note">9685677446</p>
+</section>
 
-<section class="banner"><div><div class="kicker">YOUR CRAVINGS. OUR PASSION.</div><h2>READY TO TASTE<br>THE DIFFERENCE?</h2><p>Freshly prepared vegetarian favourites are waiting for you.</p></div><a href="order.html" class="primaryBtn">ORDER NOW ↗</a></section>
+<footer><strong>CHATKORA</strong><p>PURE VEGETARIAN FOOD · MADE FRESH</p><small>© CHATKORA. All rights reserved.</small></footer>
 
-<footer><strong>CHATKORA</strong><p>PURE VEGETARIAN FOOD · MADE FRESH</p><p><a href="#payment">UPI PAYMENT</a> · <a href="#contact">WHATSAPP</a></p><small>© CHATKORA. All rights reserved.</small></footer>
+<!-- FIXED CART BAR -->
+<div id="cartBar">
+<div id="cartSummary">Your Cart<small>0 items · ₹0</small></div>
+<button id="viewCartBtn" onclick="openCart()">VIEW CART →</button>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal">
+<div class="modalBox">
+<div class="modalHead">
+<h2>YOUR CART</h2>
+<button class="closeBtn" onclick="closeModal('cartModal')">✕</button>
+</div>
+<div id="cartItems"></div>
+<p class="modalTotal" id="cartTotal">Total: ₹0</p>
+<button class="checkoutBtn" onclick="openCheckout()">PROCEED TO CHECKOUT →</button>
+</div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+<div class="modalBox">
+<div class="modalHead">
+<h2>CHECKOUT</h2>
+<button class="closeBtn" onclick="closeModal('checkoutModal')">✕</button>
+</div>
+
+<form id="checkoutForm">
+<label>Your Name</label>
+<input id="customerName" minlength="2" required>
+
+<label>Mobile Number</label>
+<input id="customerPhone" type="tel" pattern="[0-9]{10}" maxlength="10" required>
+
+<label>Order Type</label>
+<select id="orderType">
+<option value="pickup">Pickup</option>
+<option value="delivery">Home Delivery</option>
+</select>
+
+<div id="deliveryFields" style="display:none">
+<label>Delivery Address</label>
+<textarea id="deliveryAddress"></textarea>
+<label>Approximate Distance (KM)</label>
+<input id="deliveryDistance" type="number" min="0.1" max="5" step="0.1">
+<p class="note">Delivery charge ₹8/km, minimum ₹20. Maximum distance 5 KM. Distance is entered by the customer and is not independently verified.</p>
+</div>
+
+<label>Payment Method</label>
+<select id="paymentMethod">
+<option value="CASH">Cash</option>
+<option value="UPI">UPI</option>
+</select>
+<p class="note">UPI payment is not automatically verified. Please complete payment separately and confirm it with CHATKORA.</p>
+
+<p class="modalTotal" id="checkoutTotal">Total: ₹0</p>
+<button type="submit" class="checkoutBtn" id="placeOrderBtn">PLACE ORDER</button>
+<p id="checkoutMessage"></p>
+</form>
+</div>
+</div>
 
 <script>
 const SUPABASE_URL="https://alecyqeeblrzshfrdybs.supabase.co";
+
+// GitHub file mein apni existing Publishable Key privately paste karein.
 const SUPABASE_KEY="sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
-const UPI_ID="9691897740@sbi";
-const UPI_NAME="CHATKORA";
 
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let allProducts=[];
+let cart=[];
 
-function upiLink(amount){
- let u="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent(UPI_NAME)+"&cu=INR";
- if(amount>0)u+="&am="+encodeURIComponent(Number(amount).toFixed(2));
- return u;
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-function updateUPI(){
- const amount=Number(document.getElementById("payAmount").value);
- const link=upiLink(amount);
- document.getElementById("upiPayButton").href=link;
- document.getElementById("upiQr").src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data="+encodeURIComponent(link);
-}
-document.getElementById("payAmount").addEventListener("input",updateUPI);
-updateUPI();
 
-const categoryPhotos={
- "Momos":"photos/veg-steam-momos.jpg","Noodles":"photos/hakka-noodles.jpg",
- "Manchurian":"photos/dry-manchurian.jpg","Rice":"photos/fried-rice.jpg",
- "Maggi":"photos/masala-maggi.jpg","Fries":"photos/masala-fries.jpg",
- "Bread Samosa":"photos/paneer-patties.jpg","Other Items":"photos/chilly-paneer.jpg"
-};
-function clean(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function clean(s){
+ return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+}
+
 function groupOf(item){
  const s=clean((item.category||"")+" "+(item.name||""));
  if(s.includes("momo"))return "Momos";
@@ -177,73 +263,350 @@ function groupOf(item){
  const c=String(item.category||"").trim();
  return c?c.replace(/\b\w/g,x=>x.toUpperCase()):"Other Items";
 }
+
+const categoryPhotos={
+ "Momos":"photos/veg-steam-momos.jpg",
+ "Noodles":"photos/hakka-noodles.jpg",
+ "Manchurian":"photos/dry-manchurian.jpg",
+ "Rice":"photos/fried-rice.jpg",
+ "Maggi":"photos/masala-maggi.jpg",
+ "Fries":"photos/masala-fries.jpg",
+ "Bread Samosa":"photos/paneer-patties.jpg",
+ "Other Items":"photos/chilly-paneer.jpg"
+};
+
 function imageOf(item){
  const s=clean(item.name);
  const matches=[
- ["cheese corn maggi","cheese-corn-maggi.jpg"],["cheese corn momo","cheese-corn-momos.jpg"],
- ["dry chilly paneer","dry-chilly-paneer.jpg"],["dry chilli paneer","dry-chilly-paneer.jpg"],
- ["chilly paneer","chilly-paneer.jpg"],["chilli paneer","chilly-paneer.jpg"],
- ["dry manchurian","dry-manchurian.jpg"],["gravy manchurian","gravy-manchurian.jpg"],
- ["semi manchurian","semi-manchurian.jpg"],["noodles mix manchurian","noodles-mix-manchurian.jpg"],
- ["rice mix manchurian","rice-mix-manchurian.jpg"],["paneer 65","paneer-65.jpg"],
- ["fried rice","fried-rice.jpg"],["schezwan rice","schezwan-rice.jpg"],
- ["garlic noodles","garlic-noodles.jpg"],["singapore noodles","singapore-noodles.jpg"],
- ["schezwan noodles","schezwan-noodles.jpg"],["hakka noodles","hakka-noodles.jpg"],
- ["veg noodles","veg-noodles.jpg"],["steam momo","veg-steam-momos.jpg"],
- ["steamed momo","veg-steam-momos.jpg"],["fried momo","veg-fry-momos.jpg"],
- ["fry momo","veg-fry-momos.jpg"],["masala fries","masala-fries.jpg"],
- ["peri peri fries","peri-peri-fries.jpg"],["salted fries","salted-fries.jpg"],
- ["punjabi tadka","punjabi-tadka-maggi.jpg"],["peri peri maggi","peri-peri-maggi.jpg"],
- ["masala maggi","masala-maggi.jpg"],["veg maggi","veg-maggi.jpg"],
- ["paneer patties","paneer-patties.jpg"],["masala patties","masala-patties.jpg"]
+ ["cheese corn maggi","cheese-corn-maggi.jpg"],
+ ["cheese corn momo","cheese-corn-momos.jpg"],
+ ["dry chilly paneer","dry-chilly-paneer.jpg"],
+ ["dry chilli paneer","dry-chilly-paneer.jpg"],
+ ["chilly paneer","chilly-paneer.jpg"],
+ ["chilli paneer","chilly-paneer.jpg"],
+ ["dry manchurian","dry-manchurian.jpg"],
+ ["gravy manchurian","gravy-manchurian.jpg"],
+ ["semi manchurian","semi-manchurian.jpg"],
+ ["noodles mix manchurian","noodles-mix-manchurian.jpg"],
+ ["rice mix manchurian","rice-mix-manchurian.jpg"],
+ ["paneer 65","paneer-65.jpg"],
+ ["fried rice","fried-rice.jpg"],
+ ["schezwan rice","schezwan-rice.jpg"],
+ ["garlic noodles","garlic-noodles.jpg"],
+ ["singapore noodles","singapore-noodles.jpg"],
+ ["schezwan noodles","schezwan-noodles.jpg"],
+ ["hakka noodles","hakka-noodles.jpg"],
+ ["veg noodles","veg-noodles.jpg"],
+ ["steam momo","veg-steam-momos.jpg"],
+ ["steamed momo","veg-steam-momos.jpg"],
+ ["fried momo","veg-fry-momos.jpg"],
+ ["fry momo","veg-fry-momos.jpg"],
+ ["masala fries","masala-fries.jpg"],
+ ["peri peri fries","peri-peri-fries.jpg"],
+ ["salted fries","salted-fries.jpg"],
+ ["punjabi tadka","punjabi-tadka-maggi.jpg"],
+ ["peri peri maggi","peri-peri-maggi.jpg"],
+ ["masala maggi","masala-maggi.jpg"],
+ ["veg maggi","veg-maggi.jpg"],
+ ["paneer patties","paneer-patties.jpg"],
+ ["masala patties","masala-patties.jpg"]
  ];
- for(const [term,file] of matches)if(s.includes(term))return "photos/"+file;
+ for(const [term,file] of matches){
+  if(s.includes(term))return "photos/"+file;
+ }
  return categoryPhotos[groupOf(item)]||"photos/chilly-paneer.jpg";
 }
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 async function loadMenu(){
  const status=document.getElementById("status");
- if(SUPABASE_KEY.includes("PASTE_YOUR")){status.textContent="Add your existing Supabase Publishable Key in this file.";return}
  try{
-  const {data,error}=await db.from("menu_items").select("id,name,description,price,category,is_available").eq("is_available",true).order("name");
+  const {data,error}=await db
+   .from("menu_items")
+   .select("id,name,description,price,category,is_available")
+   .eq("is_available",true)
+   .order("name");
+
   if(error)throw error;
   allProducts=data||[];
-  if(!allProducts.length){status.textContent="No available menu items found.";return}
-  renderCategories();status.textContent="";
- }catch(e){status.textContent="Menu load error: "+e.message}
+
+  if(!allProducts.length){
+   status.textContent="No available menu items found.";
+   return;
+  }
+
+  renderCategories();
+  status.textContent="";
+ }catch(e){
+  status.textContent="Menu load error: "+e.message;
+ }
 }
+
 function renderCategories(){
  const groups={};
- allProducts.forEach(item=>{const g=groupOf(item);(groups[g]??=[]).push(item)});
+ allProducts.forEach(item=>{
+  const g=groupOf(item);
+  (groups[g]??=[]).push(item);
+ });
+
  const priority=["Momos","Noodles","Manchurian","Rice","Maggi","Fries","Bread Samosa"];
- const names=[...priority.filter(n=>groups[n]),...Object.keys(groups).filter(n=>!priority.includes(n))];
+ const names=[
+  ...priority.filter(n=>groups[n]),
+  ...Object.keys(groups).filter(n=>!priority.includes(n))
+ ];
+
  document.getElementById("categoryGrid").innerHTML=names.map(name=>`
- <div class="category reveal" data-category="${safe(name)}">
- <img src="${categoryPhotos[name]||"photos/chilly-paneer.jpg"}" alt="${safe(name)}" loading="lazy" onerror="this.style.display='none'">
- <div class="catText"><h3>${safe(name)}</h3><p>${groups[name].length} ITEMS · EXPLORE ↗</p></div></div>`).join("");
- document.querySelectorAll(".category").forEach(card=>card.addEventListener("click",()=>openCategory(card.dataset.category)));
+  <div class="category" data-category="${safe(name)}">
+   <img src="${categoryPhotos[name]||"photos/chilly-paneer.jpg"}"
+    alt="${safe(name)}" loading="lazy"
+    onerror="this.style.display='none'">
+   <div class="catText">
+    <h3>${safe(name)}</h3>
+    <p>${groups[name].length} ITEMS · EXPLORE ↗</p>
+   </div>
+  </div>
+ `).join("");
+
+ document.querySelectorAll(".category").forEach(card=>{
+  card.addEventListener("click",()=>openCategory(card.dataset.category));
+ });
 }
+
 function openCategory(name){
- const items=allProducts.filter(item=>groupOf(item)===name);
+ const products=allProducts.filter(item=>groupOf(item)===name);
+
  document.getElementById("categoryTitle").textContent=name.toUpperCase();
- document.getElementById("productGrid").innerHTML=items.map(item=>`
- <article class="product reveal">
- <img src="${imageOf(item)}" alt="${safe(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${categoryPhotos[name]||"photos/chilly-paneer.jpg"}'">
- <div class="productInfo"><h3>${safe(item.name)}</h3><p>${safe(item.description||"Freshly prepared vegetarian food.")}</p>
- <div class="price">₹${Number(item.price).toFixed(0)}</div>
- <button class="orderBtn" data-item="${safe(item.id)}" data-category="${safe(name)}">ORDER NOW ↗</button></div></article>`).join("");
- document.querySelectorAll(".orderBtn").forEach(button=>button.addEventListener("click",()=>{
-  location.href="order.html?item="+encodeURIComponent(button.dataset.item)+"&category="+encodeURIComponent(button.dataset.category);
- }));
+
+ document.getElementById("productGrid").innerHTML=products.map(item=>{
+  const inCart=cart.find(x=>x.id===item.id);
+  const qty=inCart?inCart.qty:0;
+
+  return `
+   <article class="product">
+    <img src="${imageOf(item)}" alt="${safe(item.name)}"
+     loading="lazy"
+     onerror="this.onerror=null;this.src='${categoryPhotos[name]||"photos/chilly-paneer.jpg"}'">
+    <div class="productInfo">
+     <h3>${safe(item.name)}</h3>
+     <p>${safe(item.description||"Freshly prepared vegetarian food.")}</p>
+     <div class="price">₹${Number(item.price).toFixed(0)}</div>
+     <div id="productControl-${safe(item.id)}">
+      ${productControl(item,qty)}
+     </div>
+    </div>
+   </article>
+  `;
+ }).join("");
+
  document.getElementById("productSection").style.display="block";
  document.getElementById("productSection").scrollIntoView({behavior:"smooth"});
 }
+
+function productControl(item,qty){
+ if(qty===0){
+  return `<button class="addBtn" onclick="addToCart('${safe(item.id)}')">+ ADD TO CART</button>`;
+ }
+
+ return `
+  <div class="qtyControls">
+   <button onclick="updateQty('${safe(item.id)}',-1)">−</button>
+   <span>${qty} ADDED</span>
+   <button onclick="updateQty('${safe(item.id)}',1)">+</button>
+  </div>
+ `;
+}
+
+function addToCart(id){
+ const product=allProducts.find(x=>x.id===id);
+ if(!product)return;
+
+ const found=cart.find(x=>x.id===id);
+ if(found)found.qty++;
+ else cart.push({
+  id:product.id,
+  name:product.name,
+  price:Number(product.price),
+  qty:1
+ });
+
+ refreshProductControl(id);
+ updateCartUI();
+}
+
+function updateQty(id,amount){
+ const found=cart.find(x=>x.id===id);
+ if(!found)return;
+
+ found.qty+=amount;
+ if(found.qty<=0)cart=cart.filter(x=>x.id!==id);
+
+ refreshProductControl(id);
+ updateCartUI();
+}
+
+function refreshProductControl(id){
+ const product=allProducts.find(x=>x.id===id);
+ const control=document.getElementById("productControl-"+id);
+ if(!product||!control)return;
+
+ const found=cart.find(x=>x.id===id);
+ control.innerHTML=productControl(product,found?found.qty:0);
+}
+
+function cartCount(){
+ return cart.reduce((sum,x)=>sum+x.qty,0);
+}
+
+function cartTotal(){
+ return cart.reduce((sum,x)=>sum+x.price*x.qty,0);
+}
+
+function updateCartUI(){
+ const count=cartCount();
+ const bar=document.getElementById("cartBar");
+
+ bar.style.display=count>0?"flex":"none";
+
+ document.getElementById("cartSummary").innerHTML=
+  `YOUR CART <small>${count} items · ₹${cartTotal()}</small>`;
+
+ renderCart();
+}
+
+function renderCart(){
+ const box=document.getElementById("cartItems");
+
+ if(!cart.length){
+  box.innerHTML='<p class="note">Your cart is empty.</p>';
+ }else{
+  box.innerHTML=cart.map(x=>`
+   <div class="cartLine">
+    <div>
+     <strong>${safe(x.name)}</strong><br>
+     <small>₹${x.price} × ${x.qty} = ₹${x.price*x.qty}</small>
+    </div>
+    <div>
+     <button onclick="updateQty('${safe(x.id)}',-1)">−</button>
+     <button onclick="updateQty('${safe(x.id)}',1)">+</button>
+    </div>
+   </div>
+  `).join("");
+ }
+
+ document.getElementById("cartTotal").textContent="Total: ₹"+cartTotal();
+ document.getElementById("checkoutTotal").textContent="Total: ₹"+cartTotal();
+}
+
+function openCart(){
+ renderCart();
+ document.getElementById("cartModal").style.display="flex";
+}
+
+function openCheckout(){
+ if(!cart.length){
+  alert("Please add products to your cart.");
+  return;
+ }
+ closeModal("cartModal");
+ renderCart();
+ document.getElementById("checkoutModal").style.display="flex";
+}
+
+function closeModal(id){
+ document.getElementById(id).style.display="none";
+}
+
+document.querySelectorAll(".modal").forEach(modal=>{
+ modal.addEventListener("click",e=>{
+  if(e.target===modal)modal.style.display="none";
+ });
+});
+
 function showCategories(){
  document.getElementById("productSection").style.display="none";
  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
 }
+
+function toggleDelivery(){
+ const delivery=document.getElementById("orderType").value==="delivery";
+ document.getElementById("deliveryFields").style.display=delivery?"block":"none";
+ document.getElementById("deliveryAddress").required=delivery;
+ document.getElementById("deliveryDistance").required=delivery;
+}
+
+document.getElementById("orderType").addEventListener("change",toggleDelivery);
+
+document.getElementById("checkoutForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+
+ if(!cart.length){
+  alert("Your cart is empty.");
+  return;
+ }
+
+ const customerName=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const orderType=document.getElementById("orderType").value;
+ const address=document.getElementById("deliveryAddress").value.trim();
+ const paymentMethod=document.getElementById("paymentMethod").value;
+
+ let deliveryKm=0;
+
+ if(orderType==="delivery"){
+  deliveryKm=Number(document.getElementById("deliveryDistance").value);
+  if(address.length<5||deliveryKm<0.1||deliveryKm>5){
+   alert("Enter a valid delivery address and distance up to 5 KM.");
+   return;
+  }
+ }
+
+ const button=document.getElementById("placeOrderBtn");
+ const message=document.getElementById("checkoutMessage");
+
+ button.disabled=true;
+ message.textContent="Placing your order...";
+
+ try{
+  const cartItems=cart.map(item=>({
+   id:item.id,
+   quantity:item.qty
+  }));
+
+  const {data,error}=await db.rpc("place_chatkora_order",{
+   p_customer_name:customerName,
+   p_phone:phone,
+   p_order_type:orderType,
+   p_delivery_address:address,
+   p_payment_method:paymentMethod,
+   p_delivery_km:deliveryKm,
+   p_items:cartItems
+  });
+
+  if(error)throw error;
+
+  message.textContent="Your order has been placed! Order ID: "+data;
+  alert("CHATKORA: Your order has been placed successfully!");
+
+  cart=[];
+  updateCartUI();
+  document.getElementById("checkoutForm").reset();
+  toggleDelivery();
+
+  setTimeout(()=>{
+   closeModal("checkoutModal");
+   message.textContent="";
+  },2500);
+
+ }catch(error){
+  message.textContent="Order failed: "+error.message;
+ }finally{
+  button.disabled=false;
+ }
+});
+
 loadMenu();
+toggleDelivery();
+updateCartUI();
 </script>
+
 </body>
 </html>
