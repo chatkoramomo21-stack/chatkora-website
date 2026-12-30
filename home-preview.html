@@ -3,172 +3,213 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHATKORA | Modern 3D Chinese Restaurant</title>
-<meta name="description" content="Order delicious momos, noodles, Manchurian and more at CHATKORA.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHATKORA | Pure Veg Chinese Food</title>
+<meta name="description" content="CHATKORA - Pure vegetarian Chinese food, momos, noodles and more.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#ff2638;--gold:#ffc34d;--bg:#090a0e;--panel:#15171d;--muted:#a7a8ae}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:#08090c;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
-:root{--red:#ff202d;--gold:#ffbd35}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
-header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#090a0eeF;border-bottom:1px solid #ffffff18;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
-.logo span{color:var(--red)}
-.logo small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;text-align:center}
-nav{display:flex;gap:30px;font-size:14px;color:#ddd}
-nav a:hover{color:var(--red)}
-.cart{background:var(--red);padding:12px 20px;border-radius:30px;font-weight:bold}
-.hero{min-height:650px;padding:70px 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#5c101b66,transparent 48%),linear-gradient(110deg,#090a0d,#111116)}
-.hero:before{content:"";position:absolute;width:450px;height:450px;border:1px solid #ff263033;border-radius:50%;right:12%;top:12%;box-shadow:0 0 100px #ff1d2b20}
-.tag{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold;margin-bottom:20px}
-h1{font-size:clamp(42px,5.5vw,76px);line-height:1.05;font-weight:900;max-width:650px}
-h1 span{color:var(--red);text-shadow:0 0 30px #ff202d55}
-.hero p{color:#bbb;font-size:17px;line-height:1.7;margin:24px 0;max-width:480px}
-.actions{display:flex;gap:15px;flex-wrap:wrap}
-.btn{display:inline-block;padding:16px 28px;border-radius:40px;background:var(--red);font-weight:bold;box-shadow:0 8px 30px #ff202d55;transition:.3s}
-.btn:hover{transform:translateY(-5px);box-shadow:0 12px 35px #ff202d88}
-.btn-outline{border:1px solid #777;background:#ffffff08;box-shadow:none}
-.hero-art{position:relative;display:flex;align-items:center;justify-content:center;perspective:1000px;min-height:430px}
-.food-hero{width:min(100%,510px);aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:7px solid #ffffff12;box-shadow:0 25px 90px #ff202d40;transform:rotateY(-12deg) rotateX(5deg);animation:float 5s ease-in-out infinite}
-.orbit{position:absolute;width:110%;height:75%;border:2px solid #ff293a55;border-radius:50%;transform:rotate(-20deg);pointer-events:none}
-.orbit:after{content:"";position:absolute;width:16px;height:16px;background:var(--gold);border-radius:50%;top:8%;left:15%;box-shadow:0 0 25px var(--gold)}
-.float-card{position:absolute;background:#17171d;border:1px solid #ffffff22;border-radius:16px;padding:14px 18px;box-shadow:0 15px 40px #000;animation:float 4s ease-in-out infinite}
-.float-card b{color:var(--gold)}
-.card-one{left:-2%;bottom:12%}
-.card-two{right:-2%;top:12%;animation-delay:1s}
-@keyframes float{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-18px) rotateY(8deg)}}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:25px 7%;background:#101116;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
-.feature{text-align:center;padding:17px 8px;color:#ddd}
-.feature strong{display:block;font-size:14px;margin-top:8px}
-.feature span{font-size:25px;color:var(--red)}
+header{height:78px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:#090a0eeF;border-bottom:1px solid #ffffff18;backdrop-filter:blur(16px)}
+.logo{font-size:26px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--red)}
+.logo small{display:block;text-align:center;font-size:9px;letter-spacing:2px;color:var(--gold);margin-top:4px}
+nav{display:flex;gap:25px;font-size:14px;color:#ddd}
+nav a:hover{color:var(--gold)}
+.header-btn,.btn{display:inline-block;background:var(--red);color:white;padding:13px 21px;border-radius:30px;font-weight:bold;box-shadow:0 7px 25px #ff263844;transition:.25s}
+.header-btn:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #ff263877}
+.hero{min-height:620px;padding:75px 7%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:25px;background:radial-gradient(ellipse at 75% 45%,#64121c88,transparent 48%),linear-gradient(120deg,#090a0e,#171017);position:relative;overflow:hidden}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold;margin-bottom:20px}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.04;font-weight:900;max-width:700px}
+h1 span,.section-title span{color:var(--red)}
+.hero-copy{color:#c4c4c8;font-size:17px;line-height:1.8;max-width:520px;margin:23px 0 28px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.btn-outline{background:transparent;border:1px solid #ffffff55;box-shadow:none}
+.hero-art{min-height:420px;display:grid;place-items:center;position:relative;perspective:900px}
+.food-orb{width:min(75vw,360px);height:min(75vw,360px);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe7a0,#d68b32 35%,#6c241a 68%,#1b0c12 78%);box-shadow:0 25px 90px #ff263855,inset -20px -25px 40px #250b0c;animation:float 5s ease-in-out infinite;transform:rotateX(12deg) rotateY(-15deg);border:8px solid #ffffff17}
+.food-orb .bowl{width:75%;height:75%;border-radius:50%;background:radial-gradient(circle,#f4d7a0,#b96b27 65%,#421b17 70%);display:grid;place-items:center;font-size:clamp(75px,12vw,125px);text-shadow:0 10px 12px #35150e;box-shadow:inset 0 -15px 25px #39130e}
+.orbit{position:absolute;width:105%;height:68%;border:2px solid #ff344d77;border-radius:50%;transform:rotate(-25deg);pointer-events:none}
+.float-label{position:absolute;background:#1c1d24;border:1px solid #ffffff22;padding:13px 17px;border-radius:14px;box-shadow:0 15px 35px #000;font-size:13px;line-height:1.5}
+.float-label b{color:var(--gold)}.label-left{left:0;bottom:12%}.label-right{right:0;top:12%}
+@keyframes float{0%,100%{transform:translateY(0) rotateX(12deg) rotateY(-15deg)}50%{transform:translateY(-18px) rotateX(5deg) rotateY(10deg)}}
+.features{display:grid;grid-template-columns:repeat(4,1fr);padding:25px 7%;background:#121319;border-block:1px solid #ffffff14;gap:12px}
+.feature{text-align:center;color:#ddd;padding:10px}.feature strong{display:block;margin-top:8px;font-size:14px}.feature i{font-style:normal;font-size:25px}
 .section{padding:75px 7%}
-.section-head{text-align:center;margin-bottom:38px}
-.section-head small{color:var(--gold);letter-spacing:4px}
-.section-head h2{font-size:clamp(30px,4vw,44px);margin:12px 0}
-.section-head h2 span{color:var(--red)}
-.section-head p{color:#999}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.food-card{background:linear-gradient(145deg,#1b1c22,#101115);border:1px solid #ffffff16;border-radius:20px;overflow:hidden;transition:.35s;transform-style:preserve-3d}
-.food-card:hover{transform:translateY(-10px) rotateX(3deg);border-color:var(--red);box-shadow:0 15px 35px #ff202d22}
-.food-card img{width:100%;height:190px;object-fit:cover;display:block}
-.food-info{padding:17px}
-.food-info h3{font-size:19px;margin-bottom:8px}
-.food-info p{color:#999;font-size:13px}
-.food-info a{display:inline-block;color:var(--gold);font-size:13px;margin-top:13px;font-weight:bold}
-.offer{margin:0 7% 70px;padding:42px;border-radius:25px;background:radial-gradient(circle at 80% 50%,#9d1725,#241016 55%,#111116);border:1px solid #ff394955;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
-.offer h2{font-size:clamp(28px,4vw,48px)}
-.offer h2 span{color:var(--gold)}
-.offer p{color:#ddd;margin-top:12px}
-.offer .btn{background:var(--gold);color:#151515;box-shadow:0 8px 25px #ffbd3544}
-footer{background:#050609;border-top:1px solid #ffffff18;padding:35px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#999;font-size:13px}
-footer strong{color:white}
-@media(max-width:850px){
- nav{gap:12px;font-size:12px}
- .hero{grid-template-columns:1fr;text-align:center;padding-top:55px}
- .hero p{margin:20px auto}
- .actions{justify-content:center}
- .hero-art{min-height:350px;margin-top:20px}
- .food-hero{width:min(78vw,390px)}
- .categories{grid-template-columns:repeat(2,1fr)}
- .features{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
- header{padding:0 4%;height:70px}
- .logo{font-size:21px}
- nav{display:none}
- .cart{padding:10px 14px;font-size:12px}
- .hero{padding:55px 5% 35px;min-height:auto}
- .hero-art{min-height:290px}
- .float-card{font-size:12px;padding:10px}
- .section{padding:55px 5%}
- .categories{gap:12px}
- .food-card img{height:135px}
- .food-info{padding:12px}
- .food-info h3{font-size:16px}
- .offer{margin:0 5% 45px;padding:27px;display:block;text-align:center}
- .offer .btn{margin-top:20px}
-}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head small{color:var(--gold);letter-spacing:3px;font-size:11px}
+.section-title{font-size:clamp(30px,4vw,44px);margin:12px 0}
+.section-head p{color:var(--muted);font-size:14px}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 30px}
+.filter{border:1px solid #ffffff2b;background:#17191f;color:#ddd;padding:10px 17px;border-radius:25px;cursor:pointer}
+.filter.active,.filter:hover{background:var(--red);border-color:var(--red);color:white}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.menu-card{background:linear-gradient(145deg,#1b1d24,#111217);border:1px solid #ffffff17;border-radius:17px;overflow:hidden;transition:.3s}
+.menu-card:hover{transform:translateY(-7px);border-color:#ff2638;box-shadow:0 15px 35px #ff263822}
+.menu-visual{height:145px;display:grid;place-items:center;background:radial-gradient(circle at center,#54252b,#20151b 65%,#15151a);font-size:65px;position:relative}
+.veg-mark{position:absolute;top:12px;left:12px;width:17px;height:17px;border:2px solid #36d66b;display:grid;place-items:center}
+.veg-mark:after{content:"";width:7px;height:7px;background:#36d66b;border-radius:50%}
+.menu-info{padding:15px}
+.menu-info h3{font-size:17px;margin-bottom:7px}
+.menu-info p{font-size:12px;color:var(--muted);min-height:30px;line-height:1.5}
+.menu-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:13px;gap:7px}
+.price{font-size:18px;font-weight:bold;color:var(--gold)}
+.add-btn{background:var(--red);border:0;color:white;padding:9px 13px;border-radius:20px;font-weight:bold;cursor:pointer}
+.loading,.empty{grid-column:1/-1;text-align:center;color:#aaa;padding:35px}
+.best-strip{background:linear-gradient(110deg,#39121b,#17121a);border:1px solid #ff263855;border-radius:20px;padding:27px;margin-bottom:30px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.best-strip h3{font-size:24px}.best-strip p{color:#ccc;margin-top:7px;font-size:14px}
+.offer{margin:0 7% 70px;padding:40px;border-radius:22px;background:radial-gradient(circle at 80% 50%,#9d1725,#251017 60%,#121217);border:1px solid #ff263855;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.offer h2{font-size:clamp(28px,4vw,45px)}.offer h2 span{color:var(--gold)}.offer p{color:#ddd;margin-top:10px}
+footer{padding:35px 7%;background:#050609;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#999;font-size:13px}
+footer strong{color:#fff;font-size:20px}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#252830;padding:13px 20px;border-radius:25px;display:none;z-index:50;box-shadow:0 8px 30px #000}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center}.hero-copy{margin:20px auto}.hero-buttons{justify-content:center}.hero-art{min-height:350px}.menu-grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px;font-size:12px}}
+@media(max-width:520px){header{height:68px;padding:0 4%}.logo{font-size:21px}nav{display:none}.header-btn{padding:10px 13px;font-size:12px}.hero{padding:55px 5% 30px;min-height:auto}.hero-art{min-height:300px}.float-label{font-size:11px;padding:9px}.section{padding:55px 5%}.menu-grid{gap:11px}.menu-visual{height:115px;font-size:53px}.menu-info{padding:11px}.menu-info h3{font-size:15px}.menu-info p{font-size:11px}.add-btn{padding:8px 10px;font-size:11px}.features{grid-template-columns:repeat(2,1fr)}.offer{margin:0 5% 45px;padding:26px;display:block;text-align:center}.offer .btn{margin-top:20px}}
 </style>
 </head>
 <body>
-
 <header>
  <a class="logo" href="#">CHAT<span>KORA</span><small>HAR BITE MEIN MAZA!</small></a>
- <nav>
-  <a href="#">Home</a>
-  <a href="#menu">Menu</a>
-  <a href="#offers">Offers</a>
-  <a href="order.html">Order Online</a>
- </nav>
- <a class="cart" href="order.html">🛒 Order Now</a>
+ <nav><a href="#">Home</a><a href="#menu">Menu</a><a href="#best">Best Sellers</a><a href="#offers">Offers</a></nav>
+ <a class="header-btn" href="order.html">🛒 Order Now</a>
 </header>
 
 <section class="hero">
  <div>
-  <div class="tag">🔥 THE TASTE REVOLUTION</div>
-  <h1>Taste the Real <span>Chinese</span> Experience!</h1>
-  <p>Hot Momos. Delicious Noodles. Crispy Manchurian. Your favourite Chinese food is just one click away.</p>
-  <div class="actions">
-   <a class="btn" href="order.html">Order Now →</a>
+  <div class="eyebrow">🥬 100% PURE VEGETARIAN</div>
+  <h1>Big Flavour.<br><span>Veg Magic.</span></h1>
+  <p class="hero-copy">Delicious vegetarian momos, wok-tossed noodles, crispy Manchurian and your favourite Chinese treats. Freshly prepared, full of flavour!</p>
+  <div class="hero-buttons">
+   <a class="btn" href="order.html">Order Food →</a>
    <a class="btn btn-outline" href="#menu">Explore Menu ↓</a>
   </div>
  </div>
  <div class="hero-art">
   <div class="orbit"></div>
-  <img class="food-hero" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1000&q=90" alt="Delicious dumplings">
-  <div class="float-card card-one">🔥 <b>Fresh & Hot</b><br>Made with love</div>
-  <div class="float-card card-two">⭐ <b>CHATKORA</b><br>Har Bite Mein Maza!</div>
+  <div class="food-orb"><div class="bowl">🥟</div></div>
+  <div class="float-label label-left">🥬 <b>100% Veg</b><br>Always fresh</div>
+  <div class="float-label label-right">🔥 <b>Made Fresh</b><br>Har Bite Mein Maza!</div>
  </div>
 </section>
 
 <section class="features">
- <div class="feature"><span>🚀</span><strong>Fast Service</strong></div>
- <div class="feature"><span>🥬</span><strong>Fresh Ingredients</strong></div>
- <div class="feature"><span>💳</span><strong>UPI & Cash</strong></div>
- <div class="feature"><span>📦</span><strong>Pickup & Delivery</strong></div>
+ <div class="feature"><i>🥬</i><strong>Pure Vegetarian</strong></div>
+ <div class="feature"><i>🔥</i><strong>Freshly Prepared</strong></div>
+ <div class="feature"><i>💳</i><strong>UPI & Cash</strong></div>
+ <div class="feature"><i>🛵</i><strong>Pickup & Delivery</strong></div>
+</section>
+
+<section class="section" id="best">
+ <div class="section-head"><small>OUR CUSTOMER FAVOURITES</small><h2 class="section-title">Best <span>Sellers</span></h2><p>Popular picks from the CHATKORA kitchen.</p></div>
+ <div class="best-strip"><div><h3>Hungry? Let's fix that! 😋</h3><p>Explore our freshly prepared vegetarian menu.</p></div><a class="btn" href="order.html">View Full Menu →</a></div>
+ <div class="menu-grid" id="bestGrid"><div class="loading">Loading best sellers…</div></div>
 </section>
 
 <section class="section" id="menu">
- <div class="section-head">
-  <small>MADE TO SATISFY</small>
-  <h2>Explore Our <span>Delights</span></h2>
-  <p>Your favourites, freshly prepared.</p>
- </div>
- <div class="categories">
-  <article class="food-card">
-   <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=85" alt="Momos">
-   <div class="food-info"><h3>Momos</h3><p>Soft, juicy and delicious.</p><a href="order.html">ORDER NOW →</a></div>
-  </article>
-  <article class="food-card">
-   <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=85" alt="Noodles">
-   <div class="food-info"><h3>Noodles</h3><p>Wok tossed perfection.</p><a href="order.html">ORDER NOW →</a></div>
-  </article>
-  <article class="food-card">
-   <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=85" alt="Fried rice">
-   <div class="food-info"><h3>Rice</h3><p>Full of flavour in every bite.</p><a href="order.html">ORDER NOW →</a></div>
-  </article>
-  <article class="food-card">
-   <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=85" alt="Chinese food">
-   <div class="food-info"><h3>Chinese Specials</h3><p>Crave it. Taste it. Love it.</p><a href="order.html">ORDER NOW →</a></div>
-  </article>
- </div>
+ <div class="section-head"><small>MADE TO SATISFY</small><h2 class="section-title">Explore Our <span>Menu</span></h2><p>Pure vegetarian favourites, freshly prepared.</p></div>
+ <div class="filters" id="filters"><button class="filter active" data-category="all">All Items</button></div>
+ <div class="menu-grid" id="menuGrid"><div class="loading">Loading menu…</div></div>
 </section>
 
 <section class="offer" id="offers">
- <div>
-  <div class="tag">🎁 SPECIAL OFFER</div>
-  <h2>Good Food. <span>Great Mood!</span></h2>
-  <p>Explore our menu and discover your next favourite bite.</p>
- </div>
+ <div><div class="eyebrow">🎁 CHATKORA SPECIAL</div><h2>Good Food. <span>Great Mood!</span></h2><p>Choose your favourites and place your order online.</p></div>
  <a class="btn" href="order.html">Start Your Order →</a>
 </section>
 
 <footer>
  <div><strong>CHATKORA</strong><br>Har Bite Mein Maza!</div>
- <div>Chinese | Momos | Fast Food</div>
- <div>© 2026 CHATKORA. All Rights Reserved.</div>
+ <div>100% Pure Vegetarian<br>Chinese • Momos • Fast Food</div>
+ <div>Khandwa, Madhya Pradesh<br>© 2026 CHATKORA</div>
 </footer>
+<div id="notice"></div>
 
+<script>
+/* Paste your existing Supabase project URL and publishable key below.
+   Do not paste a service_role key here. */
+const SUPABASE_URL = "https://alecyqeeblrzshfrdybs.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
+
+let client = null;
+let allItems = [];
+const menuGrid = document.getElementById("menuGrid");
+const bestGrid = document.getElementById("bestGrid");
+const filters = document.getElementById("filters");
+
+function showNotice(message){
+ const box=document.getElementById("notice");
+ box.textContent=message;box.style.display="block";
+ setTimeout(()=>box.style.display="none",2800);
+}
+function safeText(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function categoryIcon(category){
+ const c=String(category||"").toLowerCase();
+ if(c.includes("momo"))return "🥟";
+ if(c.includes("noodle"))return "🍜";
+ if(c.includes("rice"))return "🍚";
+ if(c.includes("paneer"))return "🧀";
+ if(c.includes("fries")||c.includes("potato"))return "🍟";
+ if(c.includes("maggi"))return "🍝";
+ if(c.includes("samosa"))return "🥟";
+ if(c.includes("manchurian"))return "🥦";
+ return "🥬";
+}
+function card(item){
+ const name=safeText(item.name);
+ const category=safeText(item.category||"Veg Special");
+ const description=safeText(item.description||"Freshly prepared vegetarian favourite.");
+ const price=Number(item.price);
+ return `<article class="menu-card">
+ <div class="menu-visual"><span class="veg-mark"></span>${categoryIcon(item.category)}</div>
+ <div class="menu-info">
+ <h3>${name}</h3><p>${description}</p>
+ <div class="menu-bottom"><span class="price">₹${Number.isFinite(price)?price.toFixed(0):"—"}</span>
+ <button class="add-btn" onclick="goOrder()">ORDER +</button></div>
+ </div></article>`;
+}
+function goOrder(){window.location.href="order.html";}
+function render(items){
+ menuGrid.innerHTML=items.length?items.map(card).join(""):'<div class="empty">No available vegetarian items found.</div>';
+}
+function renderBest(items){
+ const chosen=items.slice(0,4);
+ bestGrid.innerHTML=chosen.length?chosen.map(card).join(""):'<div class="empty">Best sellers will appear here soon.</div>';
+}
+function buildFilters(items){
+ const cats=[...new Set(items.map(x=>String(x.category||"Other").trim()).filter(Boolean))];
+ filters.innerHTML='<button class="filter active" data-category="all">All Items</button>'+cats.map(c=>`<button class="filter" data-category="${safeText(c)}">${safeText(c)}</button>`).join("");
+ filters.querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   filters.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+   btn.classList.add("active");
+   const cat=btn.dataset.category;
+   render(cat==="all"?allItems:allItems.filter(x=>String(x.category||"Other").trim()===cat));
+  });
+ });
+}
+async function loadMenu(){
+ if(SUPABASE_URL.startsWith("PASTE_")||SUPABASE_KEY.startsWith("PASTE_")){
+  menuGrid.innerHTML='<div class="empty">Supabase setup pending. Add your existing project URL and publishable key in this file.</div>';
+  bestGrid.innerHTML='<div class="empty">Connect Supabase to load best sellers.</div>';
+  return;
+ }
+ try{
+  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const {data,error}=await client.from("menu_items").select("id,name,description,price,category,is_available").eq("is_available",true).order("name");
+  if(error)throw error;
+  allItems=data||[];
+  buildFilters(allItems);
+  render(allItems);
+  renderBest(allItems);
+ }catch(error){
+  console.error(error);
+  menuGrid.innerHTML='<div class="empty">Menu could not load. Please check Supabase settings and public menu access.</div>';
+  bestGrid.innerHTML='<div class="empty">Best sellers could not load.</div>';
+ }
+}
+loadMenu();
+</script>
 </body>
 </html>
