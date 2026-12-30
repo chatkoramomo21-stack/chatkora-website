@@ -14,11 +14,11 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
 :root{--red:#ff2638;--gold:#ffb84a;--muted:#aaa}
 a{text-decoration:none;color:inherit}
-header{height:78px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#090909ed;border-bottom:1px solid #291013;position:sticky;top:0;z-index:20;backdrop-filter:blur(15px)}
+header{min-height:75px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#090909ed;border-bottom:1px solid #291013;position:sticky;top:0;z-index:20;backdrop-filter:blur(15px)}
 .logo{font-size:29px;font-weight:1000;letter-spacing:3px;color:var(--red);text-shadow:0 0 20px #ff263855}
-.nav{display:flex;align-items:center;gap:25px;color:#ddd;font-size:13px}
+.nav{display:flex;align-items:center;gap:22px;color:#ddd;font-size:12px;font-weight:bold}
 .nav a:hover{color:var(--red)}
-.orderLink{background:linear-gradient(135deg,#ff3645,#a90013);padding:13px 20px;border-radius:8px;font-weight:bold;box-shadow:0 0 25px #ff263833}
+.orderLink{background:linear-gradient(135deg,#ff3645,#a90013);padding:13px 18px;border-radius:8px;font-weight:bold;box-shadow:0 0 25px #ff263833}
 .hero{min-height:650px;position:relative;display:flex;align-items:center;padding:70px 8%;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#501018 0%,#20090d 30%,#080808 70%)}
 .hero:before{content:"";position:absolute;width:500px;height:500px;border:1px solid #ff263822;border-radius:50%;right:7%;top:10%;box-shadow:0 0 90px #ff263822,inset 0 0 80px #ff263811}
 .heroText{position:relative;z-index:3;max-width:570px}
@@ -42,7 +42,7 @@ header{height:78px;padding:0 6%;display:flex;align-items:center;justify-content:
 .sectionHead h2 span{color:var(--red)}
 .sectionHead p{color:var(--muted);font-size:14px}
 #categoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.category{height:275px;position:relative;border-radius:15px;overflow:hidden;border:1px solid #42151c;cursor:pointer;background:#160b0d;transform-style:preserve-3d;transition:.35s}
+.category{height:275px;position:relative;border-radius:15px;overflow:hidden;border:1px solid #42151c;cursor:pointer;background:#160b0d;transition:.35s}
 .category:hover{transform:perspective(800px) rotateY(-5deg) translateY(-8px);border-color:var(--red);box-shadow:0 20px 45px #ff263822}
 .category img{height:100%;width:100%;object-fit:cover;transition:.5s}
 .category:hover img{transform:scale(1.1)}
@@ -67,6 +67,26 @@ header{height:78px;padding:0 6%;display:flex;align-items:center;justify-content:
 .banner{margin:0 7% 70px;padding:55px 7%;border:1px solid #52202a;border-radius:18px;background:radial-gradient(ellipse at right,#54101b,#16090c 65%);display:flex;align-items:center;justify-content:space-between;gap:25px}
 .banner h2{font-size:clamp(28px,4vw,45px);margin:10px 0}
 .banner p{color:#bbb}
+
+/* PAYMENT */
+.paymentSection{background:linear-gradient(145deg,#13090c,#080808);border-top:1px solid #32131a;border-bottom:1px solid #32131a}
+.paymentWrap{max-width:900px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:stretch}
+.payCard{background:#151012;border:1px solid #54202a;border-radius:17px;padding:28px;text-align:center}
+.payCard h3{font-size:23px;margin:10px 0}
+.payCard p{color:#aaa;font-size:13px;line-height:1.7}
+.qrBox{background:white;padding:14px;border-radius:13px;width:220px;max-width:100%;margin:20px auto}
+.qrBox img{display:block;width:100%;height:auto}
+.upiId{font-size:17px;color:var(--gold);font-weight:bold;word-break:break-all;margin:15px 0}
+.payInput{width:100%;padding:13px;background:#090909;color:white;border:1px solid #63303a;border-radius:8px;font-size:15px;margin:10px 0}
+.payBtn{display:block;width:100%;border:0;border-radius:8px;padding:14px;background:linear-gradient(135deg,#ff3545,#a50012);color:white;font-weight:bold;font-size:14px;cursor:pointer;margin-top:12px}
+.cashIcon{font-size:55px;margin:25px}
+.cashNote{background:#211317;border:1px solid #63303a;padding:15px;border-radius:9px;color:#eee;font-size:13px;line-height:1.7;margin-top:25px}
+.payDisclaimer{font-size:11px!important;color:#888!important;margin-top:18px}
+
+/* CONTACT */
+.contactSection{text-align:center;padding:65px 7%;background:#090909}
+.whatsappBtn{display:inline-flex;align-items:center;gap:10px;background:#168b4a;color:white;padding:16px 25px;border-radius:9px;font-weight:bold;margin-top:15px;box-shadow:0 0 25px #168b4a33}
+.contactNumber{color:#ccc;font-size:14px;margin-top:14px}
 footer{padding:40px 7%;background:#050505;border-top:1px solid #291013;color:#777;text-align:center}
 footer strong{color:var(--red);letter-spacing:3px}
 .reveal{animation:appear .7s ease both}
@@ -76,12 +96,12 @@ footer strong{color:var(--red);letter-spacing:3px}
  .heroVisual{right:-10%;opacity:.5;width:65%}
  .heroText{z-index:4}
 }
-@media(max-width:560px){
- header{height:65px;padding:0 5%}
- .logo{font-size:23px}
- .nav{gap:10px}
- .nav .hideMobile{display:none}
- .orderLink{padding:11px 12px;font-size:11px}
+@media(max-width:650px){
+ header{padding:12px 4%;flex-wrap:wrap}
+ .logo{font-size:22px}
+ .nav{width:100%;justify-content:space-between;gap:8px;font-size:10px}
+ .nav a{white-space:nowrap}
+ .orderLink{padding:10px}
  .hero{min-height:580px;padding:65px 6%}
  .hero h1{letter-spacing:-3px}
  .heroVisual{width:95%;right:-30%;opacity:.27}
@@ -95,17 +115,21 @@ footer strong{color:var(--red);letter-spacing:3px}
  .productInfo{padding:12px}
  .productInfo h3{font-size:14px}
  .price{font-size:18px}
- .banner{margin:0 5% 45px;padding:30px 20px}
+ .banner{margin:0 5% 45px;padding:30px 20px;flex-direction:column;align-items:flex-start}
+ .paymentWrap{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <a href="#" class="logo">CHATKORA</a>
+ <a href="#home" class="logo">CHATKORA</a>
  <nav class="nav">
-  <a class="hideMobile" href="#home">HOME</a>
-  <a class="hideMobile" href="#menu">MENU</a>
+  <a href="#home">HOME</a>
+  <a href="#menu">MENU</a>
+  <a href="#payment">PAY / QR</a>
+  <a href="#contact">WHATSAPP</a>
   <a class="orderLink" href="order.html">ORDER NOW ↗</a>
  </nav>
 </header>
@@ -113,7 +137,7 @@ footer strong{color:var(--red);letter-spacing:3px}
 <section class="hero" id="home">
  <div class="heroText reveal">
   <div class="eyebrow">THE FUTURE OF FOOD</div>
-  <h1>FEEL THE<br><span>FLAVOUR.</span></h1>
+  <h1>CRAVE IT.<br><span>TASTE IT.</span></h1>
   <p>Bold flavours. Fresh vegetarian food. A whole new way to experience your favourite Chinese street food.</p>
   <div class="heroButtons">
    <a href="#menu" class="primaryBtn">EXPLORE MENU ↗</a>
@@ -145,6 +169,51 @@ footer strong{color:var(--red);letter-spacing:3px}
  <div id="productGrid"></div>
 </section>
 
+<section class="section paymentSection" id="payment">
+ <div class="sectionHead">
+  <div class="kicker">SIMPLE & SECURE PAYMENT</div>
+  <h2>PAY YOUR <span>WAY</span></h2>
+  <p>Choose UPI payment or pay by cash when you receive your order.</p>
+ </div>
+
+ <div class="paymentWrap">
+  <div class="payCard">
+   <div class="kicker">DIGITAL PAYMENT</div>
+   <h3>SCAN & PAY</h3>
+   <p>Scan this QR code using any UPI app.</p>
+   <div class="qrBox">
+    <img id="upiQr" alt="CHATKORA UPI payment QR code">
+   </div>
+   <div class="upiId">9691897740@sbi</div>
+   <input class="payInput" id="payAmount" type="number" min="1" step="0.01" placeholder="Enter amount ₹ (optional)">
+   <a class="payBtn" id="upiPayButton" href="#">PAY WITH UPI APP ↗</a>
+   <p class="payDisclaimer">After payment, keep your UPI transaction reference. Payment is not automatically verified by this website.</p>
+  </div>
+
+  <div class="payCard">
+   <div class="kicker">PAY ON RECEIVING</div>
+   <h3>CASH ON DELIVERY / PICKUP</h3>
+   <div class="cashIcon">₹</div>
+   <p>Place your order online and pay by cash when collecting your pickup order or receiving your delivery.</p>
+   <div class="cashNote">
+    <strong>Cash payment available</strong><br>
+    Select CASH in the payment option during checkout on the order page.
+   </div>
+   <a href="order.html" class="payBtn">PLACE YOUR ORDER ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="contactSection" id="contact">
+ <div class="kicker">LET'S CONNECT</div>
+ <h2>NEED HELP WITH YOUR ORDER?</h2>
+ <p style="color:#aaa">Contact CHATKORA on WhatsApp.</p>
+ <a class="whatsappBtn" href="https://wa.me/919685677446" target="_blank" rel="noopener">
+  <span>WHATSAPP CHAT ↗</span>
+ </a>
+ <div class="contactNumber">9685677446 · Karan Dhakse</div>
+</section>
+
 <section class="banner">
  <div>
   <div class="kicker">YOUR CRAVINGS. OUR PASSION.</div>
@@ -157,15 +226,36 @@ footer strong{color:var(--red);letter-spacing:3px}
 <footer>
  <strong>CHATKORA</strong>
  <p>PURE VEGETARIAN FOOD · MADE FRESH</p>
+ <p><a href="#payment">UPI PAYMENT</a> · <a href="#contact">WHATSAPP</a></p>
  <small>© CHATKORA. All rights reserved.</small>
 </footer>
 
 <script>
 const SUPABASE_URL="https://alecyqeeblrzshfrdybs.supabase.co";
 
-/* Yahan apni existing Publishable Key privately add karein.
+/* Apni existing Publishable Key yahan privately GitHub code mein add karein.
    Service role ya secret key kabhi use na karein. */
 const SUPABASE_KEY="sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
+
+const UPI_ID="9691897740@sbi";
+const UPI_NAME="CHATKORA/pradeep neeraj";
+
+const upiLink=amount=>{
+ let url="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent(UPI_NAME)+"&cu=INR";
+ if(amount && Number(amount)>0)url+="&am="+encodeURIComponent(Number(amount).toFixed(2));
+ return url;
+};
+
+function updateUPI(){
+ const amount=document.getElementById("payAmount").value;
+ const link=upiLink(amount);
+ document.getElementById("upiPayButton").href=link;
+ const qrData=encodeURIComponent(link);
+ document.getElementById("upiQr").src=
+ "https://api.qrserver.com/v1/create-qr-code/?size=320x320&data="+qrData;
+}
+document.getElementById("payAmount").addEventListener("input",updateUPI);
+updateUPI();
 
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let allProducts=[];
