@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHATKORA | Online Ordering</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
+header{background:#171717;padding:18px;text-align:center;border-bottom:2px solid #e21b2d}
+header h1{margin:0;color:#f3293d;letter-spacing:4px}
+header p{margin:6px 0 0;color:#bbb}
+main{max-width:950px;margin:auto;padding:20px}
+h2{color:#ff3045}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.item,.cart{background:#191919;border:1px solid #333;border-radius:14px;padding:16px}
+.item h3{margin:0 0 8px}
+.price{color:#ff5363;font-weight:bold}
+button{background:#e51d32;color:white;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#ff4054}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#252525;color:white;border:1px solid #555;border-radius:8px}
+.cart{margin-top:25px}
+.total{font-size:20px;color:#ff5363;font-weight:bold}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>CHATKORA</h1>
+<p>Fresh Taste. Happy Moments.</p>
+</header>
+<main>
+<h2>Our Menu</h2>
+<div class="menu" id="menu">
+<div class="item">
+<h3>Veg Momos</h3><p>Fresh steamed momos</p>
+<p class="price">₹60</p>
+<button onclick="add('Veg Momos',60)">Add to Cart</button>
+</div>
+<div class="item">
+<h3>Fried Momos</h3><p>Crispy and delicious</p>
+<p class="price">₹80</p>
+<button onclick="add('Fried Momos',80)">Add to Cart</button>
+</div>
+<div class="item">
+<h3>Veg Noodles</h3><p>Fresh vegetable noodles</p>
+<p class="price">₹70</p>
+<button onclick="add('Veg Noodles',70)">Add to Cart</button>
+</div>
+<div class="item">
+<h3>Chilli Paneer</h3><p>Spicy paneer delight</p>
+<p class="price">₹120</p>
+<button onclick="add('Chilli Paneer',120)">Add to Cart</button>
+</div>
+</div>
+
+<div class="cart">
+<h2>Your Cart</h2>
+<div id="cart">Your cart is empty.</div>
+<p class="total" id="total">Total: ₹0</p>
+<h2>Checkout</h2>
+<form onsubmit="placeOrder(event)">
+<label>Your Name</label>
+<input id="name" required>
+<label>Mobile Number</label>
+<input id="phone" type="tel" pattern="[0-9]{10}" required>
+<label>Order Type</label>
+<select id="type" onchange="toggleAddress()">
+<option value="pickup">Pickup</option>
+<option value="delivery">Home Delivery</option>
+</select>
+<div id="addressBox" style="display:none">
+<label>Delivery Address</label>
+<textarea id="address"></textarea>
+</div>
+<label>Payment Method</label>
+<select id="payment">
+<option value="UPI">UPI</option>
+<option value="Cash">Cash</option>
+</select>
+<button type="submit">Continue to Place Order</button>
+</form>
+<p id="message"></p>
+</div>
+</main>
+<footer>© CHATKORA | Khandwa, Madhya Pradesh</footer>
+<script>
+let items=[];
+function add(name,price){
+let found=items.find(x=>x.name===name);
+if(found)found.qty++;
+else items.push({name,price,qty:1});
+render();
+}
+function render(){
+let box=document.getElementById('cart');
+if(!items.length){box.innerHTML='Your cart is empty.';}
+else{box.innerHTML=items.map((x,i)=>
+`<p>${x.name} × ${x.qty} — ₹${x.price*x.qty}
+<button onclick="removeItem(${i})">Remove</button></p>`).join('');}
+document.getElementById('total').textContent='Total: ₹'+items.reduce((s,x)=>s+x.price*x.qty,0);
+}
+function removeItem(i){items.splice(i,1);render();}
+function toggleAddress(){
+let delivery=document.getElementById('type').value==='delivery';
+document.getElementById('addressBox').style.display=delivery?'block':'none';
+document.getElementById('address').required=delivery;
+}
+function placeOrder(e){
+e.preventDefault();
+if(!items.length){alert('Please add an item to your cart.');return;}
+document.getElementById('message').textContent=
+'Checkout design ready. Online order connection is the next step.';
+}
+</script>
+</body>
+</html>
