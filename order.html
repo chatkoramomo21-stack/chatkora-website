@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHATKORA | Online Ordering</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
@@ -15,19 +16,19 @@ main{max-width:1000px;margin:auto;padding:20px}
 h2{color:#ff3045}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .item,.cart{background:#191919;border:1px solid #333;border-radius:14px;padding:16px}
-.item h3{margin-top:0}
-.price{color:#ff5363;font-weight:bold}
+.price,.total{color:#ff5363;font-weight:bold}
 button{background:#e51d32;color:white;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
-button:hover{background:#ff4054}
+button:disabled{opacity:.5}
 input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#252525;color:white;border:1px solid #555;border-radius:8px}
 .cart{margin-top:25px}
-.total{font-size:20px;color:#ff5363;font-weight:bold}
+.total{font-size:20px}
 footer{text-align:center;color:#888;padding:25px}
-#status{color:#ffb4bc}
+#status,#message{color:#ffb4bc;overflow-wrap:anywhere}
+.small{color:#aaa;font-size:13px}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h1>CHATKORA</h1>
 <p>Fresh Taste. Happy Moments!</p>
@@ -44,15 +45,16 @@ footer{text-align:center;color:#888;padding:25px}
 <p class="total" id="total">Total: ₹0</p>
 
 <h2>Checkout</h2>
-<form onsubmit="placeOrder(event)">
+
+<form id="checkoutForm">
 <label>Your Name</label>
-<input id="name" required>
+<input id="name" minlength="2" required>
 
 <label>Mobile Number</label>
-<input id="phone" type="tel" pattern="[0-9]{10}" required>
+<input id="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required>
 
 <label>Order Type</label>
-<select id="type" onchange="toggleAddress()">
+<select id="type">
 <option value="pickup">Pickup</option>
 <option value="delivery">Home Delivery</option>
 </select>
@@ -60,16 +62,22 @@ footer{text-align:center;color:#888;padding:25px}
 <div id="addressBox" style="display:none">
 <label>Delivery Address</label>
 <textarea id="address"></textarea>
+
+<label>Approximate Distance (KM)</label>
+<input id="distance" type="number" min="0.1" max="5" step="0.1">
+
+<p class="small">Delivery charge ₹8/km, minimum ₹20. Maximum distance 5 KM.</p>
 </div>
 
 <label>Payment Method</label>
 <select id="payment">
 <option value="UPI">UPI</option>
-<option value="Cash">Cash</option>
+<option value="CASH">Cash</option>
 </select>
 
-<button type="submit">Continue to Place Order</button>
+<button type="submit" id="orderButton">Place Order</button>
 </form>
+
 <p id="message"></p>
 </div>
 </main>
@@ -80,7 +88,10 @@ footer{text-align:center;color:#888;padding:25px}
 
 <script>
 const SUPABASE_URL = "https://alecyqeeblrzshfrdybs.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
+
+// sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO
+const SUPABASE_KEY = "sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
+
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
@@ -89,35 +100,32 @@ const supabaseClient = window.supabase.createClient(
 let items = [];
 
 function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, function(c) {
-    return {
-      '&':'&amp;',
-      '<':'&lt;',
-      '>':'&gt;',
-      '"':'&quot;',
-      "'":'&#39;'
-    }[c];
-  });
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
 }
 
 async function loadMenu() {
   const status = document.getElementById('status');
 
-  const { data, error } = await supabaseClient
+  const {data,error} = await supabaseClient
     .from('menu_items')
     .select('id,name,description,price,category')
-    .eq('is_available', true)
+    .eq('is_available',true)
     .order('category')
     .order('name');
 
-  if (error) {
-    status.textContent = 'Menu load nahi hua: ' + error.message;
-    console.error(error);
+  if(error) {
+    status.textContent = 'Menu load failed: ' + error.message;
     return;
   }
 
-  if (!data || data.length === 0) {
-    status.textContent = 'Abhi menu available nahi hai.';
+  if(!data || !data.length) {
+    status.textContent = 'Menu is unavailable.';
     return;
   }
 
@@ -130,6 +138,7 @@ async function loadMenu() {
       <p>${escapeHTML(item.description || '')}</p>
       <p class="price">₹${Number(item.price)}</p>
       <button class="add-button"
+        data-id="${escapeHTML(item.id)}"
         data-name="${escapeHTML(item.name)}"
         data-price="${Number(item.price)}">
         Add to Cart
@@ -138,60 +147,121 @@ async function loadMenu() {
   `).join('');
 }
 
-document.getElementById('menu').addEventListener('click', function(event) {
+document.getElementById('menu').addEventListener('click',event => {
   const button = event.target.closest('.add-button');
-  if (!button) return;
-  add(button.dataset.name, Number(button.dataset.price));
+  if(!button) return;
+
+  add(button.dataset.id,button.dataset.name,Number(button.dataset.price));
 });
 
-function add(name, price) {
-  let found = items.find(x => x.name === name);
-  if (found) found.qty++;
-  else items.push({name, price, qty:1});
+function add(id,name,price) {
+  const found = items.find(x => x.id === id);
+
+  if(found) found.qty++;
+  else items.push({id,name,price,qty:1});
+
+  render();
+}
+
+function removeItem(index) {
+  items.splice(index,1);
   render();
 }
 
 function render() {
-  let box = document.getElementById('cart');
+  const box = document.getElementById('cart');
 
-  if (!items.length) {
+  if(!items.length) {
     box.textContent = 'Your cart is empty.';
   } else {
     box.innerHTML = items.map((x,i) => `
       <p>${escapeHTML(x.name)} × ${x.qty} — ₹${x.price*x.qty}
-      <button onclick="removeItem(${i})">Remove</button></p>
+      <button type="button" onclick="removeItem(${i})">Remove</button></p>
     `).join('');
   }
 
-  let total = items.reduce((s,x) => s+x.price*x.qty, 0);
-  document.getElementById('total').textContent = 'Total: ₹' + total;
-}
-
-function removeItem(i) {
-  items.splice(i,1);
-  render();
+  const total = items.reduce((sum,x) => sum+x.price*x.qty,0);
+  document.getElementById('total').textContent = 'Total: ₹'+total;
 }
 
 function toggleAddress() {
-  let delivery = document.getElementById('type').value === 'delivery';
+  const delivery = document.getElementById('type').value === 'delivery';
   document.getElementById('addressBox').style.display = delivery ? 'block' : 'none';
   document.getElementById('address').required = delivery;
+  document.getElementById('distance').required = delivery;
 }
 
-function placeOrder(e) {
+document.getElementById('type').addEventListener('change',toggleAddress);
+
+document.getElementById('checkoutForm').addEventListener('submit',placeOrder);
+
+async function placeOrder(e) {
   e.preventDefault();
 
-  if (!items.length) {
+  if(!items.length) {
     alert('Please add an item to your cart.');
     return;
   }
 
-  document.getElementById('message').textContent =
-    'Cart ready. Actual order placement connection is still pending.';
+  const customerName = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const orderType = document.getElementById('type').value;
+  const address = document.getElementById('address').value.trim();
+  const paymentMethod = document.getElementById('payment').value;
+
+  let deliveryKm = 0;
+
+  if(orderType === 'delivery') {
+    deliveryKm = Number(document.getElementById('distance').value);
+
+    if(address.length < 5 || !deliveryKm || deliveryKm > 5 || deliveryKm < 0.1) {
+      alert('Enter a valid address and distance up to 5 KM.');
+      return;
+    }
+  }
+
+  const message = document.getElementById('message');
+  const button = document.getElementById('orderButton');
+
+  button.disabled = true;
+  message.textContent = 'Placing your order...';
+
+  try {
+    const cartItems = items.map(item => ({
+      id:item.id,
+      quantity:item.qty
+    }));
+
+    const {data,error} = await supabaseClient.rpc('place_chatkora_order',{
+      p_customer_name:customerName,
+      p_phone:phone,
+      p_order_type:orderType,
+      p_delivery_address:address,
+      p_payment_method:paymentMethod,
+      p_delivery_km:deliveryKm,
+      p_items:cartItems
+    });
+
+    if(error) throw error;
+
+    message.textContent = 'Order placed! Order ID: '+data;
+    alert('Your order has been placed successfully!');
+
+    items = [];
+    render();
+    document.getElementById('checkoutForm').reset();
+    toggleAddress();
+
+  } catch(error) {
+    message.textContent = 'Order failed: '+error.message;
+  } finally {
+    button.disabled = false;
+  }
 }
 
 loadMenu();
+render();
+toggleAddress();
 </script>
-
 </body>
 </html>
