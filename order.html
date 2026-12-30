@@ -90,6 +90,38 @@ function add(name,price){
 let found=items.find(x=>x.name===name);
 if(found)found.qty++;
 else items.push({name,price,qty:1});
+  const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function loadMenu() {
+  const { data, error } = await supabaseClient
+    .from('menu_items')
+    .select('*')
+    .eq('is_available', true)
+    .order('category');
+
+  if (error) {
+    document.getElementById('menu').innerHTML =
+      'Menu load nahi hua. Please try again.';
+    console.error(error);
+    return;
+  }
+
+  document.getElementById('menu').innerHTML = data.map(item => `
+    <div class="item">
+      <h3>${item.name}</h3>
+      <p>${item.description || ''}</p>
+      <p class="price">₹${item.price}</p>
+      <button onclick="add('${item.name.replace(/'/g, "\\'")}',${item.price})">
+        Add to Cart
+      </button>
+    </div>
+  `).join('');
+}
+
+loadMenu();
 render();
 }
 function render(){
