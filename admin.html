@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHATKORA | Admin Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
+header{background:#171717;padding:20px;text-align:center;border-bottom:2px solid #e11}
+h1{margin:0;color:#ff3030}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.box{background:#191919;padding:20px;border-radius:12px;margin-bottom:18px}
+input,button,select{padding:12px;border:0;border-radius:7px;margin:5px 0;width:100%;font-size:15px}
+input{background:#292929;color:white}
+button{background:#e21b1b;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#333}
+.order{background:#222;padding:16px;border-radius:10px;margin:14px 0;border-left:4px solid #e21b1b}
+.order h3{margin-top:0;color:#ff4444}
+.small{color:#bbb;font-size:13px}
+.status{color:#ffd166;font-weight:bold}
+#dashboard{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1;min-width:120px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CHATKORA</h1>
+<p>OWNER ADMIN PANEL</p>
+</header>
+
+<main>
+<section class="box" id="loginBox">
+<h2>Admin Login</h2>
+<input type="email" id="email" placeholder="Admin Email">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p id="loginMsg" class="small"></p>
+</section>
+
+<section id="dashboard">
+<div class="box">
+<h2>Dashboard</h2>
+<p id="welcome">Welcome Admin</p>
+<div class="row">
+<button onclick="loadOrders()">REFRESH ORDERS</button>
+<button class="secondary" onclick="logout()">LOGOUT</button>
+</div>
+<p class="small">New orders will refresh automatically every 10 seconds while this page is open.</p>
+</div>
+
+<div class="box">
+<h2>Orders</h2>
+<div id="orders">Loading orders...</div>
+</div>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://alecyqeeblrzshfrdybs.supabase.co";
+const SUPABASE_KEY = "sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let refreshTimer = null;
+let lastOrderCount = 0;
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const msg=document.getElementById("loginMsg");
+ msg.textContent="Checking login...";
+
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg.textContent=error.message;return;}
+
+ const {data:profile,error:profileError}=await db
+ .from("admin_profiles").select("role")
+ .eq("id",data.user.id).maybeSingle();
+
+ if(profileError || !profile || !["owner","staff"].includes(profile.role)){
+   await db.auth.signOut();
+   msg.textContent="Admin access denied.";
+   return;
+ }
+
+ document.getElementById("loginBox").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("welcome").textContent="Logged in as "+profile.role;
+ loadOrders();
+ refreshTimer=setInterval(loadOrders,10000);
+}
+
+async function logout(){
+ if(refreshTimer) clearInterval(refreshTimer);
+ await db.auth.signOut();
+ location.reload();
+}
+
+async function loadOrders(){
+ const box=document.getElementById("orders");
+ const {data:orders,error}=await db
+ .from("orders")
+ .select("*")
+ .order("created_at",{ascending:false})
+ .limit(50);
+
+ if(error){box.textContent="Error: "+error.message;return;}
+ if(!orders.length){box.textContent="No orders yet.";return;}
+
+ if(lastOrderCount && orders.length>lastOrderCount){
+   notifyNewOrder();
+ }
+ lastOrderCount=orders.length;
+
+ box.innerHTML="";
+ for(const o of orders){
+   const {data:items,error:itemError}=await db
+    .from("order_items")
+    .select("item_name,quantity,price,subtotal")
+    .eq("order_id",o.id);
+
+   const card=document.createElement("div");
+   card.className="order";
+
+   const heading=document.createElement("h3");
+   heading.textContent="Order #"+String(o.id).slice(0,8);
+   card.appendChild(heading);
+
+   function line(label,value){
+     const p=document.createElement("p");
+     p.textContent=label+": "+(value ?? "-");
+     card.appendChild(p);
+   }
+
+   line("Customer",o.customer_name);
+   line("Phone",o.phone);
+   line("Type",o.order_type);
+   if(o.delivery_address) line("Address",o.delivery_address);
+   line("Total","₹"+o.total_amount);
+   line("Payment",o.payment_method+" / "+o.payment_status);
+   line("Status",o.order_status);
+
+   const itemTitle=document.createElement("b");
+   itemTitle.textContent="Items:";
+   card.appendChild(itemTitle);
+
+   if(itemError){
+     line("Items error",itemError.message);
+   }else{
+     (items||[]).forEach(item=>{
+       line(item.item_name,"Qty "+item.quantity+" × ₹"+item.price);
+     });
+   }
+
+   const select=document.createElement("select");
+   ["pending","confirmed","preparing","ready","out_for_delivery","cancelled"].forEach(s=>{
+     const option=document.createElement("option");
+     option.value=s;
+     option.textContent=s.replaceAll("_"," ").toUpperCase();
+     if(s===o.order_status) option.selected=true;
+     select.appendChild(option);
+   });
+   card.appendChild(select);
+
+   const btn=document.createElement("button");
+   btn.textContent="UPDATE STATUS";
+   btn.onclick=()=>updateStatus(o.id,select.value,btn);
+   card.appendChild(btn);
+
+   box.appendChild(card);
+ }
+}
+
+async function updateStatus(id,status,btn){
+ btn.disabled=true;
+ btn.textContent="Updating...";
+ const {error}=await db.rpc("update_chatkora_order_status",{
+   p_order_id:id,
+   p_new_status:status
+ });
+ if(error){
+   alert("Status update failed: "+error.message);
+ }else{
+   alert("Order status updated!");
+   await loadOrders();
+ }
+ btn.disabled=false;
+ btn.textContent="UPDATE STATUS";
+}
+
+function notifyNewOrder(){
+ if("Notification" in window && Notification.permission==="granted"){
+   new Notification("CHATKORA - New Order!",{
+     body:"A new customer order has arrived."
+   });
+ }
+ try{
+   const audio=new AudioContext();
+   const oscillator=audio.createOscillator();
+   const gain=audio.createGain();
+   oscillator.connect(gain);
+   gain.connect(audio.destination);
+   oscillator.frequency.value=880;
+   gain.gain.value=0.15;
+   oscillator.start();
+   oscillator.stop(audio.currentTime+0.5);
+ }catch(e){}
+}
+
+if("Notification" in window && Notification.permission==="default"){
+ Notification.requestPermission();
+}
+
+db.auth.getSession().then(async ({data})=>{
+ if(data.session){
+   const {data:profile}=await db.from("admin_profiles")
+     .select("role").eq("id",data.session.user.id).maybeSingle();
+   if(profile && ["owner","staff"].includes(profile.role)){
+     document.getElementById("loginBox").style.display="none";
+     document.getElementById("dashboard").style.display="block";
+     document.getElementById("welcome").textContent="Logged in as "+profile.role;
+     loadOrders();
+     refreshTimer=setInterval(loadOrders,10000);
+   }
+ }
+});
+</script>
+</body>
+</html>
