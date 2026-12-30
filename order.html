@@ -4,18 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHATKORA | Online Ordering</title>
+<title>CHATKORA | Order Online</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
-header{background:#171717;padding:22px;text-align:center;border-bottom:2px solid #e21b2d}
-header h1{margin:0;color:#f3293d;letter-spacing:4px}
-header p{color:#bbb}
-main{max-width:1000px;margin:auto;padding:20px}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{background:#151515;padding:22px;text-align:center;border-bottom:2px solid #e21b2d}
+header h1{margin:0;color:#ff3045;letter-spacing:4px}
+header p{color:#aaa;margin-bottom:0}
+main{max-width:1100px;margin:auto;padding:20px}
 h2{color:#ff3045}
+#status{color:#ffb4bc}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .item,.cart{background:#191919;border:1px solid #333;border-radius:14px;padding:16px}
+.item h3{margin:12px 0}
+.item small{color:#ff6675}
 .price,.total{color:#ff5363;font-weight:bold}
 button{background:#e51d32;color:white;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
@@ -23,19 +26,28 @@ input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#2525
 .cart{margin-top:25px}
 .total{font-size:20px}
 footer{text-align:center;color:#888;padding:25px}
-#status,#message{color:#ffb4bc;overflow-wrap:anywhere}
+#message{color:#ffb4bc;overflow-wrap:anywhere}
 .small{color:#aaa;font-size:13px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back{background:#333}
+.empty{color:#aaa;padding:15px}
 </style>
 </head>
 
 <body>
+
 <header>
 <h1>CHATKORA</h1>
 <p>Fresh Taste. Happy Moments!</p>
 </header>
 
 <main>
-<h2>Our Menu</h2>
+
+<div class="topline">
+<h2 id="heading">Our Menu</h2>
+<button class="back" id="backButton" type="button" onclick="goBack()" style="display:none">← All Menu</button>
+</div>
+
 <p id="status">Loading menu...</p>
 <div class="menu" id="menu"></div>
 
@@ -47,6 +59,7 @@ footer{text-align:center;color:#888;padding:25px}
 <h2>Checkout</h2>
 
 <form id="checkoutForm">
+
 <label>Your Name</label>
 <input id="name" minlength="2" required>
 
@@ -75,11 +88,12 @@ footer{text-align:center;color:#888;padding:25px}
 <option value="CASH">Cash</option>
 </select>
 
-<button type="submit" id="orderButton">Place Order</button>
+<button type="submit" id="orderButton">PLACE ORDER</button>
 </form>
 
 <p id="message"></p>
 </div>
+
 </main>
 
 <footer>© CHATKORA | Khandwa, Madhya Pradesh</footer>
@@ -89,7 +103,7 @@ footer{text-align:center;color:#888;padding:25px}
 <script>
 const SUPABASE_URL = "https://alecyqeeblrzshfrdybs.supabase.co";
 
-// sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO
+// Apni existing Publishable Key yahan privately rakhein.
 const SUPABASE_KEY = "sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
 
 const supabaseClient = window.supabase.createClient(
@@ -97,7 +111,12 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+let allItems = [];
 let items = [];
+
+const params = new URLSearchParams(window.location.search);
+const selectedCategory = params.get('category') || '';
+const selectedItemId = params.get('item') || '';
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({
@@ -107,6 +126,27 @@ function escapeHTML(value) {
     '"':'&quot;',
     "'":'&#39;'
   }[c]));
+}
+
+// Homepage aur order page dono ke liye same category grouping.
+function groupOf(item) {
+  const text = (
+    String(item.category || '') + ' ' +
+    String(item.name || '')
+  ).toLowerCase();
+
+  if(text.includes('momo')) return 'Momos';
+  if(text.includes('noodle')) return 'Noodles';
+  if(text.includes('manchurian')) return 'Manchurian';
+  if(text.includes('rice')) return 'Rice';
+  if(text.includes('maggi')) return 'Maggi';
+  if(text.includes('fries') || text.includes('french fry')) return 'Fries';
+  if(text.includes('samosa') || text.includes('patties')) return 'Bread Samosa';
+
+  const category = String(item.category || '').trim();
+  return category
+    ? category.replace(/\b\w/g, letter => letter.toUpperCase())
+    : 'Other Items';
 }
 
 async function loadMenu() {
@@ -129,29 +169,71 @@ async function loadMenu() {
     return;
   }
 
-  status.textContent = data.length + ' menu options available';
+  allItems = data;
 
-  document.getElementById('menu').innerHTML = data.map(item => `
+  // Agar homepage se category aayi hai to sirf wahi category dikhao.
+  let visibleItems = allItems;
+
+  if(selectedCategory) {
+    visibleItems = allItems.filter(item =>
+      groupOf(item).toLowerCase() === selectedCategory.trim().toLowerCase()
+    );
+
+    document.getElementById('heading').textContent =
+      selectedCategory + ' Menu';
+
+    document.getElementById('backButton').style.display = 'inline-block';
+
+    if(!visibleItems.length) {
+      status.textContent = 'Is category mein abhi products nahi mile.';
+      return;
+    }
+  } else {
+    document.getElementById('heading').textContent = 'Our Menu';
+  }
+
+  status.textContent = visibleItems.length + ' items available';
+
+  document.getElementById('menu').innerHTML = visibleItems.map(item => `
     <div class="item">
-      <small>${escapeHTML(item.category || '')}</small>
+      <small>${escapeHTML(groupOf(item))}</small>
       <h3>${escapeHTML(item.name)}</h3>
       <p>${escapeHTML(item.description || '')}</p>
       <p class="price">₹${Number(item.price)}</p>
+
       <button class="add-button"
-        data-id="${escapeHTML(item.id)}"
-        data-name="${escapeHTML(item.name)}"
-        data-price="${Number(item.price)}">
-        Add to Cart
+        data-id="${escapeHTML(item.id)}">
+        ADD TO CART
       </button>
     </div>
   `).join('');
+
+  // Homepage se product select hua hai to automatically cart mein add karo.
+  if(selectedItemId) {
+    const selected = visibleItems.find(item => item.id === selectedItemId);
+
+    if(selected) {
+      add(selected.id,selected.name,Number(selected.price));
+
+      document.getElementById('message').textContent =
+        selected.name + ' automatically added to your cart.';
+
+      // Refresh karne par item dobara add na ho.
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete('item');
+      history.replaceState({},'',cleanUrl.pathname + cleanUrl.search);
+    }
+  }
 }
 
 document.getElementById('menu').addEventListener('click',event => {
   const button = event.target.closest('.add-button');
   if(!button) return;
 
-  add(button.dataset.id,button.dataset.name,Number(button.dataset.price));
+  const selected = allItems.find(item => item.id === button.dataset.id);
+  if(!selected) return;
+
+  add(selected.id,selected.name,Number(selected.price));
 });
 
 function add(id,name,price) {
@@ -168,6 +250,18 @@ function removeItem(index) {
   render();
 }
 
+function changeQty(index,amount) {
+  if(!items[index]) return;
+
+  items[index].qty += amount;
+
+  if(items[index].qty <= 0) {
+    items.splice(index,1);
+  }
+
+  render();
+}
+
 function render() {
   const box = document.getElementById('cart');
 
@@ -175,8 +269,13 @@ function render() {
     box.textContent = 'Your cart is empty.';
   } else {
     box.innerHTML = items.map((x,i) => `
-      <p>${escapeHTML(x.name)} × ${x.qty} — ₹${x.price*x.qty}
-      <button type="button" onclick="removeItem(${i})">Remove</button></p>
+      <p>
+        ${escapeHTML(x.name)} × ${x.qty}
+        — ₹${x.price*x.qty}
+        <button type="button" onclick="changeQty(${i},-1)">−</button>
+        <button type="button" onclick="changeQty(${i},1)">+</button>
+        <button type="button" onclick="removeItem(${i})">Remove</button>
+      </p>
     `).join('');
   }
 
@@ -184,15 +283,21 @@ function render() {
   document.getElementById('total').textContent = 'Total: ₹'+total;
 }
 
+function goBack() {
+  window.location.href = 'home-preview.html';
+}
+
 function toggleAddress() {
   const delivery = document.getElementById('type').value === 'delivery';
-  document.getElementById('addressBox').style.display = delivery ? 'block' : 'none';
+
+  document.getElementById('addressBox').style.display =
+    delivery ? 'block' : 'none';
+
   document.getElementById('address').required = delivery;
   document.getElementById('distance').required = delivery;
 }
 
 document.getElementById('type').addEventListener('change',toggleAddress);
-
 document.getElementById('checkoutForm').addEventListener('submit',placeOrder);
 
 async function placeOrder(e) {
@@ -249,6 +354,7 @@ async function placeOrder(e) {
 
     items = [];
     render();
+
     document.getElementById('checkoutForm').reset();
     toggleAddress();
 
@@ -263,5 +369,6 @@ loadMenu();
 render();
 toggleAddress();
 </script>
+
 </body>
 </html>
