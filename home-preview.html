@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;background:#111;border-bottom:1px solid #3b1111}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;background:#111;border-bottom:1px solid #3b1111}
 .logo{font-size:30px;font-weight:900;color:#ff3434;letter-spacing:2px}
 header a,.btn{background:#e51c2a;color:white;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:bold}
 .hero{min-height:390px;padding:70px 7%;display:flex;align-items:center;background:radial-gradient(circle at 80% 40%,#681010,#170707 45%,#080808 75%)}
@@ -19,18 +19,22 @@ header a,.btn{background:#e51c2a;color:white;text-decoration:none;padding:12px 2
 .section{padding:45px 6%}
 .heading{font-size:30px;margin:0 0 25px}
 .heading span{color:#ff3434}
-#categoryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
-.category{min-height:155px;padding:22px;border:1px solid #492020;border-radius:17px;background:linear-gradient(145deg,#241010,#101010);cursor:pointer;transition:.25s;display:flex;flex-direction:column;justify-content:space-between}
+#categoryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.category{height:220px;position:relative;border:1px solid #492020;border-radius:17px;overflow:hidden;cursor:pointer;background:#1a1010;transition:.25s}
 .category:hover{transform:translateY(-6px);border-color:#ff3434;box-shadow:0 10px 30px #7c101044}
-.category .emoji{font-size:42px}
-.category h3{font-size:20px;margin:12px 0 5px}
-.category p{margin:0;color:#aaa;font-size:13px}
+.category img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.category:hover img{transform:scale(1.07)}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.95),rgba(0,0,0,.05) 80%)}
+.categoryText{position:absolute;z-index:1;bottom:17px;left:18px;right:12px}
+.category h3{font-size:23px;margin:0 0 7px}
+.category p{margin:0;color:#ddd;font-size:13px}
 #productSection{display:none}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 .back{border:1px solid #a52b2b;background:#1a0b0b;color:white;padding:10px 16px;border-radius:8px;cursor:pointer}
 #productGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.product{background:#151515;border:1px solid #292020;border-radius:15px;overflow:hidden}
-.productArt{height:130px;display:grid;place-items:center;background:radial-gradient(circle,#542020,#171010 65%);font-size:58px}
+.product{background:#151515;border:1px solid #292020;border-radius:15px;overflow:hidden;transition:.2s}
+.product:hover{transform:translateY(-4px);border-color:#9d2929}
+.product img{width:100%;height:190px;object-fit:cover;display:block;background:#241010}
 .productInfo{padding:17px}
 .productInfo h3{margin:0 0 8px;font-size:19px}
 .productInfo p{color:#aaa;font-size:13px;min-height:32px}
@@ -38,178 +42,238 @@ header a,.btn{background:#e51c2a;color:white;text-decoration:none;padding:12px 2
 .orderBtn{width:100%;border:0;background:#e51c2a;color:white;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer}
 #status{color:#bbb;padding:18px 0}
 footer{text-align:center;padding:30px;color:#888;border-top:1px solid #292020}
-@media(max-width:600px){header{padding:17px 5%}.logo{font-size:23px}.hero{padding:55px 6%}.section{padding:32px 5%}}
+@media(max-width:600px){
+ header{padding:17px 5%}.logo{font-size:23px}
+ .hero{padding:55px 6%}.section{padding:32px 5%}
+ .category{height:190px}
+}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">CHATKORA</div>
-  <a href="order.html">ORDER NOW</a>
+ <div class="logo">CHATKORA</div>
+ <a href="order.html">ORDER NOW</a>
 </header>
 
 <section class="hero">
-  <div>
-    <h1>CRAVE IT.<br><span>TASTE IT.</span></h1>
-    <p>Discover delicious vegetarian Chinese food. Freshly prepared, full of flavour and made for your cravings.</p>
-    <a class="btn" href="#menu">EXPLORE MENU</a>
-  </div>
+ <div>
+  <h1>CRAVE IT.<br><span>TASTE IT.</span></h1>
+  <p>Discover delicious vegetarian Chinese food. Freshly prepared, full of flavour and made for your cravings.</p>
+  <a class="btn" href="#menu">EXPLORE MENU</a>
+ </div>
 </section>
 
 <section class="section" id="menu">
-  <h2 class="heading">EXPLORE <span>OUR MENU</span></h2>
-  <div id="status">Loading delicious food...</div>
-  <div id="categoryGrid"></div>
+ <h2 class="heading">EXPLORE <span>OUR MENU</span></h2>
+ <div id="status">Loading delicious food...</div>
+ <div id="categoryGrid"></div>
 </section>
 
 <section class="section" id="productSection">
-  <div class="topline">
-    <h2 class="heading" id="categoryTitle">Our Food</h2>
-    <button class="back" onclick="showCategories()">← All Categories</button>
-  </div>
-  <div id="productGrid"></div>
+ <div class="topline">
+  <h2 class="heading" id="categoryTitle">Our Food</h2>
+  <button class="back" onclick="showCategories()">← All Categories</button>
+ </div>
+ <div id="productGrid"></div>
 </section>
 
 <footer>© CHATKORA · Pure Vegetarian Food</footer>
 
 <script>
-const SUPABASE_URL = "https://alecyqeeblrzshfrdybs.supabase.co";
-const SUPABASE_KEY = "sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
+const SUPABASE_URL="https://alecyqeeblrzshfrdybs.supabase.co";
+const SUPABASE_KEY="sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let allProducts=[];
 
-let allProducts = [];
-
-const categoryInfo = {
-  "Momos":{emoji:"🥟",desc:"Steamed, fried & loaded momos"},
-  "Noodles":{emoji:"🍜",desc:"Hot and tasty noodles"},
-  "Manchurian":{emoji:"🥘",desc:"Crispy and saucy delights"},
-  "Rice":{emoji:"🍚",desc:"Flavourful rice varieties"},
-  "Maggi":{emoji:"🍝",desc:"Desi masala Maggi"},
-  "Fries":{emoji:"🍟",desc:"Crispy potato snacks"},
-  "Bread Samosa":{emoji:"🥪",desc:"Fresh stuffed bread snacks"},
-  "Other Items":{emoji:"🍽️",desc:"More delicious vegetarian food"}
+const photo={
+ "cheese-corn-maggi.jpg":"cheese corn maggi",
+ "cheese-corn-momos.jpg":"cheese corn momos",
+ "chilly-paneer.jpg":"chilli paneer",
+ "dry-chilly-paneer.jpg":"dry chilli paneer",
+ "dry-manchurian.jpg":"dry manchurian",
+ "fried-rice.jpg":"fried rice",
+ "garlic-noodles.jpg":"garlic noodles",
+ "gravy-manchurian.jpg":"gravy manchurian",
+ "hakka-noodles.jpg":"hakka noodles",
+ "masala-fries.jpg":"masala fries",
+ "masala-maggi.jpg":"masala maggi",
+ "masala-patties.jpg":"masala patties",
+ "noodles-mix-manchurian.jpg":"noodles mix manchurian",
+ "paneer-65.jpg":"paneer 65",
+ "paneer-patties.jpg":"paneer patties",
+ "paneer-rice.jpg":"paneer rice",
+ "peri-peri-fries.jpg":"peri peri fries",
+ "peri-peri-maggi.jpg":"peri peri maggi",
+ "punjabi-tadka-maggi.jpg":"punjabi tadka maggi",
+ "rice-mix-manchurian.jpg":"rice mix manchurian",
+ "salted-fries.jpg":"salted fries",
+ "schezwan-noodles.jpg":"schezwan noodles",
+ "schezwan-rice.jpg":"schezwan rice",
+ "semi-manchurian.jpg":"semi manchurian",
+ "singapore-noodles.jpg":"singapore noodles",
+ "veg-fry-momos.jpg":"veg fry momos",
+ "veg-maggi.jpg":"veg maggi",
+ "veg-noodles.jpg":"veg noodles",
+ "veg-steam-momos.jpg":"veg steam momos"
 };
 
+const categoryPhoto={
+ "Momos":"photos/veg-steam-momos.jpg",
+ "Noodles":"photos/hakka-noodles.jpg",
+ "Manchurian":"photos/dry-manchurian.jpg",
+ "Rice":"photos/fried-rice.jpg",
+ "Maggi":"photos/masala-maggi.jpg",
+ "Fries":"photos/masala-fries.jpg",
+ "Bread Samosa":"photos/paneer-patties.jpg",
+ "Other Items":"photos/chilly-paneer.jpg"
+};
+
+function normalize(s){
+ return String(s||"").toLowerCase()
+ .replace(/full|half/g," ")
+ .replace(/[^a-z0-9]+/g," ")
+ .trim();
+}
+
 function getGroup(item){
-  const s=((item.category||"")+" "+(item.name||"")).toLowerCase();
-
-  if(s.includes("momo")) return "Momos";
-  if(s.includes("noodle")) return "Noodles";
-  if(s.includes("manchurian")) return "Manchurian";
-  if(s.includes("rice")) return "Rice";
-  if(s.includes("maggi")) return "Maggi";
-  if(s.includes("fries")||s.includes("potato")) return "Fries";
-  if(s.includes("samosa")) return "Bread Samosa";
-
-  const original=(item.category||"").trim();
-  return original ? original.replace(/\b\w/g,c=>c.toUpperCase()) : "Other Items";
+ const s=normalize((item.category||"")+" "+(item.name||""));
+ if(s.includes("momo"))return "Momos";
+ if(s.includes("noodle"))return "Noodles";
+ if(s.includes("manchurian"))return "Manchurian";
+ if(s.includes("rice"))return "Rice";
+ if(s.includes("maggi"))return "Maggi";
+ if(s.includes("fries")||s.includes("potato"))return "Fries";
+ if(s.includes("samosa")||s.includes("patties"))return "Bread Samosa";
+ const c=String(item.category||"").trim();
+ return c?c.replace(/\b\w/g,x=>x.toUpperCase()):"Other Items";
 }
 
-function emojiFor(group){
-  return categoryInfo[group]?.emoji || "🍽️";
-}
+function getPhoto(item){
+ const s=normalize(item.name);
+ const rules=[
+  ["cheese-corn-maggi.jpg",["cheese corn maggi"]],
+  ["cheese-corn-momos.jpg",["cheese corn momo"]],
+  ["dry-chilly-paneer.jpg",["dry chilli paneer","dry chilly paneer"]],
+  ["chilly-paneer.jpg",["chilli paneer","chilly paneer"]],
+  ["dry-manchurian.jpg",["dry manchurian"]],
+  ["gravy-manchurian.jpg",["gravy manchurian"]],
+  ["semi-manchurian.jpg",["semi manchurian"]],
+  ["noodles-mix-manchurian.jpg",["noodles mix manchurian"]],
+  ["rice-mix-manchurian.jpg",["rice mix manchurian"]],
+  ["paneer-65.jpg",["paneer 65"]],
+  ["paneer-rice.jpg",["paneer rice"]],
+  ["fried-rice.jpg",["fried rice"]],
+  ["schezwan-rice.jpg",["schezwan rice"]],
+  ["garlic-noodles.jpg",["garlic noodles"]],
+  ["singapore-noodles.jpg",["singapore noodles"]],
+  ["schezwan-noodles.jpg",["schezwan noodles"]],
+  ["hakka-noodles.jpg",["hakka noodles"]],
+  ["veg-noodles.jpg",["veg noodles"]],
+  ["veg-steam-momos.jpg",["steam momo","steamed momo"]],
+  ["veg-fry-momos.jpg",["fried momo","fry momo"]],
+  ["masala-fries.jpg",["masala fries"]],
+  ["peri-peri-fries.jpg",["peri peri fries"]],
+  ["salted-fries.jpg",["salted fries"]],
+  ["punjabi-tadka-maggi.jpg",["punjabi tadka"]],
+  ["peri-peri-maggi.jpg",["peri peri maggi"]],
+  ["masala-maggi.jpg",["masala maggi"]],
+  ["veg-maggi.jpg",["veg maggi"]],
+  ["paneer-patties.jpg",["paneer patties"]],
+  ["masala-patties.jpg",["masala patties"]]
+ ];
 
-async function loadMenu(){
-  const status=document.getElementById("status");
-
-  if(SUPABASE_KEY.includes("PASTE_YOUR")){
-    status.textContent="GitHub code mein apni existing Publishable Key add karein.";
-    return;
-  }
-
-  try{
-    const {data,error}=await db
-      .from("menu_items")
-      .select("id,name,description,price,category,is_available")
-      .eq("is_available",true)
-      .order("name");
-
-    if(error) throw error;
-
-    allProducts=data||[];
-
-    if(!allProducts.length){
-      status.textContent="Abhi menu mein available items nahi mile.";
-      return;
-    }
-
-    renderCategories();
-    status.textContent="";
-  }catch(err){
-    status.textContent="Menu load nahi hua: "+err.message;
-  }
-}
-
-function renderCategories(){
-  const groups={};
-
-  allProducts.forEach(item=>{
-    const group=getGroup(item);
-    if(!groups[group]) groups[group]=[];
-    groups[group].push(item);
-  });
-
-  const preferred=["Momos","Noodles","Manchurian","Rice","Maggi","Fries","Bread Samosa"];
-  const names=[
-    ...preferred.filter(name=>groups[name]),
-    ...Object.keys(groups).filter(name=>!preferred.includes(name))
-  ];
-
-  document.getElementById("categoryGrid").innerHTML=names.map(name=>{
-    const info=categoryInfo[name]||{emoji:"🍽️",desc:"Fresh vegetarian favourites"};
-    return `
-      <div class="category" data-category="${escapeHTML(name)}">
-        <div class="emoji">${info.emoji}</div>
-        <div>
-          <h3>${escapeHTML(name)}</h3>
-          <p>${groups[name].length} delicious items · View items →</p>
-        </div>
-      </div>`;
-  }).join("");
-
-  document.querySelectorAll(".category").forEach(card=>{
-    card.addEventListener("click",()=>{
-      openCategory(card.dataset.category);
-    });
-  });
-}
-
-function openCategory(name){
-  const items=allProducts.filter(item=>getGroup(item)===name);
-
-  document.getElementById("categoryTitle").textContent=name;
-  document.getElementById("productGrid").innerHTML=items.map(item=>`
-    <div class="product">
-      <div class="productArt">${emojiFor(name)}</div>
-      <div class="productInfo">
-        <h3>${escapeHTML(item.name)}</h3>
-        <p>${escapeHTML(item.description||"Freshly prepared vegetarian food.")}</p>
-        <div class="price">₹${Number(item.price).toFixed(0)}</div>
-        <button class="orderBtn" onclick="goOrder()">ORDER NOW</button>
-      </div>
-    </div>
-  `).join("");
-
-  document.getElementById("productSection").style.display="block";
-  document.getElementById("productSection").scrollIntoView({behavior:"smooth"});
-}
-
-function showCategories(){
-  document.getElementById("productSection").style.display="none";
-  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
-}
-
-function goOrder(){
-  window.location.href="order.html";
+ for(const [file,terms] of rules){
+  if(terms.some(term=>s.includes(term)))return "photos/"+file;
+ }
+ return categoryPhoto[getGroup(item)]||"photos/chilly-paneer.jpg";
 }
 
 function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[char]));
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
+async function loadMenu(){
+ const status=document.getElementById("status");
+ if(SUPABASE_KEY.includes("PASTE_YOUR")){
+  status.textContent="Please add your existing Supabase Publishable Key in this file.";
+  return;
+ }
+ try{
+  const {data,error}=await db.from("menu_items")
+   .select("id,name,description,price,category,is_available")
+   .eq("is_available",true).order("name");
+  if(error)throw error;
+  allProducts=data||[];
+  if(!allProducts.length){
+   status.textContent="No available menu items found.";
+   return;
+  }
+  renderCategories();
+  status.textContent="";
+ }catch(err){
+  status.textContent="Menu load nahi hua: "+err.message;
+ }
+}
+
+function renderCategories(){
+ const groups={};
+ allProducts.forEach(item=>{
+  const group=getGroup(item);
+  if(!groups[group])groups[group]=[];
+  groups[group].push(item);
+ });
+ const preferred=["Momos","Noodles","Manchurian","Rice","Maggi","Fries","Bread Samosa"];
+ const names=[
+  ...preferred.filter(n=>groups[n]),
+  ...Object.keys(groups).filter(n=>!preferred.includes(n))
+ ];
+ document.getElementById("categoryGrid").innerHTML=names.map(name=>{
+  const src=categoryPhoto[name]||"photos/chilly-paneer.jpg";
+  return `
+   <div class="category" data-category="${escapeHTML(name)}">
+    <img src="${src}" alt="${escapeHTML(name)}" loading="lazy"
+     onerror="this.style.display='none'">
+    <div class="categoryText">
+     <h3>${escapeHTML(name)}</h3>
+     <p>${groups[name].length} items · Explore now →</p>
+    </div>
+   </div>`;
+ }).join("");
+ document.querySelectorAll(".category").forEach(card=>{
+  card.addEventListener("click",()=>openCategory(card.dataset.category));
+ });
+}
+
+function openCategory(name){
+ const items=allProducts.filter(item=>getGroup(item)===name);
+ document.getElementById("categoryTitle").textContent=name;
+ document.getElementById("productGrid").innerHTML=items.map(item=>{
+  const src=getPhoto(item);
+  return `
+   <div class="product">
+    <img src="${src}" alt="${escapeHTML(item.name)}" loading="lazy"
+     onerror="this.onerror=null;this.src='${categoryPhoto[name]||"photos/chilly-paneer.jpg"}'">
+    <div class="productInfo">
+     <h3>${escapeHTML(item.name)}</h3>
+     <p>${escapeHTML(item.description||"Freshly prepared vegetarian food.")}</p>
+     <div class="price">₹${Number(item.price).toFixed(0)}</div>
+     <button class="orderBtn" onclick="goOrder()">ORDER NOW</button>
+    </div>
+   </div>`;
+ }).join("");
+ document.getElementById("productSection").style.display="block";
+ document.getElementById("productSection").scrollIntoView({behavior:"smooth"});
+}
+
+function showCategories(){
+ document.getElementById("productSection").style.display="none";
+ document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+function goOrder(){window.location.href="order.html"}
 loadMenu();
 </script>
 </body>
