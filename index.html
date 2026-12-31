@@ -44,14 +44,15 @@ header{
  min-height:100vh;position:relative;overflow:hidden;
  display:flex;align-items:center;justify-content:center;
  text-align:center;padding:145px 5% 65px;
- background:radial-gradient(ellipse at center,#65101d 0%,#26070d 42%,#080808 82%);
+ background:
+ radial-gradient(ellipse at 50% 48%,#711421 0%,#390b13 32%,#17070b 65%,#050505 100%);
  isolation:isolate
 }
 .hero:before{
  content:"";position:absolute;inset:0;
  background:
- linear-gradient(90deg,#050505 0%,#05050520 25%,#05050520 75%,#050505 100%),
- linear-gradient(0deg,#080808 0%,transparent 25%,transparent 80%,#08080899 100%);
+ linear-gradient(90deg,#050505 0%,transparent 35%,transparent 65%,#050505 100%),
+ linear-gradient(0deg,#080808 0%,transparent 25%,transparent 78%,#080808aa 100%);
  z-index:1;pointer-events:none
 }
 .hero:after{
@@ -62,7 +63,7 @@ header{
 }
 .heroGlow{
  position:absolute;width:600px;height:600px;border-radius:50%;
- background:#e0003035;filter:blur(100px);
+ background:#e0003035;filter:blur(110px);
  left:50%;top:48%;transform:translate(-50%,-50%);
  animation:glowPulse 5s ease-in-out infinite;z-index:0
 }
@@ -70,32 +71,38 @@ header{
  50%{opacity:.5;transform:translate(-50%,-50%) scale(1.2)}
 }
 
-/* 3D FOOD IMAGES */
+/* BLENDED FOOD IMAGES */
 .heroFood{
- position:absolute;z-index:2;
- width:34%;height:49%;top:31%;
- object-fit:cover;object-position:center;
- border-radius:48% 48% 42% 42%;
- border:2px solid #ff667044;
- box-shadow:0 25px 55px #000b,0 0 35px #ff263844;
- filter:saturate(1.12) contrast(1.06);
- animation:foodFloat 6s ease-in-out infinite;
- pointer-events:none
+ position:absolute;
+ z-index:2;
+ width:42%;
+ height:62%;
+ top:20%;
+ object-fit:contain;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none;
+ opacity:.96;
+ mix-blend-mode:screen;
+ filter:saturate(1.12) contrast(1.08) drop-shadow(0 20px 28px #000b);
+ pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 68% 65% at center, #000 43%,rgba(0,0,0,.9) 58%,rgba(0,0,0,.45) 76%,transparent 100%);
+ mask-image:radial-gradient(ellipse 68% 65% at center, #000 43%,rgba(0,0,0,.9) 58%,rgba(0,0,0,.45) 76%,transparent 100%);
+ animation:foodFloat 7s ease-in-out infinite
 }
 .heroMomos{
- left:-2%;
- transform:rotate(-9deg);
- mask-image:radial-gradient(ellipse,#000 65%,transparent 100%);
+ left:-7%;
+ transform:rotate(-10deg);
 }
 .heroManchurian{
- right:-2%;
- transform:rotate(9deg);
- animation-delay:1.2s;
- mask-image:radial-gradient(ellipse,#000 65%,transparent 100%);
+ right:-7%;
+ transform:rotate(10deg);
+ animation-delay:1.5s
 }
 @keyframes foodFloat{
- 0%,100%{translate:0 0;rotate:-2deg}
- 50%{translate:0 -17px;rotate:2deg}
+ 0%,100%{translate:0 0}
+ 50%{translate:0 -15px}
 }
 
 /* HERO TEXT */
@@ -233,9 +240,9 @@ label{font-size:13px;color:#ddd}
 /* TABLET */
 @media(max-width:900px){
  #categoryGrid,#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .heroFood{width:34%;height:39%;top:39%;opacity:.95}
- .heroMomos{left:-4%}
- .heroManchurian{right:-4%}
+ .heroFood{width:42%;height:48%;top:31%;opacity:.85}
+ .heroMomos{left:-8%}
+ .heroManchurian{right:-8%}
  .heroText{max-width:760px}
 }
 
@@ -256,11 +263,13 @@ label{font-size:13px;color:#ddd}
  .hero p{font-size:12px;max-width:310px}
  .primaryBtn{padding:14px 25px;font-size:13px}
  .heroFood{
-  width:43%;height:25%;top:64%;
-  border-radius:45%;opacity:.92
+  width:48%;height:30%;top:65%;
+  opacity:.82;
+  -webkit-mask-image:radial-gradient(ellipse 70% 65% at center,#000 38%,rgba(0,0,0,.85) 57%,rgba(0,0,0,.35) 78%,transparent 100%);
+  mask-image:radial-gradient(ellipse 70% 65% at center,#000 38%,rgba(0,0,0,.85) 57%,rgba(0,0,0,.35) 78%,transparent 100%)
  }
- .heroMomos{left:-3%}
- .heroManchurian{right:-3%}
+ .heroMomos{left:-7%}
+ .heroManchurian{right:-7%}
  .scrollHint{font-size:9px;bottom:17px}
  .section{padding:55px 5%}
  #categoryGrid{gap:11px}
@@ -284,7 +293,7 @@ label{font-size:13px;color:#ddd}
  .nav{gap:8px;font-size:9px}
  .nav .navOrder{padding:9px}
  .hero h1{font-size:49px}
- .heroFood{width:42%;height:23%;top:65%}
+ .heroFood{width:47%;height:27%;top:66%}
 }
 </style>
 </head>
@@ -412,7 +421,7 @@ label{font-size:13px;color:#ddd}
 <script>
 /* SUPABASE CONFIG */
 const SUPABASE_URL="https://alecyqeeblrzshfrdybs.supabase.co";
-/* GitHub mein apni existing publishable key privately paste karein */
+/* Apni existing publishable key yahan GitHub mein hi rakhein */
 const SUPABASE_KEY="sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
 
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
