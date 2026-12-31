@@ -4,180 +4,340 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHATKORA | Admin Dashboard</title>
+<title>CHATKORA | Admin Control Center</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root{
+  --bg:#08090d;
+  --panel:#11131a;
+  --panel2:#181b24;
+  --red:#f52d3d;
+  --red2:#a90e20;
+  --text:#f7f7fa;
+  --muted:#9296a5;
+  --line:rgba(255,255,255,.08);
+  --green:#27c98b;
+  --yellow:#ffbd4a;
+  --blue:#63a7ff;
+}
 *{box-sizing:border-box}
 body{
-  margin:0;background:#090909;color:#fff;
-  font-family:Arial,sans-serif
+  margin:0;background:
+  radial-gradient(ellipse at 15% 0%,rgba(160,10,35,.18),transparent 35%),
+  radial-gradient(ellipse at 100% 30%,rgba(245,45,61,.08),transparent 30%),
+  var(--bg);
+  color:var(--text);font-family:Inter,Arial,sans-serif;
 }
-header{
-  background:#151515;padding:22px 15px;text-align:center;
-  border-bottom:2px solid #e21b1b
+button,input,select{font:inherit}
+button{cursor:pointer}
+#loginBox{
+  width:min(440px,calc(100% - 30px));
+  margin:10vh auto;padding:32px;
+  background:rgba(20,22,30,.94);
+  border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 25px 90px rgba(0,0,0,.5);
 }
-header h1{margin:0;color:#ff3030;font-size:30px;letter-spacing:3px}
-header p{margin:7px 0 0;color:#aaa;font-size:12px;letter-spacing:2px}
-main{max-width:1100px;margin:25px auto;padding:12px}
-.box{
-  background:#171717;border:1px solid #292929;
-  padding:20px;border-radius:13px;margin-bottom:18px
+.brand{text-align:center;margin-bottom:28px}
+.brand h1{
+  margin:0;color:var(--red);font-size:36px;
+  letter-spacing:5px;text-shadow:0 0 28px rgba(245,45,61,.35)
 }
-h2{margin-top:0;color:#ff4545}
-input,button,select{
-  width:100%;padding:13px;margin:7px 0;
-  border:0;border-radius:7px;font-size:15px
+.brand p{color:var(--muted);font-size:11px;letter-spacing:4px}
+h2{font-size:21px;margin:0 0 20px}
+.field{margin:15px 0}
+.field label{
+  display:block;color:var(--muted);font-size:12px;
+  margin-bottom:8px
 }
-input,select{background:#292929;color:#fff}
-button{
-  background:#e21b1b;color:white;font-weight:bold;
-  cursor:pointer
+input,select{
+  width:100%;padding:13px 14px;color:white;
+  background:#0c0e14;border:1px solid var(--line);
+  border-radius:10px;outline:none
 }
-button:disabled{opacity:.5;cursor:not-allowed}
-button.secondary{background:#333}
-button.green{background:#167b42}
-.small{font-size:13px;color:#aaa;line-height:1.5}
+input:focus,select:focus{border-color:var(--red)}
+.btn{
+  border:0;border-radius:10px;padding:12px 16px;
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  color:white;font-weight:800;transition:.2s;
+}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.dark{background:#272b36}
+.btn.green{background:#126c4b}
+.btn.small{padding:9px 12px;font-size:12px}
+.error{color:#ff8790;font-size:13px;min-height:18px}
 #dashboard{display:none}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row button{flex:1;min-width:140px}
+.topbar{
+  position:sticky;top:0;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:15px 4%;
+  background:rgba(9,10,15,.9);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line)
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:var(--red)}
+.logo span{display:block;font-size:9px;letter-spacing:3px;color:var(--muted)}
+.profile{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#ff5362,#8c0b20);
+  font-weight:900
+}
+.profile small{display:block;color:var(--muted);font-size:11px}
+.profile strong{font-size:13px}
+main{max-width:1450px;margin:auto;padding:30px 4% 60px}
+.welcome{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;margin-bottom:25px
+}
+.welcome h1{margin:0;font-size:clamp(25px,4vw,34px)}
+.welcome p{margin:8px 0 0;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
 .stats{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:10px;margin:15px 0
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-bottom:25px
 }
 .stat{
-  background:#242424;padding:15px;border-radius:10px;
-  text-align:center
+  position:relative;overflow:hidden;
+  padding:21px;border:1px solid var(--line);
+  border-radius:17px;background:linear-gradient(145deg,#191c26,#101219);
+  box-shadow:0 12px 35px rgba(0,0,0,.2)
 }
-.stat strong{display:block;font-size:25px;color:#ff4545}
-.stat span{font-size:12px;color:#bbb}
+.stat:after{
+  content:"";position:absolute;width:100px;height:100px;
+  border-radius:50%;right:-40px;top:-45px;
+  background:rgba(245,45,61,.11);filter:blur(2px)
+}
+.stat .label{color:var(--muted);font-size:12px}
+.stat .number{font-size:32px;font-weight:900;margin:12px 0 5px}
+.stat .hint{font-size:11px;color:var(--muted)}
+.stat.red .number{color:#ff5968}
+.stat.green .number{color:var(--green)}
+.stat.yellow .number{color:var(--yellow)}
+.stat.blue .number{color:var(--blue)}
+.section{
+  background:rgba(18,20,28,.92);
+  border:1px solid var(--line);border-radius:18px;
+  padding:21px;margin-bottom:20px
+}
+.sectionHead{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-bottom:17px
+}
+.sectionHead h2{margin:0;font-size:19px}
+.tools{
+  display:grid;grid-template-columns:minmax(180px,1fr) 210px;
+  gap:10px;width:min(500px,100%)
+}
+#orders{display:grid;gap:14px}
 .order{
-  background:#222;padding:17px;border-radius:10px;
-  margin:14px 0;border-left:4px solid #e21b1b
+  background:linear-gradient(145deg,#1a1d27,#13151c);
+  border:1px solid var(--line);border-radius:15px;
+  padding:19px;transition:.2s
 }
-.order h3{margin:0 0 12px;color:#ff5555}
-.order p{margin:8px 0;font-size:14px;overflow-wrap:anywhere}
-.order .items{
-  background:#191919;padding:12px;border-radius:8px;
-  margin:12px 0
+.order:hover{border-color:rgba(245,45,61,.4);transform:translateY(-2px)}
+.orderTop{
+  display:flex;justify-content:space-between;gap:12px;
+  align-items:flex-start;flex-wrap:wrap
 }
-.order .items p{margin:6px 0}
-.statusLabel{
-  display:inline-block;background:#392b12;color:#ffd166;
-  padding:5px 9px;border-radius:5px;font-size:12px;
-  font-weight:bold
+.orderId{font-size:15px;font-weight:900;color:#ff6572}
+.orderDate{font-size:11px;color:var(--muted);margin-top:6px}
+.badge{
+  display:inline-block;padding:7px 11px;border-radius:30px;
+  font-size:10px;font-weight:900;letter-spacing:.5px;
+  background:#34313a;color:#ddd
 }
-.empty{text-align:center;color:#aaa;padding:25px}
-#message{color:#ffb4b4}
-@media(max-width:600px){
-  .stats{grid-template-columns:1fr 1fr}
-  .box{padding:15px}
+.badge.pending{background:rgba(255,189,74,.13);color:var(--yellow)}
+.badge.confirmed{background:rgba(99,167,255,.13);color:var(--blue)}
+.badge.preparing{background:rgba(185,132,255,.14);color:#c7a2ff}
+.badge.ready{background:rgba(39,201,139,.14);color:var(--green)}
+.badge.out_for_delivery{background:rgba(99,167,255,.14);color:var(--blue)}
+.badge.cancelled{background:rgba(245,45,61,.14);color:#ff6572}
+.orderGrid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:18px 0
+}
+.info{
+  padding:12px;background:#101219;border-radius:10px;
+  min-width:0
+}
+.info label{
+  display:block;font-size:10px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:7px
+}
+.info strong{font-size:13px;overflow-wrap:anywhere}
+.itemsBox{
+  background:#101219;border-radius:11px;
+  padding:14px;margin-bottom:14px
+}
+.itemsBox h4{margin:0 0 10px;font-size:12px;color:#ff6875}
+.itemLine{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:7px 0;border-bottom:1px solid var(--line);
+  font-size:12px
+}
+.itemLine:last-child{border:0}
+.orderBottom{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap
+}
+.total{font-size:19px;font-weight:900;color:#fff}
+.total span{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}
+.statusControl{display:flex;gap:8px;min-width:min(360px,100%)}
+.statusControl select{flex:1;min-width:0}
+.empty{
+  text-align:center;padding:45px 15px;color:var(--muted);
+  background:#101219;border-radius:13px;border:1px dashed var(--line)
+}
+.empty strong{display:block;color:white;font-size:17px;margin-bottom:7px}
+.footer{text-align:center;color:#666;font-size:11px;padding:20px}
+@media(max-width:850px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .orderGrid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+  main{padding:22px 13px 45px}
+  .topbar{padding:12px 15px}
+  .logo{font-size:20px}
+  .profile strong{font-size:11px}
+  .profile small{font-size:10px}
+  .welcome{align-items:flex-start}
+  .actions{width:100%}
+  .actions button{flex:1}
+  .stats{gap:9px}
+  .stat{padding:15px}
+  .stat .number{font-size:25px}
+  .section{padding:14px}
+  .tools{grid-template-columns:1fr}
+  .orderGrid{grid-template-columns:1fr 1fr;gap:8px}
+  .info{padding:10px}
+  .statusControl{width:100%}
+  .order{padding:14px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>CHATKORA</h1>
-  <p>ADMIN CONTROL PANEL</p>
+<section id="loginBox">
+  <div class="brand">
+    <h1>CHATKORA</h1>
+    <p>OWNER CONTROL CENTER</p>
+  </div>
+  <h2>Welcome Back</h2>
+  <div class="field">
+    <label>ADMIN EMAIL</label>
+    <input type="email" id="email" placeholder="Enter your admin email">
+  </div>
+  <div class="field">
+    <label>PASSWORD</label>
+    <input type="password" id="password" placeholder="Enter your password">
+  </div>
+  <button class="btn" id="loginBtn" style="width:100%" onclick="login()">LOGIN TO DASHBOARD</button>
+  <p class="error" id="loginMsg"></p>
+</section>
+
+<div id="dashboard">
+
+<header class="topbar">
+  <div class="logo">CHATKORA<span>ADMIN CONTROL CENTER</span></div>
+  <div class="profile">
+    <div class="avatar">C</div>
+    <div>
+      <strong id="profileName">ADMIN</strong>
+      <small id="profileRole">OWNER</small>
+    </div>
+    <button class="btn dark small" onclick="logout()">LOGOUT</button>
+  </div>
 </header>
 
 <main>
-
-<section class="box" id="loginBox">
-  <h2>Admin Login</h2>
-  <input type="email" id="email" placeholder="Admin Email" autocomplete="username">
-  <input type="password" id="password" placeholder="Password" autocomplete="current-password">
-  <button id="loginBtn" onclick="login()">LOGIN TO DASHBOARD</button>
-  <p id="loginMsg" class="small"></p>
-</section>
-
-<section id="dashboard">
-
-  <div class="box">
-    <h2>Dashboard</h2>
-    <p id="welcome" class="small">Welcome Admin</p>
-
-    <div class="stats">
-      <div class="stat">
-        <strong id="totalOrders">0</strong>
-        <span>Total Orders</span>
-      </div>
-      <div class="stat">
-        <strong id="pendingOrders">0</strong>
-        <span>Pending Orders</span>
-      </div>
-      <div class="stat">
-        <strong id="todayOrders">0</strong>
-        <span>Today's Orders</span>
-      </div>
+  <div class="welcome">
+    <div>
+      <h1>Dashboard Overview</h1>
+      <p>Welcome back! Manage your restaurant orders here.</p>
     </div>
-
-    <div class="row">
-      <button onclick="loadOrders()">REFRESH ORDERS</button>
-      <button class="secondary" onclick="enableNotifications()">ENABLE ALERTS</button>
-      <button class="secondary" onclick="logout()">LOGOUT</button>
+    <div class="actions">
+      <button class="btn dark" onclick="enableAlerts()">🔔 ENABLE ALERTS</button>
+      <button class="btn" onclick="loadOrders()">↻ REFRESH</button>
     </div>
-
-    <p class="small">
-      Orders refresh automatically every 10 seconds while this page is open.
-      Keep this dashboard open to receive alerts.
-    </p>
-    <p id="alertMessage" class="small"></p>
   </div>
 
-  <div class="box">
-    <h2>Customer Orders</h2>
-    <div id="orders"><p class="empty">Loading orders...</p></div>
+  <div class="stats">
+    <div class="stat red">
+      <div class="label">ORDERS LOADED</div>
+      <div class="number" id="totalOrders">0</div>
+      <div class="hint">Latest 50 orders</div>
+    </div>
+    <div class="stat yellow">
+      <div class="label">PENDING ORDERS</div>
+      <div class="number" id="pendingOrders">0</div>
+      <div class="hint">Awaiting action</div>
+    </div>
+    <div class="stat green">
+      <div class="label">TODAY'S ORDERS</div>
+      <div class="number" id="todayOrders">0</div>
+      <div class="hint">Orders received today</div>
+    </div>
+    <div class="stat blue">
+      <div class="label">TODAY'S SALES</div>
+      <div class="number" id="todaySales">₹0</div>
+      <div class="hint">Based on loaded orders</div>
+    </div>
   </div>
 
-</section>
+  <section class="section">
+    <div class="sectionHead">
+      <h2>Restaurant Orders</h2>
+      <div class="tools">
+        <input id="searchOrders" placeholder="Search name, mobile or order ID..." oninput="renderOrders()">
+        <select id="filterStatus" onchange="renderOrders()">
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="preparing">Preparing</option>
+          <option value="ready">Ready</option>
+          <option value="out_for_delivery">Out for Delivery</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div id="orders"><div class="empty"><strong>Loading orders...</strong>Please wait.</div></div>
+  </section>
+
+  <p class="footer">CHATKORA • RESTAURANT MANAGEMENT SYSTEM</p>
 </main>
+</div>
 
 <script>
 const SUPABASE_URL = "https://alecyqeeblrzshfrdybs.supabase.co";
 
-/*
-  IMPORTANT:
-  Paste your existing Supabase publishable key here privately
-  in GitHub. Do not share it in chat.
-*/
+/* Keep your existing publishable key here.
+   Do not share your key or password in chat. */
 const SUPABASE_KEY = "sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let refreshTimer = null;
-let knownOrderIds = null;
 let currentRole = null;
-let audioEnabled = false;
+let ordersData = [];
+let knownOrderIds = null;
+let isLoading = false;
+let soundEnabled = false;
 let audioContext = null;
-let loadingOrders = false;
 
 const allowedStatuses = [
-  "confirmed",
-  "preparing",
-  "ready",
-  "out_for_delivery",
-  "cancelled"
+  "confirmed","preparing","ready","out_for_delivery","cancelled"
 ];
 
-function el(id){
-  return document.getElementById(id);
-}
-
-function showMessage(message){
-  el("alertMessage").textContent = message;
-}
+const $ = id => document.getElementById(id);
 
 async function login(){
-  const email = el("email").value.trim();
-  const password = el("password").value;
-  const msg = el("loginMsg");
-  const btn = el("loginBtn");
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const msg = $("loginMsg");
+  const btn = $("loginBtn");
 
   if(!email || !password){
     msg.textContent = "Please enter email and password.";
@@ -185,23 +345,18 @@ async function login(){
   }
 
   btn.disabled = true;
-  msg.textContent = "Checking login...";
+  msg.textContent = "Verifying account...";
 
   try{
-    const {data,error} = await db.auth.signInWithPassword({
-      email,
-      password
-    });
-
+    const {data,error} = await db.auth.signInWithPassword({email,password});
     if(error) throw error;
-
     await verifyAdmin(data.user);
-  }catch(error){
-    msg.textContent = error.message || "Login failed.";
+  }catch(e){
+    msg.textContent = e.message || "Login failed.";
     await db.auth.signOut();
+  }finally{
+    btn.disabled = false;
   }
-
-  btn.disabled = false;
 }
 
 async function verifyAdmin(user){
@@ -213,14 +368,15 @@ async function verifyAdmin(user){
 
   if(error || !profile || !["owner","staff"].includes(profile.role)){
     await db.auth.signOut();
-    el("loginMsg").textContent = "Admin access denied.";
+    $("loginMsg").textContent = "Admin access denied.";
     return;
   }
 
   currentRole = profile.role;
-  el("loginBox").style.display = "none";
-  el("dashboard").style.display = "block";
-  el("welcome").textContent = "Logged in as: " + currentRole.toUpperCase();
+  $("loginBox").style.display = "none";
+  $("dashboard").style.display = "block";
+  $("profileName").textContent = user.email || "ADMIN";
+  $("profileRole").textContent = currentRole.toUpperCase();
 
   knownOrderIds = null;
   await loadOrders();
@@ -236,81 +392,77 @@ async function logout(){
   location.reload();
 }
 
-async function enableNotifications(){
-  try{
-    if("Notification" in window){
-      const permission = await Notification.requestPermission();
-      if(permission === "granted"){
-        showMessage("Browser notifications enabled.");
-      }else{
-        showMessage("Browser notifications were not allowed.");
-      }
-    }else{
-      showMessage("Browser notifications are not supported here.");
+async function enableAlerts(){
+  if("Notification" in window){
+    const permission = await Notification.requestPermission();
+    if(permission !== "granted"){
+      alert("Browser notification permission was not granted.");
     }
+  }
 
+  try{
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if(AudioCtx){
       audioContext = audioContext || new AudioCtx();
-      if(audioContext.state === "suspended"){
-        await audioContext.resume();
-      }
-      audioEnabled = true;
-      showMessage("Sound alert enabled. Keep this page open.");
+      if(audioContext.state === "suspended") await audioContext.resume();
+      soundEnabled = true;
     }
-  }catch(error){
-    showMessage("Alert setup error: " + error.message);
-  }
+  }catch(e){}
+
+  alert("Alert setup complete. Keep this dashboard open for new order alerts.");
 }
 
 function playSound(){
-  if(!audioEnabled || !audioContext) return;
+  if(!soundEnabled || !audioContext) return;
 
   try{
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
-
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
-
     oscillator.frequency.value = 880;
-    gain.gain.value = 0.15;
-
+    gain.gain.value = 0.13;
     oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.35);
-  }catch(error){}
+    oscillator.stop(audioContext.currentTime + 0.4);
+  }catch(e){}
 }
 
 function notifyNewOrder(){
   playSound();
-
-  if("Notification" in window &&
-     Notification.permission === "granted"){
+  if("Notification" in window && Notification.permission === "granted"){
     new Notification("CHATKORA - New Order!",{
       body:"A new customer order has arrived."
     });
   }
 }
 
-function addLine(parent,label,value){
-  const p = document.createElement("p");
-  p.textContent = label + ": " +
-    (value === null || value === undefined || value === "" ? "-" : value);
-  parent.appendChild(p);
+function money(value){
+  return "₹" + Number(value || 0).toLocaleString("en-IN");
 }
 
-function formatDate(value){
+function safeText(value){
+  return value === null || value === undefined || value === "" ? "-" : String(value);
+}
+
+function dateText(value){
   if(!value) return "-";
-  const date = new Date(value);
-  return date.toLocaleString("en-IN");
+  return new Date(value).toLocaleString("en-IN");
+}
+
+function makeInfo(label,value){
+  const box = document.createElement("div");
+  box.className = "info";
+  const labelEl = document.createElement("label");
+  labelEl.textContent = label;
+  const valueEl = document.createElement("strong");
+  valueEl.textContent = safeText(value);
+  box.append(labelEl,valueEl);
+  return box;
 }
 
 async function loadOrders(){
-  if(loadingOrders) return;
-  loadingOrders = true;
-
-  const box = el("orders");
-  box.innerHTML = '<p class="empty">Loading orders...</p>';
+  if(isLoading) return;
+  isLoading = true;
 
   try{
     const {data:orders,error} = await db
@@ -321,168 +473,231 @@ async function loadOrders(){
 
     if(error) throw error;
 
-    const currentIds = new Set((orders || []).map(o => o.id));
+    const ids = (orders || []).map(o => o.id);
+    let items = [];
+
+    if(ids.length){
+      const {data:itemData,error:itemError} = await db
+        .from("order_items")
+        .select("order_id,item_name,quantity,price,subtotal")
+        .in("order_id",ids);
+
+      if(itemError) throw itemError;
+      items = itemData || [];
+    }
 
     if(knownOrderIds !== null){
-      const hasNewOrder = (orders || []).some(
-        o => !knownOrderIds.has(o.id)
-      );
-
-      if(hasNewOrder) notifyNewOrder();
+      const isNew = (orders || []).some(o => !knownOrderIds.has(o.id));
+      if(isNew) notifyNewOrder();
     }
 
-    knownOrderIds = currentIds;
+    knownOrderIds = new Set(ids);
 
-    const today = new Date().toLocaleDateString("en-CA");
-    const todayCount = (orders || []).filter(o =>
-      o.created_at &&
-      new Date(o.created_at).toLocaleDateString("en-CA") === today
-    ).length;
+    const itemMap = {};
+    items.forEach(item => {
+      if(!itemMap[item.order_id]) itemMap[item.order_id] = [];
+      itemMap[item.order_id].push(item);
+    });
 
-    const pendingCount = (orders || []).filter(o =>
-      o.order_status === "pending"
-    ).length;
+    ordersData = (orders || []).map(o => ({
+      ...o,
+      items:itemMap[o.id] || []
+    }));
 
-    el("totalOrders").textContent = orders.length;
-    el("pendingOrders").textContent = pendingCount;
-    el("todayOrders").textContent = todayCount;
+    updateStats();
+    renderOrders();
 
-    box.innerHTML = "";
-
-    if(!orders.length){
-      box.innerHTML = '<p class="empty">No orders yet.</p>';
-      return;
-    }
-
-    for(const order of orders){
-      const card = document.createElement("div");
-      card.className = "order";
-
-      const heading = document.createElement("h3");
-      heading.textContent = "ORDER #" + String(order.id).slice(0,8).toUpperCase();
-      card.appendChild(heading);
-
-      addLine(card,"Customer",order.customer_name);
-      addLine(card,"Mobile",order.phone);
-      addLine(card,"Order Type",order.order_type);
-      addLine(card,"Address",order.delivery_address);
-      addLine(card,"Order Time",formatDate(order.created_at));
-      addLine(card,"Total Amount","₹" + order.total_amount);
-      addLine(card,"Payment",order.payment_method);
-      addLine(card,"Payment Status",order.payment_status);
-
-      const status = document.createElement("p");
-      const statusBadge = document.createElement("span");
-      statusBadge.className = "statusLabel";
-      statusBadge.textContent = (order.order_status || "pending")
-        .replaceAll("_"," ").toUpperCase();
-      status.appendChild(statusBadge);
-      card.appendChild(status);
-
-      const itemsBox = document.createElement("div");
-      itemsBox.className = "items";
-
-      const itemHeading = document.createElement("b");
-      itemHeading.textContent = "ORDER ITEMS";
-      itemsBox.appendChild(itemHeading);
-
-      const {data:items,error:itemError} = await db
-        .from("order_items")
-        .select("item_name,quantity,price,subtotal")
-        .eq("order_id",order.id);
-
-      if(itemError){
-        addLine(itemsBox,"Items Error",itemError.message);
-      }else if(!items || !items.length){
-        addLine(itemsBox,"Items","No item details found.");
-      }else{
-        items.forEach(item => {
-          addLine(
-            itemsBox,
-            item.item_name,
-            "Qty " + item.quantity +
-            " × ₹" + item.price +
-            " = ₹" + item.subtotal
-          );
-        });
-      }
-
-      card.appendChild(itemsBox);
-
-      const select = document.createElement("select");
-      select.setAttribute("aria-label","Change order status");
-
-      allowedStatuses.forEach(s => {
-        const option = document.createElement("option");
-        option.value = s;
-        option.textContent = s.replaceAll("_"," ").toUpperCase();
-        if(s === order.order_status) option.selected = true;
-        select.appendChild(option);
-      });
-
-      card.appendChild(select);
-
-      const updateButton = document.createElement("button");
-      updateButton.textContent = "UPDATE ORDER STATUS";
-      updateButton.onclick = () =>
-        updateStatus(order.id,select.value,updateButton);
-
-      card.appendChild(updateButton);
-      box.appendChild(card);
-    }
-
-  }catch(error){
-    box.innerHTML = "";
-    const p = document.createElement("p");
-    p.className = "empty";
-    p.textContent = "Error loading orders: " + error.message;
-    box.appendChild(p);
+  }catch(e){
+    $("orders").innerHTML = "";
+    const errorBox = document.createElement("div");
+    errorBox.className = "empty";
+    const strong = document.createElement("strong");
+    strong.textContent = "Unable to load orders";
+    const detail = document.createElement("div");
+    detail.textContent = e.message;
+    errorBox.append(strong,detail);
+    $("orders").appendChild(errorBox);
   }finally{
-    loadingOrders = false;
+    isLoading = false;
   }
+}
+
+function updateStats(){
+  const today = new Date().toLocaleDateString("en-CA");
+  const todays = ordersData.filter(o =>
+    o.created_at &&
+    new Date(o.created_at).toLocaleDateString("en-CA") === today
+  );
+
+  $("totalOrders").textContent = ordersData.length;
+  $("pendingOrders").textContent =
+    ordersData.filter(o => o.order_status === "pending").length;
+  $("todayOrders").textContent = todays.length;
+  $("todaySales").textContent = money(
+    todays.reduce((sum,o) => sum + Number(o.total_amount || 0),0)
+  );
+}
+
+function renderOrders(){
+  const box = $("orders");
+  const search = $("searchOrders").value.trim().toLowerCase();
+  const filter = $("filterStatus").value;
+
+  const filtered = ordersData.filter(o => {
+    const matchesStatus = filter === "all" || o.order_status === filter;
+    const matchesSearch = [
+      o.customer_name,o.phone,o.id
+    ].some(v => String(v || "").toLowerCase().includes(search));
+    return matchesStatus && matchesSearch;
+  });
+
+  box.innerHTML = "";
+
+  if(!filtered.length){
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    const strong = document.createElement("strong");
+    strong.textContent = "No matching orders";
+    const p = document.createElement("p");
+    p.textContent = "Try changing your search or status filter.";
+    empty.append(strong,p);
+    box.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(order => {
+    const card = document.createElement("article");
+    card.className = "order";
+
+    const top = document.createElement("div");
+    top.className = "orderTop";
+
+    const left = document.createElement("div");
+    const id = document.createElement("div");
+    id.className = "orderId";
+    id.textContent = "ORDER #" + String(order.id).slice(0,8).toUpperCase();
+    const date = document.createElement("div");
+    date.className = "orderDate";
+    date.textContent = dateText(order.created_at);
+    left.append(id,date);
+
+    const badge = document.createElement("span");
+    badge.className = "badge " + (order.order_status || "pending");
+    badge.textContent = (order.order_status || "pending").replaceAll("_"," ").toUpperCase();
+
+    top.append(left,badge);
+    card.appendChild(top);
+
+    const grid = document.createElement("div");
+    grid.className = "orderGrid";
+    grid.append(
+      makeInfo("Customer",order.customer_name),
+      makeInfo("Mobile",order.phone),
+      makeInfo("Order Type",order.order_type),
+      makeInfo("Address",order.delivery_address),
+      makeInfo("Payment",order.payment_method),
+      makeInfo("Payment Status",order.payment_status)
+    );
+    card.appendChild(grid);
+
+    const itemsBox = document.createElement("div");
+    itemsBox.className = "itemsBox";
+    const heading = document.createElement("h4");
+    heading.textContent = "ORDER ITEMS";
+    itemsBox.appendChild(heading);
+
+    if(!order.items.length){
+      const p = document.createElement("p");
+      p.className = "small";
+      p.textContent = "No item details available.";
+      itemsBox.appendChild(p);
+    }else{
+      order.items.forEach(item => {
+        const line = document.createElement("div");
+        line.className = "itemLine";
+        const name = document.createElement("span");
+        name.textContent = safeText(item.item_name) + " × " + item.quantity;
+        const price = document.createElement("strong");
+        price.textContent = money(item.subtotal);
+        line.append(name,price);
+        itemsBox.appendChild(line);
+      });
+    }
+    card.appendChild(itemsBox);
+
+    const bottom = document.createElement("div");
+    bottom.className = "orderBottom";
+
+    const total = document.createElement("div");
+    total.className = "total";
+    const totalLabel = document.createElement("span");
+    totalLabel.textContent = "TOTAL AMOUNT";
+    const totalAmount = document.createElement("div");
+    totalAmount.textContent = money(order.total_amount);
+    total.append(totalLabel,totalAmount);
+
+    const controls = document.createElement("div");
+    controls.className = "statusControl";
+
+    const select = document.createElement("select");
+    select.setAttribute("aria-label","New order status");
+
+    allowedStatuses.forEach(status => {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status.replaceAll("_"," ").toUpperCase();
+      if(status === order.order_status) option.selected = true;
+      select.appendChild(option);
+    });
+
+    const button = document.createElement("button");
+    button.className = "btn small";
+    button.textContent = "UPDATE";
+    button.onclick = () => updateStatus(order.id,select.value,button);
+
+    controls.append(select,button);
+    bottom.append(total,controls);
+    card.appendChild(bottom);
+    box.appendChild(card);
+  });
 }
 
 async function updateStatus(orderId,newStatus,button){
   if(!allowedStatuses.includes(newStatus)){
-    alert("Invalid order status.");
+    alert("Invalid status.");
     return;
   }
 
   button.disabled = true;
-  button.textContent = "UPDATING...";
+  button.textContent = "SAVING...";
 
   try{
-    const {error} = await db.rpc(
-      "update_chatkora_order_status",
-      {
-        p_order_id:orderId,
-        p_new_status:newStatus
-      }
-    );
+    const {error} = await db.rpc("update_chatkora_order_status",{
+      p_order_id:orderId,
+      p_new_status:newStatus
+    });
 
     if(error) throw error;
 
     alert("Order status updated successfully.");
     await loadOrders();
 
-  }catch(error){
-    alert("Status update failed: " + error.message);
+  }catch(e){
+    alert("Status update failed: " + e.message);
   }finally{
     button.disabled = false;
-    button.textContent = "UPDATE ORDER STATUS";
+    button.textContent = "UPDATE";
   }
 }
 
 db.auth.getSession().then(async ({data,error}) => {
   if(error || !data.session) return;
-
   try{
     await verifyAdmin(data.session.user);
-  }catch(error){
-    console.error(error);
+  }catch(e){
+    console.error(e);
   }
 });
 </script>
-
 </body>
 </html>
