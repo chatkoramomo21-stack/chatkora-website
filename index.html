@@ -71,7 +71,7 @@ header{
  50%{opacity:.5;transform:translate(-50%,-50%) scale(1.2)}
 }
 
-/* BLENDED FOOD IMAGES */
+/* SOFT BLUR + FADE FOOD IMAGES */
 .heroFood{
  position:absolute;
  z-index:2;
@@ -83,17 +83,36 @@ header{
  border-radius:0;
  background:transparent;
  box-shadow:none;
- opacity:.96;
+ opacity:.88;
  mix-blend-mode:screen;
- filter:saturate(1.12) contrast(1.08) drop-shadow(0 20px 28px #000b);
+ filter:
+  saturate(1.15)
+  contrast(1.06)
+  brightness(1.08)
+  blur(.35px)
+  drop-shadow(0 18px 35px #000b);
  pointer-events:none;
- -webkit-mask-image:radial-gradient(ellipse 68% 65% at center, #000 43%,rgba(0,0,0,.9) 58%,rgba(0,0,0,.45) 76%,transparent 100%);
- mask-image:radial-gradient(ellipse 68% 65% at center, #000 43%,rgba(0,0,0,.9) 58%,rgba(0,0,0,.45) 76%,transparent 100%);
+ -webkit-mask-image:radial-gradient(
+  ellipse 58% 57% at 50% 50%,
+  #000 25%,
+  rgba(0,0,0,.96) 42%,
+  rgba(0,0,0,.72) 60%,
+  rgba(0,0,0,.32) 78%,
+  transparent 100%
+ );
+ mask-image:radial-gradient(
+  ellipse 58% 57% at 50% 50%,
+  #000 25%,
+  rgba(0,0,0,.96) 42%,
+  rgba(0,0,0,.72) 60%,
+  rgba(0,0,0,.32) 78%,
+  transparent 100%
+ );
  animation:foodFloat 7s ease-in-out infinite
 }
 .heroMomos{
  left:-7%;
- transform:rotate(-10deg);
+ transform:rotate(-10deg)
 }
 .heroManchurian{
  right:-7%;
@@ -262,11 +281,29 @@ label{font-size:13px;color:#ddd}
  .heroSlogan{font-size:27px;margin:10px 0}
  .hero p{font-size:12px;max-width:310px}
  .primaryBtn{padding:14px 25px;font-size:13px}
+
+ /* MOBILE BLEND */
  .heroFood{
-  width:48%;height:30%;top:65%;
+  width:48%;
+  height:30%;
+  top:65%;
   opacity:.82;
-  -webkit-mask-image:radial-gradient(ellipse 70% 65% at center,#000 38%,rgba(0,0,0,.85) 57%,rgba(0,0,0,.35) 78%,transparent 100%);
-  mask-image:radial-gradient(ellipse 70% 65% at center,#000 38%,rgba(0,0,0,.85) 57%,rgba(0,0,0,.35) 78%,transparent 100%)
+  -webkit-mask-image:radial-gradient(
+   ellipse 58% 57% at 50% 50%,
+   #000 25%,
+   rgba(0,0,0,.96) 42%,
+   rgba(0,0,0,.72) 60%,
+   rgba(0,0,0,.32) 78%,
+   transparent 100%
+  );
+  mask-image:radial-gradient(
+   ellipse 58% 57% at 50% 50%,
+   #000 25%,
+   rgba(0,0,0,.96) 42%,
+   rgba(0,0,0,.72) 60%,
+   rgba(0,0,0,.32) 78%,
+   transparent 100%
+  )
  }
  .heroMomos{left:-7%}
  .heroManchurian{right:-7%}
@@ -421,7 +458,7 @@ label{font-size:13px;color:#ddd}
 <script>
 /* SUPABASE CONFIG */
 const SUPABASE_URL="https://alecyqeeblrzshfrdybs.supabase.co";
-/* Apni existing publishable key yahan GitHub mein hi rakhein */
+/* GitHub mein apni existing Publishable Key yahan paste karein */
 const SUPABASE_KEY="sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
 
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
