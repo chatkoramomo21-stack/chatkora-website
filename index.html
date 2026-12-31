@@ -5,24 +5,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHATKORA | Modern Vegetarian Food Experience</title>
-<meta name="description" content="Experience fresh vegetarian momos, noodles, Manchurian and more at CHATKORA.">
+<meta name="description" content="Fresh vegetarian momos, noodles, Manchurian and more at CHATKORA.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:#080808;color:#fff;
- font-family:Arial,sans-serif;padding-bottom:85px
-}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
 :root{--red:#ff2638;--gold:#ffb84a}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
 
 /* HEADER */
 header{
- height:82px;padding:12px 5%;
- display:flex;justify-content:space-between;align-items:center;
+ height:82px;padding:12px 5%;display:flex;
+ justify-content:space-between;align-items:center;
  background:#080808ed;border-bottom:1px solid #52121d;
  position:absolute;top:0;width:100%;z-index:20
 }
@@ -42,14 +39,13 @@ header{
  box-shadow:0 0 20px #ff263866
 }
 
-/* HERO SECTION */
+/* HERO */
 .hero{
  min-height:100vh;position:relative;overflow:hidden;
  display:flex;align-items:center;justify-content:center;
- text-align:center;padding:150px 5% 65px;
- background:
- radial-gradient(ellipse at center,#65101d 0%,#26070d 42%,#080808 82%);
- isolation:isolate;
+ text-align:center;padding:145px 5% 65px;
+ background:radial-gradient(ellipse at center,#65101d 0%,#26070d 42%,#080808 82%);
+ isolation:isolate
 }
 .hero:before{
  content:"";position:absolute;inset:0;
@@ -74,84 +70,73 @@ header{
  50%{opacity:.5;transform:translate(-50%,-50%) scale(1.2)}
 }
 
-/* FOOD IMAGES */
+/* 3D FOOD IMAGES */
 .heroFood{
  position:absolute;z-index:2;
- width:40%;height:57%;top:36%;
- object-fit:contain;
- filter:drop-shadow(0 20px 35px #ff263877);
- animation:float 6s ease-in-out infinite;
+ width:34%;height:49%;top:31%;
+ object-fit:cover;object-position:center;
+ border-radius:48% 48% 42% 42%;
+ border:2px solid #ff667044;
+ box-shadow:0 25px 55px #000b,0 0 35px #ff263844;
+ filter:saturate(1.12) contrast(1.06);
+ animation:foodFloat 6s ease-in-out infinite;
  pointer-events:none
 }
 .heroMomos{
- left:-2%;object-position:center
+ left:-2%;
+ transform:rotate(-9deg);
+ mask-image:radial-gradient(ellipse,#000 65%,transparent 100%);
 }
 .heroManchurian{
- right:-2%;object-position:center;
- animation-delay:1s
+ right:-2%;
+ transform:rotate(9deg);
+ animation-delay:1.2s;
+ mask-image:radial-gradient(ellipse,#000 65%,transparent 100%);
 }
-@keyframes float{
- 0%,100%{transform:translateY(0) rotate(-2deg)}
- 50%{transform:translateY(-18px) rotate(2deg)}
+@keyframes foodFloat{
+ 0%,100%{translate:0 0;rotate:-2deg}
+ 50%{translate:0 -17px;rotate:2deg}
 }
 
 /* HERO TEXT */
 .heroText{
- position:relative;z-index:3;
- width:100%;max-width:1000px;margin:auto;
- display:flex;flex-direction:column;align-items:center;
+ position:relative;z-index:3;width:100%;max-width:1000px;
+ margin:auto;display:flex;flex-direction:column;align-items:center
 }
 .eyebrow,.kicker{
- color:var(--gold);letter-spacing:5px;
- font-size:12px;font-weight:bold
+ color:var(--gold);letter-spacing:5px;font-size:12px;font-weight:bold
 }
 .hero h1{
- font-size:clamp(65px,11vw,145px);
- line-height:1;margin:22px 0 18px;
- letter-spacing:-6px;font-weight:1000;
+ font-size:clamp(65px,11vw,145px);line-height:1;
+ margin:22px 0 18px;letter-spacing:-6px;font-weight:1000;
  color:#fff;
- background:linear-gradient(
- 180deg,#fff 4%,#ffb9bd 20%,#ff3548 48%,#a00012 72%,#50000a 100%);
+ background:linear-gradient(180deg,#fff 4%,#ffb9bd 20%,#ff3548 48%,#a00012 72%,#50000a 100%);
  -webkit-background-clip:text;background-clip:text;
  -webkit-text-fill-color:transparent;
  -webkit-text-stroke:1px #ff7b85;
- filter:
- drop-shadow(0 3px 0 #8c0010)
- drop-shadow(0 7px 0 #52000a)
- drop-shadow(0 13px 10px #000)
- drop-shadow(0 0 28px #ff263899);
- transform:perspective(650px) rotateX(8deg);
+ filter:drop-shadow(0 3px 0 #8c0010) drop-shadow(0 7px 0 #52000a) drop-shadow(0 13px 10px #000) drop-shadow(0 0 28px #ff263899);
+ transform:perspective(650px) rotateX(8deg)
 }
 .heroSlogan{
- font-size:clamp(28px,4vw,48px);
- font-style:italic;font-weight:bold;
- margin:12px 0;color:#fff;
+ font-size:clamp(28px,4vw,48px);font-style:italic;
+ font-weight:bold;margin:12px 0;color:#fff;
  text-shadow:0 4px 15px #000
 }
-.heroSlogan span{
- color:var(--red);text-shadow:0 0 20px #ff2638
-}
+.heroSlogan span{color:var(--red);text-shadow:0 0 20px #ff2638}
 .hero p{
  color:#eee;line-height:1.7;max-width:500px;
  margin:12px auto;text-shadow:0 2px 8px #000
 }
 .primaryBtn{
- display:inline-block;
- background:linear-gradient(135deg,#ff3545,#a50012);
- padding:17px 34px;border-radius:40px;
- font-weight:bold;margin-top:20px;
- box-shadow:0 6px 0 #57000a,0 12px 28px #ff263866;
+ display:inline-block;background:linear-gradient(135deg,#ff3545,#a50012);
+ padding:17px 34px;border-radius:40px;font-weight:bold;
+ margin-top:20px;box-shadow:0 6px 0 #57000a,0 12px 28px #ff263866;
  border:1px solid #ff7882;transition:.3s
 }
-.primaryBtn:hover{
- transform:translateY(-4px);
- box-shadow:0 10px 0 #57000a,0 18px 35px #ff263899
-}
+.primaryBtn:hover{transform:translateY(-4px);box-shadow:0 10px 0 #57000a,0 18px 35px #ff263899}
 .scrollHint{
- position:absolute;bottom:22px;left:50%;
- transform:translateX(-50%);z-index:3;
- color:#aaa;font-size:11px;letter-spacing:3px;
- white-space:nowrap
+ position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+ z-index:3;color:#aaa;font-size:11px;letter-spacing:3px;white-space:nowrap
 }
 
 /* MENU */
@@ -161,24 +146,14 @@ header{
 .sectionHead h2 span{color:var(--red)}
 .sectionHead p{color:#aaa}
 #status{text-align:center;color:#aaa;padding:15px}
-
-#categoryGrid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:20px
-}
+#categoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .category{
- height:260px;position:relative;border-radius:15px;
- overflow:hidden;border:1px solid #42151c;
- cursor:pointer;background:#160b0d;
+ height:260px;position:relative;border-radius:15px;overflow:hidden;
+ border:1px solid #42151c;cursor:pointer;background:#160b0d;
  box-shadow:0 10px 25px #0008;transition:.3s
 }
-.category:hover{
- transform:translateY(-7px);
- box-shadow:0 15px 30px #ff263822
-}
-.category img{
- height:100%;width:100%;object-fit:cover;transition:.4s
-}
+.category:hover{transform:translateY(-7px);box-shadow:0 15px 30px #ff263822}
+.category img{height:100%;width:100%;object-fit:cover;transition:.4s}
 .category:hover img{transform:scale(1.1)}
 .category:after{
  content:"";position:absolute;inset:0;
@@ -189,51 +164,28 @@ header{
 .catText p{font-size:12px;color:#ddd;margin:0}
 
 #productSection{display:none;background:#0d090a}
-.topline{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;margin-bottom:25px;flex-wrap:wrap
-}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px;flex-wrap:wrap}
 .topline h2{font-size:32px;margin:0;color:var(--red)}
-.back{
- background:#211216;color:#fff;border:1px solid #70303a;
- padding:12px 17px;border-radius:8px
-}
-#productGrid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px
-}
+.back{background:#211216;color:#fff;border:1px solid #70303a;padding:12px 17px;border-radius:8px}
+#productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .product{
  background:linear-gradient(145deg,#1c1113,#0c0c0c);
- border:1px solid #352025;border-radius:14px;
- overflow:hidden;box-shadow:0 8px 20px #0008
+ border:1px solid #352025;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px #0008
 }
-.product img{
- width:100%;height:190px;object-fit:cover;display:block
-}
+.product img{width:100%;height:190px;object-fit:cover;display:block}
 .productInfo{padding:15px}
 .productInfo h3{font-size:16px;margin:0 0 8px}
-.productInfo p{
- font-size:12px;color:#aaa;min-height:30px;line-height:1.5
-}
+.productInfo p{font-size:12px;color:#aaa;min-height:30px;line-height:1.5}
 .price{color:var(--gold);font-size:21px;font-weight:bold;margin:12px 0}
-.addBtn{
- width:100%;border:0;
- background:linear-gradient(135deg,#ff3545,#a50012);
- color:#fff;padding:12px;border-radius:7px;font-weight:bold
-}
-.qtyControls{
- display:flex;align-items:center;justify-content:space-between;gap:8px
-}
-.qtyControls button{
- background:#302024;color:white;border:1px solid #71303b;
- border-radius:7px;padding:8px 13px;font-size:18px
-}
+.addBtn{width:100%;border:0;background:linear-gradient(135deg,#ff3545,#a50012);color:#fff;padding:12px;border-radius:7px;font-weight:bold}
+.qtyControls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qtyControls button{background:#302024;color:white;border:1px solid #71303b;border-radius:7px;padding:8px 13px;font-size:18px}
 .qtyControls span{font-weight:bold;color:var(--gold)}
 
-/* BANNER AND FOOTER */
+/* BANNER & FOOTER */
 .banner{
- margin:0 7% 60px;padding:40px;
- border:1px solid #52202a;border-radius:16px;
- background:radial-gradient(ellipse at right,#54101b,#16090c 65%)
+ margin:0 7% 60px;padding:40px;border:1px solid #52202a;
+ border-radius:16px;background:radial-gradient(ellipse at right,#54101b,#16090c 65%)
 }
 .banner h2{font-size:35px}
 .banner p{color:#bbb}
@@ -244,74 +196,46 @@ footer strong{color:var(--red);letter-spacing:3px}
 #cartBar{
  position:fixed;bottom:0;left:0;width:100%;z-index:30;
  background:#171012;border-top:2px solid var(--red);
- padding:12px 5%;display:none;
- align-items:center;justify-content:space-between;
- gap:12px;box-shadow:0 -5px 25px #000
+ padding:12px 5%;display:none;align-items:center;
+ justify-content:space-between;gap:12px;box-shadow:0 -5px 25px #000
 }
 #cartSummary{font-weight:bold}
-#cartSummary small{
- display:block;color:#bbb;font-weight:normal;margin-top:4px
-}
-#viewCartBtn{
- background:linear-gradient(135deg,#ff3545,#a50012);
- color:white;border:0;border-radius:8px;
- padding:14px 22px;font-weight:bold
-}
+#cartSummary small{display:block;color:#bbb;font-weight:normal;margin-top:4px}
+#viewCartBtn{background:linear-gradient(135deg,#ff3545,#a50012);color:white;border:0;border-radius:8px;padding:14px 22px;font-weight:bold}
 
 /* MODALS */
 .modal{
- display:none;position:fixed;inset:0;background:#000d;
- z-index:50;align-items:center;justify-content:center;padding:15px
+ display:none;position:fixed;inset:0;background:#000d;z-index:50;
+ align-items:center;justify-content:center;padding:15px
 }
 .modalBox{
- background:#171214;border:1px solid #77303b;
- border-radius:16px;padding:22px;width:100%;
- max-width:520px;max-height:90vh;overflow-y:auto
+ background:#171214;border:1px solid #77303b;border-radius:16px;
+ padding:22px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto
 }
-.modalHead{
- display:flex;justify-content:space-between;align-items:center
-}
+.modalHead{display:flex;justify-content:space-between;align-items:center}
 .modalHead h2{color:var(--red);margin:0}
-.closeBtn{
- background:#382025;color:white;border:0;
- border-radius:7px;padding:9px 13px
-}
-.cartLine{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;border-bottom:1px solid #38252a;padding:12px 0
-}
+.closeBtn{background:#382025;color:white;border:0;border-radius:7px;padding:9px 13px}
+.cartLine{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #38252a;padding:12px 0}
 .cartLine small{color:#aaa}
-.cartLine button{
- background:#382025;color:white;border:0;
- border-radius:6px;padding:6px 10px
-}
+.cartLine button{background:#382025;color:white;border:0;border-radius:6px;padding:6px 10px}
 .modalTotal{font-size:22px;color:var(--gold);font-weight:bold}
-.checkoutBtn{
- width:100%;padding:15px;
- background:linear-gradient(135deg,#ff3545,#a50012);
- border:0;border-radius:8px;color:white;font-weight:bold;margin-top:15px
-}
+.checkoutBtn{width:100%;padding:15px;background:linear-gradient(135deg,#ff3545,#a50012);border:0;border-radius:8px;color:white;font-weight:bold;margin-top:15px}
 .checkoutBtn:disabled{opacity:.5;cursor:not-allowed}
 input,select,textarea{
- width:100%;padding:12px;margin:7px 0 14px;
- background:#252525;color:white;border:1px solid #555;
- border-radius:8px;font-size:15px
+ width:100%;padding:12px;margin:7px 0 14px;background:#252525;
+ color:white;border:1px solid #555;border-radius:8px;font-size:15px
 }
 label{font-size:13px;color:#ddd}
 #checkoutMessage{color:#ffb4bc;overflow-wrap:anywhere}
 .note{color:#aaa;font-size:12px;line-height:1.5}
-#deliveryChargeInfo{
- color:var(--gold);font-weight:bold;font-size:14px;margin:4px 0 14px
-}
+#deliveryChargeInfo{color:var(--gold);font-weight:bold;font-size:14px;margin:4px 0 14px}
 
 /* TABLET */
 @media(max-width:900px){
- #categoryGrid,#productGrid{
-  grid-template-columns:repeat(2,minmax(0,1fr))
- }
- .heroFood{width:43%;height:48%;top:40%;opacity:.9}
- .heroMomos{left:-5%}
- .heroManchurian{right:-5%}
+ #categoryGrid,#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .heroFood{width:34%;height:39%;top:39%;opacity:.95}
+ .heroMomos{left:-4%}
+ .heroManchurian{right:-4%}
  .heroText{max-width:760px}
 }
 
@@ -321,29 +245,22 @@ label{font-size:13px;color:#ddd}
  .logo{width:40px;height:40px;font-size:18px}
  .nav{gap:12px;font-size:10px}
  .nav .navOrder{padding:10px 12px}
-
  .hero{
-  min-height:92vh;padding:125px 4% 75px;
-  background:
-   radial-gradient(ellipse at center,#5b101b 0%,#21070c 48%,#080808 85%)
+  min-height:92vh;padding:120px 4% 75px;
+  background:radial-gradient(ellipse at center,#5b101b 0%,#21070c 48%,#080808 85%)
  }
  .heroText{width:100%;margin:0 auto;transform:none}
  .eyebrow{font-size:10px;letter-spacing:3px}
- .hero h1{
-  font-size:clamp(52px,14.5vw,82px);
-  letter-spacing:-3px;margin:20px 0 15px
- }
+ .hero h1{font-size:clamp(52px,14.5vw,82px);letter-spacing:-3px;margin:20px 0 15px}
  .heroSlogan{font-size:27px;margin:10px 0}
  .hero p{font-size:12px;max-width:310px}
  .primaryBtn{padding:14px 25px;font-size:13px}
-
  .heroFood{
-  width:67%;height:36%;top:53%;
-  opacity:.75
+  width:43%;height:25%;top:64%;
+  border-radius:45%;opacity:.92
  }
- .heroMomos{left:-18%}
- .heroManchurian{right:-18%}
-
+ .heroMomos{left:-3%}
+ .heroManchurian{right:-3%}
  .scrollHint{font-size:9px;bottom:17px}
  .section{padding:55px 5%}
  #categoryGrid{gap:11px}
@@ -367,13 +284,12 @@ label{font-size:13px;color:#ddd}
  .nav{gap:8px;font-size:9px}
  .nav .navOrder{padding:9px}
  .hero h1{font-size:49px}
- .heroFood{width:72%;height:33%;top:55%}
+ .heroFood{width:42%;height:23%;top:65%}
 }
 </style>
 </head>
 
 <body>
-
 <header>
 <a href="#home" class="logo" aria-label="CHATKORA home">CK</a>
 <nav class="nav">
@@ -384,17 +300,10 @@ label{font-size:13px;color:#ddd}
 </nav>
 </header>
 
-<!-- HERO -->
 <section class="hero" id="home">
  <div class="heroGlow"></div>
-
- <img class="heroFood heroMomos"
- src="photos/veg-steam-momos.jpg"
- alt="Vegetarian steamed momos">
-
- <img class="heroFood heroManchurian"
- src="photos/dry-manchurian.jpg"
- alt="Vegetarian dry Manchurian">
+ <img class="heroFood heroMomos" src="photos/veg-steam-momos.jpg" alt="Vegetarian steamed momos">
+ <img class="heroFood heroManchurian" src="photos/dry-manchurian.jpg" alt="Vegetarian dry Manchurian">
 
  <div class="heroText">
   <div class="eyebrow">THE FUTURE OF FOOD</div>
@@ -403,11 +312,9 @@ label{font-size:13px;color:#ddd}
   <p>Bold flavours. Fresh vegetarian food. A whole new way to experience your favourite Chinese street food.</p>
   <a href="#menu" class="primaryBtn">ORDER NOW &nbsp; →</a>
  </div>
-
  <div class="scrollHint">SCROLL TO EXPLORE ↓</div>
 </section>
 
-<!-- MENU -->
 <section class="section" id="menu">
  <div class="sectionHead">
   <div class="kicker">DISCOVER YOUR CRAVINGS</div>
@@ -446,13 +353,11 @@ label{font-size:13px;color:#ddd}
  <small>© CHATKORA. All rights reserved.</small>
 </footer>
 
-<!-- CART BAR -->
 <div id="cartBar">
- <div id="cartSummary">Your Cart<small>0 items · ₹0</small></div>
+ <div id="cartSummary">YOUR CART<small>0 items · ₹0</small></div>
  <button id="viewCartBtn" onclick="openCart()">VIEW CART →</button>
 </div>
 
-<!-- CART MODAL -->
 <div class="modal" id="cartModal">
  <div class="modalBox">
   <div class="modalHead">
@@ -465,22 +370,17 @@ label{font-size:13px;color:#ddd}
  </div>
 </div>
 
-<!-- CHECKOUT MODAL -->
 <div class="modal" id="checkoutModal">
  <div class="modalBox">
   <div class="modalHead">
    <h2>CHECKOUT</h2>
    <button class="closeBtn" onclick="closeModal('checkoutModal')">✕</button>
   </div>
-
   <form id="checkoutForm">
    <label>Your Name</label>
    <input id="customerName" minlength="2" required>
-
    <label>Mobile Number</label>
-   <input id="customerPhone" type="tel" inputmode="numeric"
-   pattern="[0-9]{10}" maxlength="10" required>
-
+   <input id="customerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
    <label>Order Type</label>
    <select id="orderType">
     <option value="pickup">Pickup</option>
@@ -490,15 +390,9 @@ label{font-size:13px;color:#ddd}
    <div id="deliveryFields" style="display:none">
     <label>Delivery Address</label>
     <textarea id="deliveryAddress"></textarea>
-
     <label>Approximate Distance (KM)</label>
-    <input id="deliveryDistance" type="number" min="0.1"
-    max="20" step="0.1" placeholder="Enter distance up to 20 KM">
-
-    <p class="note">
-     Delivery charges: 0–7 km ₹20 | Above 7–10 km ₹30 |
-     Above 10–15 km ₹40 | Above 15–20 km ₹50.
-    </p>
+    <input id="deliveryDistance" type="number" min="0.1" max="20" step="0.1" placeholder="Enter distance up to 20 KM">
+    <p class="note">Delivery charges: 0–7 km ₹20 | Above 7–10 km ₹30 | Above 10–15 km ₹40 | Above 15–20 km ₹50.</p>
     <p id="deliveryChargeInfo">Enter distance to calculate delivery charge.</p>
    </div>
 
@@ -507,12 +401,7 @@ label{font-size:13px;color:#ddd}
     <option value="CASH">Cash</option>
     <option value="UPI">UPI</option>
    </select>
-
-   <p class="note">
-    UPI payment is not automatically verified. Please complete
-    payment separately and confirm it with CHATKORA.
-   </p>
-
+   <p class="note">UPI payment is not automatically verified. Please complete payment separately and confirm it with CHATKORA.</p>
    <p class="modalTotal" id="checkoutTotal">Total: ₹0</p>
    <button type="submit" class="checkoutBtn" id="placeOrderBtn">PLACE ORDER</button>
    <p id="checkoutMessage"></p>
@@ -523,12 +412,10 @@ label{font-size:13px;color:#ddd}
 <script>
 /* SUPABASE CONFIG */
 const SUPABASE_URL="https://alecyqeeblrzshfrdybs.supabase.co";
-
-/* GitHub code mein apni existing publishable key yahan privately rakho. */
+/* GitHub mein apni existing publishable key privately paste karein */
 const SUPABASE_KEY="sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
 
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 let allProducts=[];
 let cart=[];
 
@@ -537,15 +424,11 @@ function safe(s){
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
-
 function clean(s){
- return String(s||"").toLowerCase()
- .replace(/[^a-z0-9]+/g," ").trim();
+ return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 }
-
 function groupOf(item){
  const s=clean((item.category||"")+" "+(item.name||""));
-
  if(s.includes("momo"))return "Momos";
  if(s.includes("noodle"))return "Noodles";
  if(s.includes("manchurian"))return "Manchurian";
@@ -553,7 +436,6 @@ function groupOf(item){
  if(s.includes("maggi"))return "Maggi";
  if(s.includes("fries")||s.includes("potato"))return "Fries";
  if(s.includes("samosa")||s.includes("patties"))return "Bread Samosa";
-
  const c=String(item.category||"").trim();
  return c?c.replace(/\b\w/g,x=>x.toUpperCase()):"Other Items";
 }
@@ -571,7 +453,6 @@ const categoryPhotos={
 
 function imageOf(item){
  const s=clean(item.name);
-
  const matches=[
   ["cheese corn maggi","cheese-corn-maggi.jpg"],
   ["cheese corn momo","cheese-corn-momos.jpg"],
@@ -606,112 +487,69 @@ function imageOf(item){
   ["paneer patties","paneer-patties.jpg"],
   ["masala patties","masala-patties.jpg"]
  ];
-
  for(const [term,file] of matches){
   if(s.includes(term))return "photos/"+file;
  }
  return categoryPhotos[groupOf(item)]||"photos/chilly-paneer.jpg";
 }
 
-/* LOAD MENU */
 async function loadMenu(){
  const status=document.getElementById("status");
-
  try{
   const {data,error}=await db.from("menu_items")
    .select("id,name,description,price,category,is_available")
    .eq("is_available",true).order("name");
-
   if(error)throw error;
-
   allProducts=data||[];
-
-  if(!allProducts.length){
-   status.textContent="No available menu items found.";
-   return;
-  }
-
+  if(!allProducts.length){status.textContent="No available menu items found.";return;}
   renderCategories();
   status.textContent="";
-
- }catch(e){
-  status.textContent="Menu load error: "+e.message;
- }
+ }catch(e){status.textContent="Menu load error: "+e.message;}
 }
 
-/* CATEGORY CARDS */
 function renderCategories(){
  const groups={};
-
  allProducts.forEach(item=>{
   const g=groupOf(item);
   (groups[g]??=[]).push(item);
  });
-
- const priority=[
-  "Momos","Noodles","Manchurian","Rice",
-  "Maggi","Fries","Bread Samosa"
- ];
-
+ const priority=["Momos","Noodles","Manchurian","Rice","Maggi","Fries","Bread Samosa"];
  const names=[
   ...priority.filter(n=>groups[n]),
   ...Object.keys(groups).filter(n=>!priority.includes(n))
  ];
-
  document.getElementById("categoryGrid").innerHTML=names.map(name=>`
   <div class="category" data-category="${safe(name)}">
-   <img src="${categoryPhotos[name]||"photos/chilly-paneer.jpg"}"
-   alt="${safe(name)}" loading="lazy"
-   onerror="this.style.display='none'">
-   <div class="catText">
-    <h3>${safe(name)}</h3>
-    <p>${groups[name].length} ITEMS · EXPLORE ↗</p>
-   </div>
+   <img src="${categoryPhotos[name]||"photos/chilly-paneer.jpg"}" alt="${safe(name)}" loading="lazy" onerror="this.style.display='none'">
+   <div class="catText"><h3>${safe(name)}</h3><p>${groups[name].length} ITEMS · EXPLORE ↗</p></div>
   </div>
  `).join("");
-
  document.querySelectorAll(".category").forEach(card=>{
-  card.addEventListener("click",()=>{
-   openCategory(card.dataset.category);
-  });
+  card.addEventListener("click",()=>openCategory(card.dataset.category));
  });
 }
 
-/* OPEN SELECTED CATEGORY */
 function openCategory(name){
  const products=allProducts.filter(item=>groupOf(item)===name);
-
  document.getElementById("categoryTitle").textContent=name.toUpperCase();
-
  document.getElementById("productGrid").innerHTML=products.map(item=>{
   const inCart=cart.find(x=>x.id===item.id);
-
   return `<article class="product">
-   <img src="${imageOf(item)}" alt="${safe(item.name)}"
-   loading="lazy"
-   onerror="this.onerror=null;this.src='${categoryPhotos[name]||"photos/chilly-paneer.jpg"}'">
-
+   <img src="${imageOf(item)}" alt="${safe(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${categoryPhotos[name]||"photos/chilly-paneer.jpg"}'">
    <div class="productInfo">
     <h3>${safe(item.name)}</h3>
     <p>${safe(item.description||"Freshly prepared vegetarian food.")}</p>
     <div class="price">₹${Number(item.price).toFixed(0)}</div>
-    <div id="productControl-${safe(item.id)}">
-     ${productControl(item,inCart?inCart.qty:0)}
-    </div>
+    <div id="productControl-${safe(item.id)}">${productControl(item,inCart?inCart.qty:0)}</div>
    </div>
   </article>`;
  }).join("");
-
  document.getElementById("productSection").style.display="block";
  document.getElementById("productSection").scrollIntoView({behavior:"smooth"});
 }
 
 function productControl(item,qty){
- if(qty===0){
-  return `<button class="addBtn"
-   onclick="addToCart('${safe(item.id)}')">+ ADD TO CART</button>`;
- }
-
+ if(qty===0)return `<button class="addBtn" onclick="addToCart('${safe(item.id)}')">+ ADD TO CART</button>`;
  return `<div class="qtyControls">
   <button onclick="updateQty('${safe(item.id)}',-1)">−</button>
   <span>${qty} ADDED</span>
@@ -719,58 +557,34 @@ function productControl(item,qty){
  </div>`;
 }
 
-/* CART FUNCTIONS */
 function addToCart(id){
  const product=allProducts.find(x=>x.id===id);
  if(!product)return;
-
  const found=cart.find(x=>x.id===id);
-
  if(found)found.qty++;
- else cart.push({
-  id:product.id,
-  name:product.name,
-  price:Number(product.price),
-  qty:1
- });
-
+ else cart.push({id:product.id,name:product.name,price:Number(product.price),qty:1});
  refreshProductControl(id);
  updateCartUI();
 }
-
 function updateQty(id,amount){
  const found=cart.find(x=>x.id===id);
  if(!found)return;
-
  found.qty+=amount;
-
- if(found.qty<=0){
-  cart=cart.filter(x=>x.id!==id);
- }
-
+ if(found.qty<=0)cart=cart.filter(x=>x.id!==id);
  refreshProductControl(id);
  updateCartUI();
 }
-
 function refreshProductControl(id){
  const product=allProducts.find(x=>x.id===id);
  const control=document.getElementById("productControl-"+id);
-
  if(!product||!control)return;
-
  const found=cart.find(x=>x.id===id);
  control.innerHTML=productControl(product,found?found.qty:0);
 }
+function cartCount(){return cart.reduce((sum,x)=>sum+x.qty,0);}
+function cartTotal(){return cart.reduce((sum,x)=>sum+x.price*x.qty,0);}
 
-function cartCount(){
- return cart.reduce((sum,x)=>sum+x.qty,0);
-}
-
-function cartTotal(){
- return cart.reduce((sum,x)=>sum+x.price*x.qty,0);
-}
-
-/* DELIVERY CHARGES */
+/* DELIVERY SLABS */
 function deliveryCharge(km){
  if(!Number.isFinite(km)||km<=0||km>20)return null;
  if(km<=7)return 20;
@@ -778,181 +592,99 @@ function deliveryCharge(km){
  if(km<=15)return 40;
  return 50;
 }
-
 function updateCheckoutEstimate(){
  const orderType=document.getElementById("orderType").value;
  const info=document.getElementById("deliveryChargeInfo");
- const distanceInput=document.getElementById("deliveryDistance");
- const km=Number(distanceInput.value);
-
+ const km=Number(document.getElementById("deliveryDistance").value);
  let charge=0;
-
  if(orderType==="delivery"){
   charge=deliveryCharge(km);
-
   if(charge===null){
-   info.textContent=km>20
-    ?"Delivery is not available above 20 KM."
-    :"Enter delivery distance.";
-
+   info.textContent=km>20?"Delivery is not available above 20 KM.":"Enter delivery distance.";
    info.style.color="#ff6b78";
-   document.getElementById("checkoutTotal").textContent=
-    "Food Total: ₹"+cartTotal();
+   document.getElementById("checkoutTotal").textContent="Food Total: ₹"+cartTotal();
    return;
   }
-
   info.style.color="var(--gold)";
   info.textContent="Delivery Charge: ₹"+charge;
-
- }else{
-  info.textContent="";
- }
-
- document.getElementById("checkoutTotal").textContent=
-  "Total: ₹"+(cartTotal()+charge);
+ }else{info.textContent="";}
+ document.getElementById("checkoutTotal").textContent="Total: ₹"+(cartTotal()+charge);
 }
 
-/* CART DISPLAY */
 function updateCartUI(){
  const count=cartCount();
-
- document.getElementById("cartBar").style.display=
-  count>0?"flex":"none";
-
- document.getElementById("cartSummary").innerHTML=
-  `YOUR CART <small>${count} items · ₹${cartTotal()}</small>`;
-
+ document.getElementById("cartBar").style.display=count>0?"flex":"none";
+ document.getElementById("cartSummary").innerHTML=`YOUR CART <small>${count} items · ₹${cartTotal()}</small>`;
  renderCart();
 }
-
 function renderCart(){
  const box=document.getElementById("cartItems");
-
- if(!cart.length){
-  box.innerHTML='<p class="note">Your cart is empty.</p>';
- }else{
-  box.innerHTML=cart.map(x=>`
-   <div class="cartLine">
-    <div>
-     <strong>${safe(x.name)}</strong><br>
-     <small>₹${x.price} × ${x.qty} = ₹${x.price*x.qty}</small>
-    </div>
-    <div>
-     <button onclick="updateQty('${safe(x.id)}',-1)">−</button>
-     <button onclick="updateQty('${safe(x.id)}',1)">+</button>
-    </div>
-   </div>
-  `).join("");
- }
-
- document.getElementById("cartTotal").textContent=
-  "Total: ₹"+cartTotal();
-
+ if(!cart.length)box.innerHTML='<p class="note">Your cart is empty.</p>';
+ else box.innerHTML=cart.map(x=>`
+  <div class="cartLine">
+   <div><strong>${safe(x.name)}</strong><br><small>₹${x.price} × ${x.qty} = ₹${x.price*x.qty}</small></div>
+   <div><button onclick="updateQty('${safe(x.id)}',-1)">−</button> <button onclick="updateQty('${safe(x.id)}',1)">+</button></div>
+  </div>
+ `).join("");
+ document.getElementById("cartTotal").textContent="Total: ₹"+cartTotal();
  updateCheckoutEstimate();
 }
-
 function openCart(){
  renderCart();
  document.getElementById("cartModal").style.display="flex";
 }
-
 function openCheckout(){
- if(!cart.length){
-  alert("Please add products to your cart.");
-  return;
- }
-
+ if(!cart.length){alert("Please add products to your cart.");return;}
  closeModal("cartModal");
  renderCart();
  document.getElementById("checkoutModal").style.display="flex";
  updateCheckoutEstimate();
 }
-
-function closeModal(id){
- document.getElementById(id).style.display="none";
-}
-
+function closeModal(id){document.getElementById(id).style.display="none";}
 document.querySelectorAll(".modal").forEach(modal=>{
- modal.addEventListener("click",e=>{
-  if(e.target===modal)modal.style.display="none";
- });
+ modal.addEventListener("click",e=>{if(e.target===modal)modal.style.display="none";});
 });
-
 function showCategories(){
  document.getElementById("productSection").style.display="none";
  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
 }
 
-/* PICKUP / DELIVERY */
 function toggleDelivery(){
  const delivery=document.getElementById("orderType").value==="delivery";
-
- document.getElementById("deliveryFields").style.display=
-  delivery?"block":"none";
-
+ document.getElementById("deliveryFields").style.display=delivery?"block":"none";
  document.getElementById("deliveryAddress").required=delivery;
  document.getElementById("deliveryDistance").required=delivery;
-
  updateCheckoutEstimate();
 }
-
-document.getElementById("orderType")
- .addEventListener("change",toggleDelivery);
-
-document.getElementById("deliveryDistance")
- .addEventListener("input",updateCheckoutEstimate);
+document.getElementById("orderType").addEventListener("change",toggleDelivery);
+document.getElementById("deliveryDistance").addEventListener("input",updateCheckoutEstimate);
 
 /* PLACE ORDER */
-document.getElementById("checkoutForm")
- .addEventListener("submit",async function(e){
-
+document.getElementById("checkoutForm").addEventListener("submit",async function(e){
  e.preventDefault();
-
- if(!cart.length){
-  alert("Your cart is empty.");
-  return;
- }
-
- const customerName=
-  document.getElementById("customerName").value.trim();
-
- const phone=
-  document.getElementById("customerPhone").value.trim();
-
- const orderType=
-  document.getElementById("orderType").value;
-
- const address=
-  document.getElementById("deliveryAddress").value.trim();
-
- const paymentMethod=
-  document.getElementById("paymentMethod").value;
-
+ if(!cart.length){alert("Your cart is empty.");return;}
+ const customerName=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const orderType=document.getElementById("orderType").value;
+ const address=document.getElementById("deliveryAddress").value.trim();
+ const paymentMethod=document.getElementById("paymentMethod").value;
  let deliveryKm=0;
 
  if(orderType==="delivery"){
   deliveryKm=Number(document.getElementById("deliveryDistance").value);
-
   const charge=deliveryCharge(deliveryKm);
-
   if(address.length<5||charge===null){
    alert("Enter a valid address and delivery distance up to 20 KM.");
    return;
   }
  }
-
  const button=document.getElementById("placeOrderBtn");
  const message=document.getElementById("checkoutMessage");
-
  button.disabled=true;
  message.textContent="Placing your order...";
 
  try{
-  const cartItems=cart.map(item=>({
-   id:item.id,
-   quantity:item.qty
-  }));
-
+  const cartItems=cart.map(item=>({id:item.id,quantity:item.qty}));
   const {data,error}=await db.rpc("place_chatkora_order",{
    p_customer_name:customerName,
    p_phone:phone,
@@ -962,37 +694,28 @@ document.getElementById("checkoutForm")
    p_delivery_km:deliveryKm,
    p_items:cartItems
   });
-
   if(error)throw error;
-
   message.textContent="Your order has been placed! Order ID: "+data;
-
   alert("CHATKORA: Your order has been placed successfully!");
-
   cart=[];
   updateCartUI();
-
   document.getElementById("checkoutForm").reset();
   toggleDelivery();
-
   setTimeout(()=>{
    closeModal("checkoutModal");
    message.textContent="";
   },2500);
-
  }catch(error){
   message.textContent="Order failed: "+error.message;
-
  }finally{
   button.disabled=false;
  }
 });
 
-/* START WEBSITE */
+/* START */
 loadMenu();
 toggleDelivery();
 updateCartUI();
-
 </script>
 </body>
 </html>
