@@ -12,29 +12,95 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
 :root{--red:#ff2638;--gold:#ffb84a}
 a{text-decoration:none;color:inherit}
-header{height:82px;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;background:#080808ed;border-bottom:1px solid #52121d;position:absolute;top:0;width:100%;z-index:20}
-.logo{font-size:30px;font-weight:1000;letter-spacing:3px;color:#fff;text-shadow:3px 2px 0 var(--red)}
-.logo span{color:var(--red)}
+button{font-family:inherit}
+header{
+ height:82px;padding:12px 5%;display:flex;justify-content:space-between;
+ align-items:center;background:#080808ed;border-bottom:1px solid #52121d;
+ position:absolute;top:0;width:100%;z-index:20
+}
+.logo{
+ width:48px;height:48px;display:grid;place-items:center;border-radius:13px;
+ background:linear-gradient(145deg,#ff3447,#79000d);
+ border:1px solid #ff8b95;font-size:21px;font-weight:1000;
+ color:white;letter-spacing:-2px;
+ box-shadow:0 5px 0 #49000a,0 9px 18px #ff263855;
+ transform:perspective(300px) rotateY(-12deg)
+}
 .nav{display:flex;align-items:center;gap:28px;font-size:12px;font-weight:bold}
 .nav a:hover{color:var(--red)}
-.nav .navOrder{background:linear-gradient(135deg,#ff3545,#a50012);padding:13px 20px;border-radius:30px;box-shadow:0 0 20px #ff263866}
-.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:115px 5% 55px;background:radial-gradient(ellipse at center,#321016 0%,#130608 48%,#050505 85%)}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,#05050530 30%,#05050530 70%,#050505 100%),linear-gradient(0deg,#080808 0%,transparent 22%,transparent 80%,#08080899 100%);z-index:1;pointer-events:none}
-.heroGlow{position:absolute;width:500px;height:500px;border-radius:50%;background:#d4002020;filter:blur(90px);left:50%;top:40%;transform:translate(-50%,-50%)}
-.heroFood{position:absolute;z-index:0;width:43%;height:68%;top:24%;object-fit:cover;border-radius:50%;filter:drop-shadow(0 0 35px #ff263855);mask-image:radial-gradient(ellipse,black 48%,transparent 74%);-webkit-mask-image:radial-gradient(ellipse,black 48%,transparent 74%);animation:float 6s ease-in-out infinite}
+.nav .navOrder{
+ background:linear-gradient(135deg,#ff3545,#a50012);
+ padding:13px 20px;border-radius:30px;box-shadow:0 0 20px #ff263866
+}
+
+/* 3D HERO */
+.hero{
+ min-height:100vh;position:relative;overflow:hidden;display:flex;
+ align-items:center;justify-content:center;text-align:center;
+ padding:115px 5% 55px;
+ background:radial-gradient(ellipse at center,#50101a 0%,#20070c 42%,#080808 82%)
+}
+.hero:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,#050505 0%,#05050535 28%,#05050535 72%,#050505 100%),
+ linear-gradient(0deg,#080808 0%,transparent 22%,transparent 80%,#08080899 100%);
+ z-index:1;pointer-events:none
+}
+.hero:after{
+ content:"";position:absolute;width:75%;height:2px;left:12.5%;bottom:13%;
+ background:linear-gradient(90deg,transparent,#ff2638,transparent);
+ filter:blur(3px);opacity:.6
+}
+.heroGlow{
+ position:absolute;width:600px;height:600px;border-radius:50%;
+ background:#e000302b;filter:blur(100px);left:50%;top:43%;
+ transform:translate(-50%,-50%);animation:glowPulse 5s ease-in-out infinite
+}
+@keyframes glowPulse{50%{opacity:.5;transform:translate(-50%,-50%) scale(1.2)}}
+.heroFood{
+ position:absolute;z-index:0;width:43%;height:68%;top:24%;
+ object-fit:cover;border-radius:50%;
+ filter:drop-shadow(0 20px 35px #ff263855);
+ mask-image:radial-gradient(ellipse,black 48%,transparent 74%);
+ -webkit-mask-image:radial-gradient(ellipse,black 48%,transparent 74%);
+ animation:float 6s ease-in-out infinite
+}
 .heroMomos{left:-5%;object-position:center}
 .heroManchurian{right:-5%;object-position:center;animation-delay:1s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
-.heroText{position:relative;z-index:2;max-width:760px;margin:auto}
-.eyebrow,.kicker{color:var(--gold);letter-spacing:5px;font-size:12px;font-weight:bold}
-.hero h1{font-size:clamp(65px,10vw,130px);line-height:.9;margin:25px 0 15px;letter-spacing:-5px;font-weight:1000;text-shadow:0 5px 25px #000}
-.hero h1 span{color:var(--red);text-shadow:0 0 35px #ff263866}
-.heroSlogan{font-size:clamp(28px,4vw,48px);font-style:italic;font-weight:bold;margin:15px 0;color:#fff}
-.heroSlogan span{color:var(--red)}
-.hero p{color:#ddd;line-height:1.7;max-width:500px;margin:15px auto}
-.primaryBtn{display:inline-block;background:linear-gradient(135deg,#ff3545,#a50012);padding:17px 34px;border-radius:40px;font-weight:bold;margin-top:20px;box-shadow:0 0 25px #ff263899;border:1px solid #ff7882;transition:.3s}
-.primaryBtn:hover{transform:scale(1.06);box-shadow:0 0 40px #ff2638}
-.scrollHint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:#aaa;font-size:11px;letter-spacing:3px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+.heroText{position:relative;z-index:2;max-width:850px;margin:auto}
+.eyebrow,.kicker{
+ color:var(--gold);letter-spacing:5px;font-size:12px;font-weight:bold
+}
+.hero h1{
+ font-size:clamp(65px,11vw,145px);line-height:1;margin:28px 0 18px;
+ letter-spacing:-6px;font-weight:1000;
+ color:#fff;
+ background:linear-gradient(180deg,#fff 4%,#ffb9bd 20%,#ff3548 48%,#a00012 72%,#50000a 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ -webkit-text-stroke:1px #ff7b85;
+ filter:drop-shadow(0 3px 0 #8c0010) drop-shadow(0 7px 0 #52000a) drop-shadow(0 13px 10px #000) drop-shadow(0 0 28px #ff263866);
+ transform:perspective(650px) rotateX(8deg);
+}
+.heroSlogan{
+ font-size:clamp(28px,4vw,48px);font-style:italic;font-weight:bold;
+ margin:15px 0;color:#fff;text-shadow:0 4px 15px #000
+}
+.heroSlogan span{color:var(--red);text-shadow:0 0 20px #ff2638}
+.hero p{color:#eee;line-height:1.7;max-width:500px;margin:15px auto;text-shadow:0 2px 8px #000}
+.primaryBtn{
+ display:inline-block;background:linear-gradient(135deg,#ff3545,#a50012);
+ padding:17px 34px;border-radius:40px;font-weight:bold;margin-top:20px;
+ box-shadow:0 6px 0 #57000a,0 12px 28px #ff263866;
+ border:1px solid #ff7882;transition:.3s
+}
+.primaryBtn:hover{transform:translateY(-4px);box-shadow:0 10px 0 #57000a,0 18px 35px #ff263899}
+.scrollHint{
+ position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+ z-index:2;color:#aaa;font-size:11px;letter-spacing:3px
+}
+
+/* MENU */
 .section{padding:75px 7%}
 .sectionHead{text-align:center;margin-bottom:38px}
 .sectionHead h2{font-size:clamp(30px,5vw,48px);margin:12px 0}
@@ -42,10 +108,18 @@ header{height:82px;padding:12px 5%;display:flex;justify-content:space-between;al
 .sectionHead p{color:#aaa}
 #status{text-align:center;color:#aaa;padding:15px}
 #categoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.category{height:260px;position:relative;border-radius:15px;overflow:hidden;border:1px solid #42151c;cursor:pointer;background:#160b0d}
+.category{
+ height:260px;position:relative;border-radius:15px;overflow:hidden;
+ border:1px solid #42151c;cursor:pointer;background:#160b0d;
+ box-shadow:0 10px 25px #0008;transition:.3s
+}
+.category:hover{transform:translateY(-7px);box-shadow:0 15px 30px #ff263822}
 .category img{height:100%;width:100%;object-fit:cover;transition:.4s}
 .category:hover img{transform:scale(1.1)}
-.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050505 0%,#05050599 35%,transparent 85%)}
+.category:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#050505 0%,#05050599 35%,transparent 85%)
+}
 .catText{position:absolute;z-index:2;bottom:18px;left:18px}
 .catText h3{font-size:22px;margin:0 0 7px}
 .catText p{font-size:12px;color:#ddd;margin:0}
@@ -54,7 +128,7 @@ header{height:82px;padding:12px 5%;display:flex;justify-content:space-between;al
 .topline h2{font-size:32px;margin:0;color:var(--red)}
 .back{background:#211216;color:#fff;border:1px solid #70303a;padding:12px 17px;border-radius:8px;cursor:pointer}
 #productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.product{background:linear-gradient(145deg,#1c1113,#0c0c0c);border:1px solid #352025;border-radius:14px;overflow:hidden}
+.product{background:linear-gradient(145deg,#1c1113,#0c0c0c);border:1px solid #352025;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px #0008}
 .product img{width:100%;height:190px;object-fit:cover;display:block}
 .productInfo{padding:15px}
 .productInfo h3{font-size:16px;margin:0 0 8px}
@@ -69,7 +143,11 @@ header{height:82px;padding:12px 5%;display:flex;justify-content:space-between;al
 .banner p{color:#bbb}
 footer{padding:35px;text-align:center;background:#050505;color:#888}
 footer strong{color:var(--red);letter-spacing:3px}
-#cartBar{position:fixed;bottom:0;left:0;width:100%;z-index:30;background:#171012;border-top:2px solid var(--red);padding:12px 5%;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -5px 25px #000}
+#cartBar{
+ position:fixed;bottom:0;left:0;width:100%;z-index:30;background:#171012;
+ border-top:2px solid var(--red);padding:12px 5%;display:none;
+ align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -5px 25px #000
+}
 #cartSummary{font-weight:bold}
 #cartSummary small{display:block;color:#bbb;font-weight:normal;margin-top:4px}
 #viewCartBtn{background:linear-gradient(135deg,#ff3545,#a50012);color:white;border:0;border-radius:8px;padding:14px 22px;font-weight:bold;cursor:pointer}
@@ -88,45 +166,46 @@ label{font-size:13px;color:#ddd}
 #checkoutMessage{color:#ffb4bc;overflow-wrap:anywhere}
 .note{color:#aaa;font-size:12px;line-height:1.5}
 #deliveryChargeInfo{color:var(--gold);font-weight:bold;font-size:14px;margin:4px 0 14px}
+
 @media(max-width:900px){
-#categoryGrid,#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.heroFood{width:55%;height:55%;top:30%;opacity:.65}
-.heroMomos{left:-15%}
-.heroManchurian{right:-15%}
+ #categoryGrid,#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .heroFood{width:55%;height:55%;top:30%;opacity:.65}
+ .heroMomos{left:-15%}
+ .heroManchurian{right:-15%}
 }
 @media(max-width:600px){
-header{height:70px;padding:10px 4%}
-.logo{font-size:22px}
-.nav{gap:12px;font-size:10px}
-.nav .navOrder{padding:10px 12px}
-.hero{min-height:90vh;padding:110px 5% 70px}
-.heroFood{width:78%;height:43%;top:38%;opacity:.42}
-.heroMomos{left:-32%}
-.heroManchurian{right:-32%}
-.hero h1{font-size:clamp(58px,16vw,85px);letter-spacing:-3px}
-.heroSlogan{font-size:30px}
-.hero p{font-size:13px}
-.section{padding:55px 5%}
-#categoryGrid{gap:11px}
-.category{height:185px}
-.catText{left:12px;bottom:13px}
-.catText h3{font-size:17px}
-#productGrid{gap:11px}
-.product img{height:125px}
-.productInfo{padding:11px}
-.productInfo h3{font-size:14px}
-.productInfo p{font-size:11px}
-.price{font-size:18px}
-.banner{margin:0 5% 40px;padding:25px}
-#cartBar{padding:10px 4%}
-#viewCartBtn{padding:12px 15px}
+ header{height:70px;padding:10px 4%}
+ .logo{width:40px;height:40px;font-size:18px}
+ .nav{gap:12px;font-size:10px}
+ .nav .navOrder{padding:10px 12px}
+ .hero{min-height:90vh;padding:110px 5% 70px}
+ .heroFood{width:78%;height:43%;top:38%;opacity:.42}
+ .heroMomos{left:-32%}
+ .heroManchurian{right:-32%}
+ .hero h1{font-size:clamp(58px,16vw,85px);letter-spacing:-3px}
+ .heroSlogan{font-size:30px}
+ .hero p{font-size:13px}
+ .section{padding:55px 5%}
+ #categoryGrid{gap:11px}
+ .category{height:185px}
+ .catText{left:12px;bottom:13px}
+ .catText h3{font-size:17px}
+ #productGrid{gap:11px}
+ .product img{height:125px}
+ .productInfo{padding:11px}
+ .productInfo h3{font-size:14px}
+ .productInfo p{font-size:11px}
+ .price{font-size:18px}
+ .banner{margin:0 5% 40px;padding:25px}
+ #cartBar{padding:10px 4%}
+ #viewCartBtn{padding:12px 15px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<a href="#home" class="logo">CHAT<span>KORA</span></a>
+<a href="#home" class="logo" aria-label="CHATKORA home">CK</a>
 <nav class="nav">
 <a href="#home">HOME</a>
 <a href="#menu">MENU</a>
@@ -141,7 +220,7 @@ header{height:70px;padding:10px 4%}
 <img class="heroFood heroManchurian" src="photos/dry-manchurian.jpg" alt="Vegetarian dry Manchurian">
 <div class="heroText">
 <div class="eyebrow">THE FUTURE OF FOOD</div>
-<h1>CHAT<span>KORA</span></h1>
+<h1>CHATKORA</h1>
 <div class="heroSlogan">Crave it... <span>Taste it...</span></div>
 <p>Bold flavours. Fresh vegetarian food. A whole new way to experience your favourite Chinese street food.</p>
 <a href="#menu" class="primaryBtn">ORDER NOW &nbsp; →</a>
@@ -206,20 +285,16 @@ header{height:70px;padding:10px 4%}
 <h2>CHECKOUT</h2>
 <button class="closeBtn" onclick="closeModal('checkoutModal')">✕</button>
 </div>
-
 <form id="checkoutForm">
 <label>Your Name</label>
 <input id="customerName" minlength="2" required>
-
 <label>Mobile Number</label>
 <input id="customerPhone" type="tel" pattern="[0-9]{10}" maxlength="10" required>
-
 <label>Order Type</label>
 <select id="orderType">
 <option value="pickup">Pickup</option>
 <option value="delivery">Home Delivery</option>
 </select>
-
 <div id="deliveryFields" style="display:none">
 <label>Delivery Address</label>
 <textarea id="deliveryAddress"></textarea>
@@ -228,7 +303,6 @@ header{height:70px;padding:10px 4%}
 <p class="note">Delivery charges: 0–7 km ₹20 | Above 7–10 km ₹30 | Above 10–15 km ₹40 | Above 15–20 km ₹50.</p>
 <p id="deliveryChargeInfo">Enter distance to calculate delivery charge.</p>
 </div>
-
 <label>Payment Method</label>
 <select id="paymentMethod">
 <option value="CASH">Cash</option>
@@ -446,7 +520,6 @@ function updateCheckoutEstimate(){
  }else{
   info.textContent="";
  }
-
  document.getElementById("checkoutTotal").textContent="Total: ₹"+(cartTotal()+charge);
 }
 
@@ -517,11 +590,10 @@ document.getElementById("checkoutForm").addEventListener("submit",async function
  const address=document.getElementById("deliveryAddress").value.trim();
  const paymentMethod=document.getElementById("paymentMethod").value;
  let deliveryKm=0;
- let charge=0;
 
  if(orderType==="delivery"){
   deliveryKm=Number(document.getElementById("deliveryDistance").value);
-  charge=deliveryCharge(deliveryKm);
+  const charge=deliveryCharge(deliveryKm);
   if(address.length<5||charge===null){
    alert("Enter a valid address and delivery distance up to 20 KM.");
    return;
