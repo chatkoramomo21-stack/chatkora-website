@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHATKORA | Futuristic Food Experience</title>
+<title>CHATKORA | Modern Vegetarian Food Experience</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -12,20 +12,29 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
 :root{--red:#ff2638;--gold:#ffb84a}
 a{text-decoration:none;color:inherit}
-header{padding:15px 6%;display:flex;justify-content:space-between;align-items:center;background:#090909ed;border-bottom:1px solid #39131a;position:sticky;top:0;z-index:20}
-.logo{font-size:27px;font-weight:1000;letter-spacing:3px;color:var(--red)}
-.nav{display:flex;gap:20px;font-size:12px;font-weight:bold}
+header{height:82px;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;background:#080808ed;border-bottom:1px solid #52121d;position:absolute;top:0;width:100%;z-index:20}
+.logo{font-size:30px;font-weight:1000;letter-spacing:3px;color:#fff;text-shadow:3px 2px 0 var(--red)}
+.logo span{color:var(--red)}
+.nav{display:flex;align-items:center;gap:28px;font-size:12px;font-weight:bold}
 .nav a:hover{color:var(--red)}
-.hero{min-height:570px;padding:70px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 50%,#501018,#080808 70%)}
-.heroText{position:relative;z-index:2;max-width:570px}
-.eyebrow,.kicker{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
-.hero h1{font-size:clamp(55px,8vw,100px);line-height:.95;margin:22px 0;letter-spacing:-4px}
-.hero h1 span{color:var(--red);text-shadow:0 0 30px #ff263866}
-.hero p{color:#ccc;line-height:1.8;max-width:450px}
-.heroVisual{position:absolute;right:5%;width:42%;max-width:500px;aspect-ratio:1}
-.heroVisual img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #6b1c28;box-shadow:0 0 70px #ff263855;animation:float 5s infinite ease-in-out}
-@keyframes float{50%{transform:translateY(-16px) rotate(3deg)}}
-.primaryBtn{display:inline-block;background:linear-gradient(135deg,#ff3545,#a50012);padding:15px 22px;border-radius:8px;font-weight:bold;margin-top:18px}
+.nav .navOrder{background:linear-gradient(135deg,#ff3545,#a50012);padding:13px 20px;border-radius:30px;box-shadow:0 0 20px #ff263866}
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:115px 5% 55px;background:radial-gradient(ellipse at center,#321016 0%,#130608 48%,#050505 85%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,#05050530 30%,#05050530 70%,#050505 100%),linear-gradient(0deg,#080808 0%,transparent 22%,transparent 80%,#08080899 100%);z-index:1;pointer-events:none}
+.heroGlow{position:absolute;width:500px;height:500px;border-radius:50%;background:#d4002020;filter:blur(90px);left:50%;top:40%;transform:translate(-50%,-50%)}
+.heroFood{position:absolute;z-index:0;width:43%;height:68%;top:24%;object-fit:cover;border-radius:50%;filter:drop-shadow(0 0 35px #ff263855);mask-image:radial-gradient(ellipse,black 48%,transparent 74%);-webkit-mask-image:radial-gradient(ellipse,black 48%,transparent 74%);animation:float 6s ease-in-out infinite}
+.heroMomos{left:-5%;object-position:center}
+.heroManchurian{right:-5%;object-position:center;animation-delay:1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.heroText{position:relative;z-index:2;max-width:760px;margin:auto}
+.eyebrow,.kicker{color:var(--gold);letter-spacing:5px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(65px,10vw,130px);line-height:.9;margin:25px 0 15px;letter-spacing:-5px;font-weight:1000;text-shadow:0 5px 25px #000}
+.hero h1 span{color:var(--red);text-shadow:0 0 35px #ff263866}
+.heroSlogan{font-size:clamp(28px,4vw,48px);font-style:italic;font-weight:bold;margin:15px 0;color:#fff}
+.heroSlogan span{color:var(--red)}
+.hero p{color:#ddd;line-height:1.7;max-width:500px;margin:15px auto}
+.primaryBtn{display:inline-block;background:linear-gradient(135deg,#ff3545,#a50012);padding:17px 34px;border-radius:40px;font-weight:bold;margin-top:20px;box-shadow:0 0 25px #ff263899;border:1px solid #ff7882;transition:.3s}
+.primaryBtn:hover{transform:scale(1.06);box-shadow:0 0 40px #ff2638}
+.scrollHint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:#aaa;font-size:11px;letter-spacing:3px}
 .section{padding:75px 7%}
 .sectionHead{text-align:center;margin-bottom:38px}
 .sectionHead h2{font-size:clamp(30px,5vw,48px);margin:12px 0}
@@ -81,14 +90,22 @@ label{font-size:13px;color:#ddd}
 #deliveryChargeInfo{color:var(--gold);font-weight:bold;font-size:14px;margin:4px 0 14px}
 @media(max-width:900px){
 #categoryGrid,#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.heroVisual{right:-10%;opacity:.4;width:60%}
+.heroFood{width:55%;height:55%;top:30%;opacity:.65}
+.heroMomos{left:-15%}
+.heroManchurian{right:-15%}
 }
 @media(max-width:600px){
-header{padding:12px 4%;flex-wrap:wrap}
+header{height:70px;padding:10px 4%}
 .logo{font-size:22px}
-.nav{width:100%;justify-content:space-between;gap:8px;font-size:10px}
-.hero{min-height:510px;padding:55px 6%}
-.heroVisual{width:85%;right:-30%;opacity:.25}
+.nav{gap:12px;font-size:10px}
+.nav .navOrder{padding:10px 12px}
+.hero{min-height:90vh;padding:110px 5% 70px}
+.heroFood{width:78%;height:43%;top:38%;opacity:.42}
+.heroMomos{left:-32%}
+.heroManchurian{right:-32%}
+.hero h1{font-size:clamp(58px,16vw,85px);letter-spacing:-3px}
+.heroSlogan{font-size:30px}
+.hero p{font-size:13px}
 .section{padding:55px 5%}
 #categoryGrid{gap:11px}
 .category{height:185px}
@@ -109,24 +126,27 @@ header{padding:12px 4%;flex-wrap:wrap}
 <body>
 
 <header>
-<a href="#home" class="logo">CHATKORA</a>
+<a href="#home" class="logo">CHAT<span>KORA</span></a>
 <nav class="nav">
 <a href="#home">HOME</a>
 <a href="#menu">MENU</a>
 <a href="#contact">CONTACT</a>
+<a href="#menu" class="navOrder">ORDER NOW</a>
 </nav>
 </header>
 
 <section class="hero" id="home">
+<div class="heroGlow"></div>
+<img class="heroFood heroMomos" src="photos/veg-steam-momos.jpg" alt="Vegetarian steamed momos">
+<img class="heroFood heroManchurian" src="photos/dry-manchurian.jpg" alt="Vegetarian dry Manchurian">
 <div class="heroText">
 <div class="eyebrow">THE FUTURE OF FOOD</div>
-<h1>CRAVE IT.<br><span>TASTE IT.</span></h1>
+<h1>CHAT<span>KORA</span></h1>
+<div class="heroSlogan">Crave it... <span>Taste it...</span></div>
 <p>Bold flavours. Fresh vegetarian food. A whole new way to experience your favourite Chinese street food.</p>
-<a href="#menu" class="primaryBtn">EXPLORE MENU ↗</a>
+<a href="#menu" class="primaryBtn">ORDER NOW &nbsp; →</a>
 </div>
-<div class="heroVisual">
-<img src="photos/veg-steam-momos.jpg" alt="Vegetarian steamed momos">
-</div>
+<div class="scrollHint">SCROLL TO EXPLORE ↓</div>
 </section>
 
 <section class="section" id="menu">
@@ -203,10 +223,8 @@ header{padding:12px 4%;flex-wrap:wrap}
 <div id="deliveryFields" style="display:none">
 <label>Delivery Address</label>
 <textarea id="deliveryAddress"></textarea>
-
 <label>Approximate Distance (KM)</label>
 <input id="deliveryDistance" type="number" min="0.1" max="20" step="0.1" placeholder="Enter distance up to 20 KM">
-
 <p class="note">Delivery charges: 0–7 km ₹20 | Above 7–10 km ₹30 | Above 10–15 km ₹40 | Above 15–20 km ₹50.</p>
 <p id="deliveryChargeInfo">Enter distance to calculate delivery charge.</p>
 </div>
@@ -217,7 +235,6 @@ header{padding:12px 4%;flex-wrap:wrap}
 <option value="UPI">UPI</option>
 </select>
 <p class="note">UPI payment is not automatically verified. Please complete payment separately and confirm it with CHATKORA.</p>
-
 <p class="modalTotal" id="checkoutTotal">Total: ₹0</p>
 <button type="submit" class="checkoutBtn" id="placeOrderBtn">PLACE ORDER</button>
 <p id="checkoutMessage"></p>
@@ -430,15 +447,13 @@ function updateCheckoutEstimate(){
   info.textContent="";
  }
 
- document.getElementById("checkoutTotal").textContent=
-  "Total: ₹"+(cartTotal()+charge);
+ document.getElementById("checkoutTotal").textContent="Total: ₹"+(cartTotal()+charge);
 }
 
 function updateCartUI(){
  const count=cartCount();
  document.getElementById("cartBar").style.display=count>0?"flex":"none";
- document.getElementById("cartSummary").innerHTML=
-  `YOUR CART <small>${count} items · ₹${cartTotal()}</small>`;
+ document.getElementById("cartSummary").innerHTML=`YOUR CART <small>${count} items · ₹${cartTotal()}</small>`;
  renderCart();
 }
 function renderCart(){
