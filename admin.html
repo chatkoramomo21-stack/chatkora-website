@@ -4,230 +4,485 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHATKORA | Admin Panel</title>
+<title>CHATKORA | Admin Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
-header{background:#171717;padding:20px;text-align:center;border-bottom:2px solid #e11}
-h1{margin:0;color:#ff3030}
-main{max-width:1000px;margin:25px auto;padding:15px}
-.box{background:#191919;padding:20px;border-radius:12px;margin-bottom:18px}
-input,button,select{padding:12px;border:0;border-radius:7px;margin:5px 0;width:100%;font-size:15px}
-input{background:#292929;color:white}
-button{background:#e21b1b;color:white;font-weight:bold;cursor:pointer}
+body{
+  margin:0;background:#090909;color:#fff;
+  font-family:Arial,sans-serif
+}
+header{
+  background:#151515;padding:22px 15px;text-align:center;
+  border-bottom:2px solid #e21b1b
+}
+header h1{margin:0;color:#ff3030;font-size:30px;letter-spacing:3px}
+header p{margin:7px 0 0;color:#aaa;font-size:12px;letter-spacing:2px}
+main{max-width:1100px;margin:25px auto;padding:12px}
+.box{
+  background:#171717;border:1px solid #292929;
+  padding:20px;border-radius:13px;margin-bottom:18px
+}
+h2{margin-top:0;color:#ff4545}
+input,button,select{
+  width:100%;padding:13px;margin:7px 0;
+  border:0;border-radius:7px;font-size:15px
+}
+input,select{background:#292929;color:#fff}
+button{
+  background:#e21b1b;color:white;font-weight:bold;
+  cursor:pointer
+}
+button:disabled{opacity:.5;cursor:not-allowed}
 button.secondary{background:#333}
-.order{background:#222;padding:16px;border-radius:10px;margin:14px 0;border-left:4px solid #e21b1b}
-.order h3{margin-top:0;color:#ff4444}
-.small{color:#bbb;font-size:13px}
-.status{color:#ffd166;font-weight:bold}
+button.green{background:#167b42}
+.small{font-size:13px;color:#aaa;line-height:1.5}
 #dashboard{display:none}
 .row{display:flex;gap:10px;flex-wrap:wrap}
-.row button{flex:1;min-width:120px}
+.row button{flex:1;min-width:140px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin:15px 0
+}
+.stat{
+  background:#242424;padding:15px;border-radius:10px;
+  text-align:center
+}
+.stat strong{display:block;font-size:25px;color:#ff4545}
+.stat span{font-size:12px;color:#bbb}
+.order{
+  background:#222;padding:17px;border-radius:10px;
+  margin:14px 0;border-left:4px solid #e21b1b
+}
+.order h3{margin:0 0 12px;color:#ff5555}
+.order p{margin:8px 0;font-size:14px;overflow-wrap:anywhere}
+.order .items{
+  background:#191919;padding:12px;border-radius:8px;
+  margin:12px 0
+}
+.order .items p{margin:6px 0}
+.statusLabel{
+  display:inline-block;background:#392b12;color:#ffd166;
+  padding:5px 9px;border-radius:5px;font-size:12px;
+  font-weight:bold
+}
+.empty{text-align:center;color:#aaa;padding:25px}
+#message{color:#ffb4b4}
+@media(max-width:600px){
+  .stats{grid-template-columns:1fr 1fr}
+  .box{padding:15px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>CHATKORA</h1>
-<p>OWNER ADMIN PANEL</p>
+  <h1>CHATKORA</h1>
+  <p>ADMIN CONTROL PANEL</p>
 </header>
 
 <main>
+
 <section class="box" id="loginBox">
-<h2>Admin Login</h2>
-<input type="email" id="email" placeholder="Admin Email">
-<input type="password" id="password" placeholder="Password">
-<button onclick="login()">LOGIN</button>
-<p id="loginMsg" class="small"></p>
+  <h2>Admin Login</h2>
+  <input type="email" id="email" placeholder="Admin Email" autocomplete="username">
+  <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+  <button id="loginBtn" onclick="login()">LOGIN TO DASHBOARD</button>
+  <p id="loginMsg" class="small"></p>
 </section>
 
 <section id="dashboard">
-<div class="box">
-<h2>Dashboard</h2>
-<p id="welcome">Welcome Admin</p>
-<div class="row">
-<button onclick="loadOrders()">REFRESH ORDERS</button>
-<button class="secondary" onclick="logout()">LOGOUT</button>
-</div>
-<p class="small">New orders will refresh automatically every 10 seconds while this page is open.</p>
-</div>
 
-<div class="box">
-<h2>Orders</h2>
-<div id="orders">Loading orders...</div>
-</div>
+  <div class="box">
+    <h2>Dashboard</h2>
+    <p id="welcome" class="small">Welcome Admin</p>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="totalOrders">0</strong>
+        <span>Total Orders</span>
+      </div>
+      <div class="stat">
+        <strong id="pendingOrders">0</strong>
+        <span>Pending Orders</span>
+      </div>
+      <div class="stat">
+        <strong id="todayOrders">0</strong>
+        <span>Today's Orders</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <button onclick="loadOrders()">REFRESH ORDERS</button>
+      <button class="secondary" onclick="enableNotifications()">ENABLE ALERTS</button>
+      <button class="secondary" onclick="logout()">LOGOUT</button>
+    </div>
+
+    <p class="small">
+      Orders refresh automatically every 10 seconds while this page is open.
+      Keep this dashboard open to receive alerts.
+    </p>
+    <p id="alertMessage" class="small"></p>
+  </div>
+
+  <div class="box">
+    <h2>Customer Orders</h2>
+    <div id="orders"><p class="empty">Loading orders...</p></div>
+  </div>
+
 </section>
 </main>
 
 <script>
 const SUPABASE_URL = "https://alecyqeeblrzshfrdybs.supabase.co";
+
+/*
+  IMPORTANT:
+  Paste your existing Supabase publishable key here privately
+  in GitHub. Do not share it in chat.
+*/
 const SUPABASE_KEY = "sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 let refreshTimer = null;
-let lastOrderCount = 0;
+let knownOrderIds = null;
+let currentRole = null;
+let audioEnabled = false;
+let audioContext = null;
+let loadingOrders = false;
+
+const allowedStatuses = [
+  "confirmed",
+  "preparing",
+  "ready",
+  "out_for_delivery",
+  "cancelled"
+];
+
+function el(id){
+  return document.getElementById(id);
+}
+
+function showMessage(message){
+  el("alertMessage").textContent = message;
+}
 
 async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const msg=document.getElementById("loginMsg");
- msg.textContent="Checking login...";
+  const email = el("email").value.trim();
+  const password = el("password").value;
+  const msg = el("loginMsg");
+  const btn = el("loginBtn");
 
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg.textContent=error.message;return;}
+  if(!email || !password){
+    msg.textContent = "Please enter email and password.";
+    return;
+  }
 
- const {data:profile,error:profileError}=await db
- .from("admin_profiles").select("role")
- .eq("id",data.user.id).maybeSingle();
+  btn.disabled = true;
+  msg.textContent = "Checking login...";
 
- if(profileError || !profile || !["owner","staff"].includes(profile.role)){
-   await db.auth.signOut();
-   msg.textContent="Admin access denied.";
-   return;
- }
+  try{
+    const {data,error} = await db.auth.signInWithPassword({
+      email,
+      password
+    });
 
- document.getElementById("loginBox").style.display="none";
- document.getElementById("dashboard").style.display="block";
- document.getElementById("welcome").textContent="Logged in as "+profile.role;
- loadOrders();
- refreshTimer=setInterval(loadOrders,10000);
+    if(error) throw error;
+
+    await verifyAdmin(data.user);
+  }catch(error){
+    msg.textContent = error.message || "Login failed.";
+    await db.auth.signOut();
+  }
+
+  btn.disabled = false;
+}
+
+async function verifyAdmin(user){
+  const {data:profile,error} = await db
+    .from("admin_profiles")
+    .select("role")
+    .eq("id",user.id)
+    .maybeSingle();
+
+  if(error || !profile || !["owner","staff"].includes(profile.role)){
+    await db.auth.signOut();
+    el("loginMsg").textContent = "Admin access denied.";
+    return;
+  }
+
+  currentRole = profile.role;
+  el("loginBox").style.display = "none";
+  el("dashboard").style.display = "block";
+  el("welcome").textContent = "Logged in as: " + currentRole.toUpperCase();
+
+  knownOrderIds = null;
+  await loadOrders();
+
+  if(refreshTimer) clearInterval(refreshTimer);
+  refreshTimer = setInterval(loadOrders,10000);
 }
 
 async function logout(){
- if(refreshTimer) clearInterval(refreshTimer);
- await db.auth.signOut();
- location.reload();
+  if(refreshTimer) clearInterval(refreshTimer);
+  refreshTimer = null;
+  await db.auth.signOut();
+  location.reload();
 }
 
-async function loadOrders(){
- const box=document.getElementById("orders");
- const {data:orders,error}=await db
- .from("orders")
- .select("*")
- .order("created_at",{ascending:false})
- .limit(50);
+async function enableNotifications(){
+  try{
+    if("Notification" in window){
+      const permission = await Notification.requestPermission();
+      if(permission === "granted"){
+        showMessage("Browser notifications enabled.");
+      }else{
+        showMessage("Browser notifications were not allowed.");
+      }
+    }else{
+      showMessage("Browser notifications are not supported here.");
+    }
 
- if(error){box.textContent="Error: "+error.message;return;}
- if(!orders.length){box.textContent="No orders yet.";return;}
-
- if(lastOrderCount && orders.length>lastOrderCount){
-   notifyNewOrder();
- }
- lastOrderCount=orders.length;
-
- box.innerHTML="";
- for(const o of orders){
-   const {data:items,error:itemError}=await db
-    .from("order_items")
-    .select("item_name,quantity,price,subtotal")
-    .eq("order_id",o.id);
-
-   const card=document.createElement("div");
-   card.className="order";
-
-   const heading=document.createElement("h3");
-   heading.textContent="Order #"+String(o.id).slice(0,8);
-   card.appendChild(heading);
-
-   function line(label,value){
-     const p=document.createElement("p");
-     p.textContent=label+": "+(value ?? "-");
-     card.appendChild(p);
-   }
-
-   line("Customer",o.customer_name);
-   line("Phone",o.phone);
-   line("Type",o.order_type);
-   if(o.delivery_address) line("Address",o.delivery_address);
-   line("Total","₹"+o.total_amount);
-   line("Payment",o.payment_method+" / "+o.payment_status);
-   line("Status",o.order_status);
-
-   const itemTitle=document.createElement("b");
-   itemTitle.textContent="Items:";
-   card.appendChild(itemTitle);
-
-   if(itemError){
-     line("Items error",itemError.message);
-   }else{
-     (items||[]).forEach(item=>{
-       line(item.item_name,"Qty "+item.quantity+" × ₹"+item.price);
-     });
-   }
-
-   const select=document.createElement("select");
-   ["pending","confirmed","preparing","ready","out_for_delivery","cancelled"].forEach(s=>{
-     const option=document.createElement("option");
-     option.value=s;
-     option.textContent=s.replaceAll("_"," ").toUpperCase();
-     if(s===o.order_status) option.selected=true;
-     select.appendChild(option);
-   });
-   card.appendChild(select);
-
-   const btn=document.createElement("button");
-   btn.textContent="UPDATE STATUS";
-   btn.onclick=()=>updateStatus(o.id,select.value,btn);
-   card.appendChild(btn);
-
-   box.appendChild(card);
- }
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(AudioCtx){
+      audioContext = audioContext || new AudioCtx();
+      if(audioContext.state === "suspended"){
+        await audioContext.resume();
+      }
+      audioEnabled = true;
+      showMessage("Sound alert enabled. Keep this page open.");
+    }
+  }catch(error){
+    showMessage("Alert setup error: " + error.message);
+  }
 }
 
-async function updateStatus(id,status,btn){
- btn.disabled=true;
- btn.textContent="Updating...";
- const {error}=await db.rpc("update_chatkora_order_status",{
-   p_order_id:id,
-   p_new_status:status
- });
- if(error){
-   alert("Status update failed: "+error.message);
- }else{
-   alert("Order status updated!");
-   await loadOrders();
- }
- btn.disabled=false;
- btn.textContent="UPDATE STATUS";
+function playSound(){
+  if(!audioEnabled || !audioContext) return;
+
+  try{
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.frequency.value = 880;
+    gain.gain.value = 0.15;
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.35);
+  }catch(error){}
 }
 
 function notifyNewOrder(){
- if("Notification" in window && Notification.permission==="granted"){
-   new Notification("CHATKORA - New Order!",{
-     body:"A new customer order has arrived."
-   });
- }
- try{
-   const audio=new AudioContext();
-   const oscillator=audio.createOscillator();
-   const gain=audio.createGain();
-   oscillator.connect(gain);
-   gain.connect(audio.destination);
-   oscillator.frequency.value=880;
-   gain.gain.value=0.15;
-   oscillator.start();
-   oscillator.stop(audio.currentTime+0.5);
- }catch(e){}
+  playSound();
+
+  if("Notification" in window &&
+     Notification.permission === "granted"){
+    new Notification("CHATKORA - New Order!",{
+      body:"A new customer order has arrived."
+    });
+  }
 }
 
-if("Notification" in window && Notification.permission==="default"){
- Notification.requestPermission();
+function addLine(parent,label,value){
+  const p = document.createElement("p");
+  p.textContent = label + ": " +
+    (value === null || value === undefined || value === "" ? "-" : value);
+  parent.appendChild(p);
 }
 
-db.auth.getSession().then(async ({data})=>{
- if(data.session){
-   const {data:profile}=await db.from("admin_profiles")
-     .select("role").eq("id",data.session.user.id).maybeSingle();
-   if(profile && ["owner","staff"].includes(profile.role)){
-     document.getElementById("loginBox").style.display="none";
-     document.getElementById("dashboard").style.display="block";
-     document.getElementById("welcome").textContent="Logged in as "+profile.role;
-     loadOrders();
-     refreshTimer=setInterval(loadOrders,10000);
-   }
- }
+function formatDate(value){
+  if(!value) return "-";
+  const date = new Date(value);
+  return date.toLocaleString("en-IN");
+}
+
+async function loadOrders(){
+  if(loadingOrders) return;
+  loadingOrders = true;
+
+  const box = el("orders");
+  box.innerHTML = '<p class="empty">Loading orders...</p>';
+
+  try{
+    const {data:orders,error} = await db
+      .from("orders")
+      .select("*")
+      .order("created_at",{ascending:false})
+      .limit(50);
+
+    if(error) throw error;
+
+    const currentIds = new Set((orders || []).map(o => o.id));
+
+    if(knownOrderIds !== null){
+      const hasNewOrder = (orders || []).some(
+        o => !knownOrderIds.has(o.id)
+      );
+
+      if(hasNewOrder) notifyNewOrder();
+    }
+
+    knownOrderIds = currentIds;
+
+    const today = new Date().toLocaleDateString("en-CA");
+    const todayCount = (orders || []).filter(o =>
+      o.created_at &&
+      new Date(o.created_at).toLocaleDateString("en-CA") === today
+    ).length;
+
+    const pendingCount = (orders || []).filter(o =>
+      o.order_status === "pending"
+    ).length;
+
+    el("totalOrders").textContent = orders.length;
+    el("pendingOrders").textContent = pendingCount;
+    el("todayOrders").textContent = todayCount;
+
+    box.innerHTML = "";
+
+    if(!orders.length){
+      box.innerHTML = '<p class="empty">No orders yet.</p>';
+      return;
+    }
+
+    for(const order of orders){
+      const card = document.createElement("div");
+      card.className = "order";
+
+      const heading = document.createElement("h3");
+      heading.textContent = "ORDER #" + String(order.id).slice(0,8).toUpperCase();
+      card.appendChild(heading);
+
+      addLine(card,"Customer",order.customer_name);
+      addLine(card,"Mobile",order.phone);
+      addLine(card,"Order Type",order.order_type);
+      addLine(card,"Address",order.delivery_address);
+      addLine(card,"Order Time",formatDate(order.created_at));
+      addLine(card,"Total Amount","₹" + order.total_amount);
+      addLine(card,"Payment",order.payment_method);
+      addLine(card,"Payment Status",order.payment_status);
+
+      const status = document.createElement("p");
+      const statusBadge = document.createElement("span");
+      statusBadge.className = "statusLabel";
+      statusBadge.textContent = (order.order_status || "pending")
+        .replaceAll("_"," ").toUpperCase();
+      status.appendChild(statusBadge);
+      card.appendChild(status);
+
+      const itemsBox = document.createElement("div");
+      itemsBox.className = "items";
+
+      const itemHeading = document.createElement("b");
+      itemHeading.textContent = "ORDER ITEMS";
+      itemsBox.appendChild(itemHeading);
+
+      const {data:items,error:itemError} = await db
+        .from("order_items")
+        .select("item_name,quantity,price,subtotal")
+        .eq("order_id",order.id);
+
+      if(itemError){
+        addLine(itemsBox,"Items Error",itemError.message);
+      }else if(!items || !items.length){
+        addLine(itemsBox,"Items","No item details found.");
+      }else{
+        items.forEach(item => {
+          addLine(
+            itemsBox,
+            item.item_name,
+            "Qty " + item.quantity +
+            " × ₹" + item.price +
+            " = ₹" + item.subtotal
+          );
+        });
+      }
+
+      card.appendChild(itemsBox);
+
+      const select = document.createElement("select");
+      select.setAttribute("aria-label","Change order status");
+
+      allowedStatuses.forEach(s => {
+        const option = document.createElement("option");
+        option.value = s;
+        option.textContent = s.replaceAll("_"," ").toUpperCase();
+        if(s === order.order_status) option.selected = true;
+        select.appendChild(option);
+      });
+
+      card.appendChild(select);
+
+      const updateButton = document.createElement("button");
+      updateButton.textContent = "UPDATE ORDER STATUS";
+      updateButton.onclick = () =>
+        updateStatus(order.id,select.value,updateButton);
+
+      card.appendChild(updateButton);
+      box.appendChild(card);
+    }
+
+  }catch(error){
+    box.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "Error loading orders: " + error.message;
+    box.appendChild(p);
+  }finally{
+    loadingOrders = false;
+  }
+}
+
+async function updateStatus(orderId,newStatus,button){
+  if(!allowedStatuses.includes(newStatus)){
+    alert("Invalid order status.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "UPDATING...";
+
+  try{
+    const {error} = await db.rpc(
+      "update_chatkora_order_status",
+      {
+        p_order_id:orderId,
+        p_new_status:newStatus
+      }
+    );
+
+    if(error) throw error;
+
+    alert("Order status updated successfully.");
+    await loadOrders();
+
+  }catch(error){
+    alert("Status update failed: " + error.message);
+  }finally{
+    button.disabled = false;
+    button.textContent = "UPDATE ORDER STATUS";
+  }
+}
+
+db.auth.getSession().then(async ({data,error}) => {
+  if(error || !data.session) return;
+
+  try{
+    await verifyAdmin(data.session.user);
+  }catch(error){
+    console.error(error);
+  }
 });
 </script>
+
 </body>
 </html>
