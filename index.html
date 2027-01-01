@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -71,54 +70,28 @@ header{
  50%{opacity:.5;transform:translate(-50%,-50%) scale(1.2)}
 }
 
-/* SOFT BLUR + FADE FOOD IMAGES */
+/* FOOD IMAGES */
 .heroFood{
- position:absolute;
- z-index:2;
- width:42%;
- height:62%;
- top:20%;
- object-fit:contain;
- border:0;
- border-radius:0;
- background:transparent;
- box-shadow:none;
- opacity:.88;
- mix-blend-mode:screen;
- filter:
-  saturate(1.15)
-  contrast(1.06)
-  brightness(1.08)
-  blur(.35px)
-  drop-shadow(0 18px 35px #000b);
+ position:absolute;z-index:2;width:42%;height:62%;top:20%;
+ object-fit:contain;border:0;border-radius:0;background:transparent;
+ box-shadow:none;opacity:.88;mix-blend-mode:screen;
+ filter:saturate(1.15) contrast(1.06) brightness(1.08)
+       blur(.35px) drop-shadow(0 18px 35px #000b);
  pointer-events:none;
  -webkit-mask-image:radial-gradient(
   ellipse 58% 57% at 50% 50%,
-  #000 25%,
-  rgba(0,0,0,.96) 42%,
-  rgba(0,0,0,.72) 60%,
-  rgba(0,0,0,.32) 78%,
-  transparent 100%
+  #000 25%,rgba(0,0,0,.96) 42%,rgba(0,0,0,.72) 60%,
+  rgba(0,0,0,.32) 78%,transparent 100%
  );
  mask-image:radial-gradient(
   ellipse 58% 57% at 50% 50%,
-  #000 25%,
-  rgba(0,0,0,.96) 42%,
-  rgba(0,0,0,.72) 60%,
-  rgba(0,0,0,.32) 78%,
-  transparent 100%
+  #000 25%,rgba(0,0,0,.96) 42%,rgba(0,0,0,.72) 60%,
+  rgba(0,0,0,.32) 78%,transparent 100%
  );
  animation:foodFloat 7s ease-in-out infinite
 }
-.heroMomos{
- left:-7%;
- transform:rotate(-10deg)
-}
-.heroManchurian{
- right:-7%;
- transform:rotate(10deg);
- animation-delay:1.5s
-}
+.heroMomos{left:-7%;transform:rotate(-10deg)}
+.heroManchurian{right:-7%;transform:rotate(10deg);animation-delay:1.5s}
 @keyframes foodFloat{
  0%,100%{translate:0 0}
  50%{translate:0 -15px}
@@ -140,7 +113,8 @@ header{
  -webkit-background-clip:text;background-clip:text;
  -webkit-text-fill-color:transparent;
  -webkit-text-stroke:1px #ff7b85;
- filter:drop-shadow(0 3px 0 #8c0010) drop-shadow(0 7px 0 #52000a) drop-shadow(0 13px 10px #000) drop-shadow(0 0 28px #ff263899);
+ filter:drop-shadow(0 3px 0 #8c0010) drop-shadow(0 7px 0 #52000a)
+        drop-shadow(0 13px 10px #000) drop-shadow(0 0 28px #ff263899);
  transform:perspective(650px) rotateX(8deg)
 }
 .heroSlogan{
@@ -159,7 +133,10 @@ header{
  margin-top:20px;box-shadow:0 6px 0 #57000a,0 12px 28px #ff263866;
  border:1px solid #ff7882;transition:.3s
 }
-.primaryBtn:hover{transform:translateY(-4px);box-shadow:0 10px 0 #57000a,0 18px 35px #ff263899}
+.primaryBtn:hover{
+ transform:translateY(-4px);
+ box-shadow:0 10px 0 #57000a,0 18px 35px #ff263899
+}
 .scrollHint{
  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
  z-index:3;color:#aaa;font-size:11px;letter-spacing:3px;white-space:nowrap
@@ -190,22 +167,35 @@ header{
 .catText p{font-size:12px;color:#ddd;margin:0}
 
 #productSection{display:none;background:#0d090a}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px;flex-wrap:wrap}
+.topline{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-bottom:25px;flex-wrap:wrap
+}
 .topline h2{font-size:32px;margin:0;color:var(--red)}
-.back{background:#211216;color:#fff;border:1px solid #70303a;padding:12px 17px;border-radius:8px}
+.back{
+ background:#211216;color:#fff;border:1px solid #70303a;
+ padding:12px 17px;border-radius:8px
+}
 #productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .product{
  background:linear-gradient(145deg,#1c1113,#0c0c0c);
- border:1px solid #352025;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px #0008
+ border:1px solid #352025;border-radius:14px;overflow:hidden;
+ box-shadow:0 8px 20px #0008
 }
 .product img{width:100%;height:190px;object-fit:cover;display:block}
 .productInfo{padding:15px}
 .productInfo h3{font-size:16px;margin:0 0 8px}
 .productInfo p{font-size:12px;color:#aaa;min-height:30px;line-height:1.5}
 .price{color:var(--gold);font-size:21px;font-weight:bold;margin:12px 0}
-.addBtn{width:100%;border:0;background:linear-gradient(135deg,#ff3545,#a50012);color:#fff;padding:12px;border-radius:7px;font-weight:bold}
+.addBtn{
+ width:100%;border:0;background:linear-gradient(135deg,#ff3545,#a50012);
+ color:#fff;padding:12px;border-radius:7px;font-weight:bold
+}
 .qtyControls{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.qtyControls button{background:#302024;color:white;border:1px solid #71303b;border-radius:7px;padding:8px 13px;font-size:18px}
+.qtyControls button{
+ background:#302024;color:white;border:1px solid #71303b;
+ border-radius:7px;padding:8px 13px;font-size:18px
+}
 .qtyControls span{font-weight:bold;color:var(--gold)}
 
 /* BANNER & FOOTER */
@@ -227,7 +217,10 @@ footer strong{color:var(--red);letter-spacing:3px}
 }
 #cartSummary{font-weight:bold}
 #cartSummary small{display:block;color:#bbb;font-weight:normal;margin-top:4px}
-#viewCartBtn{background:linear-gradient(135deg,#ff3545,#a50012);color:white;border:0;border-radius:8px;padding:14px 22px;font-weight:bold}
+#viewCartBtn{
+ background:linear-gradient(135deg,#ff3545,#a50012);
+ color:white;border:0;border-radius:8px;padding:14px 22px;font-weight:bold
+}
 
 /* MODALS */
 .modal{
@@ -240,12 +233,22 @@ footer strong{color:var(--red);letter-spacing:3px}
 }
 .modalHead{display:flex;justify-content:space-between;align-items:center}
 .modalHead h2{color:var(--red);margin:0}
-.closeBtn{background:#382025;color:white;border:0;border-radius:7px;padding:9px 13px}
-.cartLine{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #38252a;padding:12px 0}
+.closeBtn{
+ background:#382025;color:white;border:0;border-radius:7px;padding:9px 13px
+}
+.cartLine{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;border-bottom:1px solid #38252a;padding:12px 0
+}
 .cartLine small{color:#aaa}
-.cartLine button{background:#382025;color:white;border:0;border-radius:6px;padding:6px 10px}
+.cartLine button{
+ background:#382025;color:white;border:0;border-radius:6px;padding:6px 10px
+}
 .modalTotal{font-size:22px;color:var(--gold);font-weight:bold}
-.checkoutBtn{width:100%;padding:15px;background:linear-gradient(135deg,#ff3545,#a50012);border:0;border-radius:8px;color:white;font-weight:bold;margin-top:15px}
+.checkoutBtn{
+ width:100%;padding:15px;background:linear-gradient(135deg,#ff3545,#a50012);
+ border:0;border-radius:8px;color:white;font-weight:bold;margin-top:15px
+}
 .checkoutBtn:disabled{opacity:.5;cursor:not-allowed}
 input,select,textarea{
  width:100%;padding:12px;margin:7px 0 14px;background:#252525;
@@ -255,6 +258,33 @@ label{font-size:13px;color:#ddd}
 #checkoutMessage{color:#ffb4bc;overflow-wrap:anywhere}
 .note{color:#aaa;font-size:12px;line-height:1.5}
 #deliveryChargeInfo{color:var(--gold);font-weight:bold;font-size:14px;margin:4px 0 14px}
+
+/* TRACK ORDER */
+.trackIntro{color:#aaa;font-size:13px;line-height:1.6;margin:15px 0}
+#trackingResult{margin-top:18px;overflow-wrap:anywhere}
+.trackCard{
+ background:#211619;border:1px solid #55232d;
+ border-radius:12px;padding:16px;margin-top:15px
+}
+.trackCurrent{
+ color:var(--gold);font-size:20px;font-weight:bold;margin:12px 0
+}
+.trackStep{
+ display:flex;align-items:center;gap:10px;
+ padding:8px 0;color:#777;font-size:13px
+}
+.trackStep.done{color:#fff}
+.trackDot{
+ width:19px;height:19px;border-radius:50%;
+ border:1px solid #777;display:inline-grid;place-items:center;
+ font-size:11px;flex-shrink:0
+}
+.trackStep.done .trackDot{
+ background:var(--red);border-color:var(--red);color:white
+}
+.trackError{color:#ff8b95;line-height:1.6;font-size:13px}
+.trackInfo{color:#bbb;font-size:13px;line-height:1.8}
+.trackRefresh{color:#aaa;font-size:11px;margin-top:12px}
 
 /* TABLET */
 @media(max-width:900px){
@@ -282,27 +312,17 @@ label{font-size:13px;color:#ddd}
  .hero p{font-size:12px;max-width:310px}
  .primaryBtn{padding:14px 25px;font-size:13px}
 
- /* MOBILE BLEND */
  .heroFood{
-  width:48%;
-  height:30%;
-  top:65%;
-  opacity:.82;
+  width:48%;height:30%;top:65%;opacity:.82;
   -webkit-mask-image:radial-gradient(
    ellipse 58% 57% at 50% 50%,
-   #000 25%,
-   rgba(0,0,0,.96) 42%,
-   rgba(0,0,0,.72) 60%,
-   rgba(0,0,0,.32) 78%,
-   transparent 100%
+   #000 25%,rgba(0,0,0,.96) 42%,rgba(0,0,0,.72) 60%,
+   rgba(0,0,0,.32) 78%,transparent 100%
   );
   mask-image:radial-gradient(
    ellipse 58% 57% at 50% 50%,
-   #000 25%,
-   rgba(0,0,0,.96) 42%,
-   rgba(0,0,0,.72) 60%,
-   rgba(0,0,0,.32) 78%,
-   transparent 100%
+   #000 25%,rgba(0,0,0,.96) 42%,rgba(0,0,0,.72) 60%,
+   rgba(0,0,0,.32) 78%,transparent 100%
   )
  }
  .heroMomos{left:-7%}
@@ -336,11 +356,13 @@ label{font-size:13px;color:#ddd}
 </head>
 
 <body>
+
 <header>
 <a href="#home" class="logo" aria-label="CHATKORA home">CK</a>
 <nav class="nav">
 <a href="#home">HOME</a>
 <a href="#menu">MENU</a>
+<a href="#" onclick="openTracking();return false;">TRACK ORDER</a>
 <a href="#contact">CONTACT</a>
 <a href="#menu" class="navOrder">ORDER NOW</a>
 </nav>
@@ -404,6 +426,7 @@ label{font-size:13px;color:#ddd}
  <button id="viewCartBtn" onclick="openCart()">VIEW CART →</button>
 </div>
 
+<!-- CART MODAL -->
 <div class="modal" id="cartModal">
  <div class="modalBox">
   <div class="modalHead">
@@ -416,6 +439,7 @@ label{font-size:13px;color:#ddd}
  </div>
 </div>
 
+<!-- CHECKOUT MODAL -->
 <div class="modal" id="checkoutModal">
  <div class="modalBox">
   <div class="modalHead">
@@ -425,8 +449,11 @@ label{font-size:13px;color:#ddd}
   <form id="checkoutForm">
    <label>Your Name</label>
    <input id="customerName" minlength="2" required>
+
    <label>Mobile Number</label>
-   <input id="customerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+   <input id="customerPhone" type="tel" inputmode="numeric"
+          pattern="[0-9]{10}" maxlength="10" required>
+
    <label>Order Type</label>
    <select id="orderType">
     <option value="pickup">Pickup</option>
@@ -436,8 +463,11 @@ label{font-size:13px;color:#ddd}
    <div id="deliveryFields" style="display:none">
     <label>Delivery Address</label>
     <textarea id="deliveryAddress"></textarea>
+
     <label>Approximate Distance (KM)</label>
-    <input id="deliveryDistance" type="number" min="0.1" max="20" step="0.1" placeholder="Enter distance up to 20 KM">
+    <input id="deliveryDistance" type="number" min="0.1" max="20"
+           step="0.1" placeholder="Enter distance up to 20 KM">
+
     <p class="note">Delivery charges: 0–7 km ₹20 | Above 7–10 km ₹30 | Above 10–15 km ₹40 | Above 15–20 km ₹50.</p>
     <p id="deliveryChargeInfo">Enter distance to calculate delivery charge.</p>
    </div>
@@ -447,32 +477,67 @@ label{font-size:13px;color:#ddd}
     <option value="CASH">Cash</option>
     <option value="UPI">UPI</option>
    </select>
+
    <p class="note">UPI payment is not automatically verified. Please complete payment separately and confirm it with CHATKORA.</p>
    <p class="modalTotal" id="checkoutTotal">Total: ₹0</p>
+
    <button type="submit" class="checkoutBtn" id="placeOrderBtn">PLACE ORDER</button>
    <p id="checkoutMessage"></p>
   </form>
  </div>
 </div>
 
+<!-- TRACK ORDER MODAL -->
+<div class="modal" id="trackingModal">
+ <div class="modalBox">
+  <div class="modalHead">
+   <h2>TRACK YOUR ORDER</h2>
+   <button class="closeBtn" onclick="closeModal('trackingModal')">✕</button>
+  </div>
+
+  <p class="trackIntro">
+   Enter the Order ID received after placing your order and the registered mobile number to check your latest order status.
+  </p>
+
+  <label>Order ID</label>
+  <input id="trackOrderId" type="text" placeholder="Enter your Order ID" autocomplete="off">
+
+  <label>Registered Mobile Number</label>
+  <input id="trackPhone" type="tel" maxlength="10" inputmode="numeric"
+         placeholder="Enter 10-digit mobile number" autocomplete="tel">
+
+  <button class="checkoutBtn" id="trackOrderBtn" onclick="trackOrder()">
+   TRACK ORDER
+  </button>
+
+  <div id="trackingResult"></div>
+ </div>
+</div>
+
 <script>
 /* SUPABASE CONFIG */
 const SUPABASE_URL="https://alecyqeeblrzshfrdybs.supabase.co";
-/* GitHub mein apni existing Publishable Key yahan paste karein */
 const SUPABASE_KEY="sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
 
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let allProducts=[];
 let cart=[];
+
+/* TRACKING VARIABLES */
+let trackingTimer=null;
+let trackingBusy=false;
 
 function safe(s){
  return String(s??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
+
 function clean(s){
  return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 }
+
 function groupOf(item){
  const s=clean((item.category||"")+" "+(item.name||""));
  if(s.includes("momo"))return "Momos";
@@ -533,43 +598,66 @@ function imageOf(item){
   ["paneer patties","paneer-patties.jpg"],
   ["masala patties","masala-patties.jpg"]
  ];
+
  for(const [term,file] of matches){
   if(s.includes(term))return "photos/"+file;
  }
+
  return categoryPhotos[groupOf(item)]||"photos/chilly-paneer.jpg";
 }
 
 async function loadMenu(){
  const status=document.getElementById("status");
+
  try{
   const {data,error}=await db.from("menu_items")
    .select("id,name,description,price,category,is_available")
    .eq("is_available",true).order("name");
+
   if(error)throw error;
+
   allProducts=data||[];
-  if(!allProducts.length){status.textContent="No available menu items found.";return;}
+
+  if(!allProducts.length){
+   status.textContent="No available menu items found.";
+   return;
+  }
+
   renderCategories();
   status.textContent="";
- }catch(e){status.textContent="Menu load error: "+e.message;}
+
+ }catch(e){
+  status.textContent="Menu load error: "+e.message;
+ }
 }
 
 function renderCategories(){
  const groups={};
+
  allProducts.forEach(item=>{
   const g=groupOf(item);
   (groups[g]??=[]).push(item);
  });
+
  const priority=["Momos","Noodles","Manchurian","Rice","Maggi","Fries","Bread Samosa"];
+
  const names=[
   ...priority.filter(n=>groups[n]),
   ...Object.keys(groups).filter(n=>!priority.includes(n))
  ];
+
  document.getElementById("categoryGrid").innerHTML=names.map(name=>`
   <div class="category" data-category="${safe(name)}">
-   <img src="${categoryPhotos[name]||"photos/chilly-paneer.jpg"}" alt="${safe(name)}" loading="lazy" onerror="this.style.display='none'">
-   <div class="catText"><h3>${safe(name)}</h3><p>${groups[name].length} ITEMS · EXPLORE ↗</p></div>
+   <img src="${categoryPhotos[name]||"photos/chilly-paneer.jpg"}"
+        alt="${safe(name)}" loading="lazy"
+        onerror="this.style.display='none'">
+   <div class="catText">
+    <h3>${safe(name)}</h3>
+    <p>${groups[name].length} ITEMS · EXPLORE ↗</p>
+   </div>
   </div>
  `).join("");
+
  document.querySelectorAll(".category").forEach(card=>{
   card.addEventListener("click",()=>openCategory(card.dataset.category));
  });
@@ -577,25 +665,36 @@ function renderCategories(){
 
 function openCategory(name){
  const products=allProducts.filter(item=>groupOf(item)===name);
+
  document.getElementById("categoryTitle").textContent=name.toUpperCase();
+
  document.getElementById("productGrid").innerHTML=products.map(item=>{
   const inCart=cart.find(x=>x.id===item.id);
+
   return `<article class="product">
-   <img src="${imageOf(item)}" alt="${safe(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${categoryPhotos[name]||"photos/chilly-paneer.jpg"}'">
+   <img src="${imageOf(item)}" alt="${safe(item.name)}" loading="lazy"
+        onerror="this.onerror=null;this.src='${categoryPhotos[name]||"photos/chilly-paneer.jpg"}'">
+
    <div class="productInfo">
     <h3>${safe(item.name)}</h3>
     <p>${safe(item.description||"Freshly prepared vegetarian food.")}</p>
     <div class="price">₹${Number(item.price).toFixed(0)}</div>
-    <div id="productControl-${safe(item.id)}">${productControl(item,inCart?inCart.qty:0)}</div>
+    <div id="productControl-${safe(item.id)}">
+     ${productControl(item,inCart?inCart.qty:0)}
+    </div>
    </div>
   </article>`;
  }).join("");
+
  document.getElementById("productSection").style.display="block";
  document.getElementById("productSection").scrollIntoView({behavior:"smooth"});
 }
 
 function productControl(item,qty){
- if(qty===0)return `<button class="addBtn" onclick="addToCart('${safe(item.id)}')">+ ADD TO CART</button>`;
+ if(qty===0){
+  return `<button class="addBtn" onclick="addToCart('${safe(item.id)}')">+ ADD TO CART</button>`;
+ }
+
  return `<div class="qtyControls">
   <button onclick="updateQty('${safe(item.id)}',-1)">−</button>
   <span>${qty} ADDED</span>
@@ -606,29 +705,50 @@ function productControl(item,qty){
 function addToCart(id){
  const product=allProducts.find(x=>x.id===id);
  if(!product)return;
+
  const found=cart.find(x=>x.id===id);
+
  if(found)found.qty++;
- else cart.push({id:product.id,name:product.name,price:Number(product.price),qty:1});
+ else cart.push({
+  id:product.id,
+  name:product.name,
+  price:Number(product.price),
+  qty:1
+ });
+
  refreshProductControl(id);
  updateCartUI();
 }
+
 function updateQty(id,amount){
  const found=cart.find(x=>x.id===id);
  if(!found)return;
+
  found.qty+=amount;
+
  if(found.qty<=0)cart=cart.filter(x=>x.id!==id);
+
  refreshProductControl(id);
  updateCartUI();
 }
+
 function refreshProductControl(id){
  const product=allProducts.find(x=>x.id===id);
  const control=document.getElementById("productControl-"+id);
+
  if(!product||!control)return;
+
  const found=cart.find(x=>x.id===id);
  control.innerHTML=productControl(product,found?found.qty:0);
 }
-function cartCount(){return cart.reduce((sum,x)=>sum+x.qty,0);}
-function cartTotal(){return cart.reduce((sum,x)=>sum+x.price*x.qty,0);}
+
+function cartCount(){
+ return cart.reduce((sum,x)=>sum+x.qty,0);
+}
+
+function cartTotal(){
+ return cart.reduce((sum,x)=>sum+x.price*x.qty,0);
+}
 
 /* DELIVERY SLABS */
 function deliveryCharge(km){
@@ -638,58 +758,106 @@ function deliveryCharge(km){
  if(km<=15)return 40;
  return 50;
 }
+
 function updateCheckoutEstimate(){
  const orderType=document.getElementById("orderType").value;
  const info=document.getElementById("deliveryChargeInfo");
  const km=Number(document.getElementById("deliveryDistance").value);
+
  let charge=0;
+
  if(orderType==="delivery"){
   charge=deliveryCharge(km);
+
   if(charge===null){
-   info.textContent=km>20?"Delivery is not available above 20 KM.":"Enter delivery distance.";
+   info.textContent=km>20
+    ?"Delivery is not available above 20 KM."
+    :"Enter delivery distance.";
+
    info.style.color="#ff6b78";
    document.getElementById("checkoutTotal").textContent="Food Total: ₹"+cartTotal();
    return;
   }
+
   info.style.color="var(--gold)";
   info.textContent="Delivery Charge: ₹"+charge;
- }else{info.textContent="";}
+
+ }else{
+  info.textContent="";
+ }
+
  document.getElementById("checkoutTotal").textContent="Total: ₹"+(cartTotal()+charge);
 }
 
 function updateCartUI(){
  const count=cartCount();
+
  document.getElementById("cartBar").style.display=count>0?"flex":"none";
- document.getElementById("cartSummary").innerHTML=`YOUR CART <small>${count} items · ₹${cartTotal()}</small>`;
+
+ document.getElementById("cartSummary").innerHTML=
+  `YOUR CART <small>${count} items · ₹${cartTotal()}</small>`;
+
  renderCart();
 }
+
 function renderCart(){
  const box=document.getElementById("cartItems");
- if(!cart.length)box.innerHTML='<p class="note">Your cart is empty.</p>';
- else box.innerHTML=cart.map(x=>`
-  <div class="cartLine">
-   <div><strong>${safe(x.name)}</strong><br><small>₹${x.price} × ${x.qty} = ₹${x.price*x.qty}</small></div>
-   <div><button onclick="updateQty('${safe(x.id)}',-1)">−</button> <button onclick="updateQty('${safe(x.id)}',1)">+</button></div>
-  </div>
- `).join("");
+
+ if(!cart.length){
+  box.innerHTML='<p class="note">Your cart is empty.</p>';
+ }else{
+  box.innerHTML=cart.map(x=>`
+   <div class="cartLine">
+    <div>
+     <strong>${safe(x.name)}</strong><br>
+     <small>₹${x.price} × ${x.qty} = ₹${x.price*x.qty}</small>
+    </div>
+    <div>
+     <button onclick="updateQty('${safe(x.id)}',-1)">−</button>
+     <button onclick="updateQty('${safe(x.id)}',1)">+</button>
+    </div>
+   </div>
+  `).join("");
+ }
+
  document.getElementById("cartTotal").textContent="Total: ₹"+cartTotal();
  updateCheckoutEstimate();
 }
+
 function openCart(){
  renderCart();
  document.getElementById("cartModal").style.display="flex";
 }
+
 function openCheckout(){
- if(!cart.length){alert("Please add products to your cart.");return;}
+ if(!cart.length){
+  alert("Please add products to your cart.");
+  return;
+ }
+
  closeModal("cartModal");
  renderCart();
  document.getElementById("checkoutModal").style.display="flex";
  updateCheckoutEstimate();
 }
-function closeModal(id){document.getElementById(id).style.display="none";}
+
+function closeModal(id){
+ document.getElementById(id).style.display="none";
+
+ if(id==="trackingModal"){
+  if(trackingTimer){
+   clearInterval(trackingTimer);
+   trackingTimer=null;
+  }
+ }
+}
+
 document.querySelectorAll(".modal").forEach(modal=>{
- modal.addEventListener("click",e=>{if(e.target===modal)modal.style.display="none";});
+ modal.addEventListener("click",e=>{
+  if(e.target===modal)closeModal(modal.id);
+ });
 });
+
 function showCategories(){
  document.getElementById("productSection").style.display="none";
  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
@@ -697,40 +865,56 @@ function showCategories(){
 
 function toggleDelivery(){
  const delivery=document.getElementById("orderType").value==="delivery";
+
  document.getElementById("deliveryFields").style.display=delivery?"block":"none";
  document.getElementById("deliveryAddress").required=delivery;
  document.getElementById("deliveryDistance").required=delivery;
+
  updateCheckoutEstimate();
 }
+
 document.getElementById("orderType").addEventListener("change",toggleDelivery);
 document.getElementById("deliveryDistance").addEventListener("input",updateCheckoutEstimate);
 
 /* PLACE ORDER */
 document.getElementById("checkoutForm").addEventListener("submit",async function(e){
  e.preventDefault();
- if(!cart.length){alert("Your cart is empty.");return;}
+
+ if(!cart.length){
+  alert("Your cart is empty.");
+  return;
+ }
+
  const customerName=document.getElementById("customerName").value.trim();
  const phone=document.getElementById("customerPhone").value.trim();
  const orderType=document.getElementById("orderType").value;
  const address=document.getElementById("deliveryAddress").value.trim();
  const paymentMethod=document.getElementById("paymentMethod").value;
+
  let deliveryKm=0;
 
  if(orderType==="delivery"){
   deliveryKm=Number(document.getElementById("deliveryDistance").value);
   const charge=deliveryCharge(deliveryKm);
+
   if(address.length<5||charge===null){
    alert("Enter a valid address and delivery distance up to 20 KM.");
    return;
   }
  }
+
  const button=document.getElementById("placeOrderBtn");
  const message=document.getElementById("checkoutMessage");
+
  button.disabled=true;
  message.textContent="Placing your order...";
 
  try{
-  const cartItems=cart.map(item=>({id:item.id,quantity:item.qty}));
+  const cartItems=cart.map(item=>({
+   id:item.id,
+   quantity:item.qty
+  }));
+
   const {data,error}=await db.rpc("place_chatkora_order",{
    p_customer_name:customerName,
    p_phone:phone,
@@ -740,28 +924,205 @@ document.getElementById("checkoutForm").addEventListener("submit",async function
    p_delivery_km:deliveryKm,
    p_items:cartItems
   });
+
   if(error)throw error;
-  message.textContent="Your order has been placed! Order ID: "+data;
-  alert("CHATKORA: Your order has been placed successfully!");
+
+  /* SAVE ORDER DETAILS FOR TRACKING */
+  const orderId=typeof data==="string"
+   ?data
+   :(data?.order_id||data?.id||"");
+
+  message.textContent="Your order has been placed! Order ID: "+orderId;
+
+  if(orderId){
+   document.getElementById("trackOrderId").value=orderId;
+   document.getElementById("trackPhone").value=phone;
+  }
+
+  alert("CHATKORA: Your order has been placed successfully!\nOrder ID: "+orderId);
+
   cart=[];
   updateCartUI();
+
   document.getElementById("checkoutForm").reset();
   toggleDelivery();
+
   setTimeout(()=>{
    closeModal("checkoutModal");
    message.textContent="";
-  },2500);
+  },3500);
+
  }catch(error){
   message.textContent="Order failed: "+error.message;
+
  }finally{
   button.disabled=false;
  }
 });
 
-/* START */
+/* =================================
+   TRACK ORDER SYSTEM
+================================= */
+
+function openTracking(){
+ document.getElementById("trackingModal").style.display="flex";
+ document.getElementById("trackingResult").innerHTML="";
+}
+
+/* CHECK ORDER ID FORMAT */
+function validOrderId(id){
+ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+}
+
+/* FETCH ORDER STATUS */
+async function trackOrder(silent=false){
+
+ if(trackingBusy)return;
+
+ const id=document.getElementById("trackOrderId").value.trim();
+ const phone=document.getElementById("trackPhone").value.trim();
+ const result=document.getElementById("trackingResult");
+ const button=document.getElementById("trackOrderBtn");
+
+ if(!validOrderId(id)){
+  if(!silent){
+   result.innerHTML='<p class="trackError">Please enter a valid Order ID.</p>';
+  }
+  return;
+ }
+
+ if(!/^[0-9]{10}$/.test(phone)){
+  if(!silent){
+   result.innerHTML='<p class="trackError">Please enter a valid 10-digit mobile number.</p>';
+  }
+  return;
+ }
+
+ trackingBusy=true;
+
+ if(!silent){
+  button.disabled=true;
+  button.textContent="CHECKING ORDER...";
+  result.textContent="Finding your order...";
+ }
+
+ try{
+
+  const {data,error}=await db.rpc("track_chatkora_order",{
+   p_order_id:id,
+   p_phone:phone
+  });
+
+  if(error)throw error;
+
+  if(!data||!data.length){
+   result.innerHTML='<p class="trackError">Order not found. Please check your Order ID and registered mobile number.</p>';
+
+   if(trackingTimer){
+    clearInterval(trackingTimer);
+    trackingTimer=null;
+   }
+
+   return;
+  }
+
+  const order=data[0];
+
+  /* NORMALIZE STATUS */
+  const status=String(order.order_status||"pending")
+   .toLowerCase()
+   .replace(/[_-]+/g," ")
+   .trim();
+
+  const steps=[
+   "pending",
+   "confirmed",
+   "preparing",
+   "ready",
+   "out for delivery",
+   "delivered"
+  ];
+
+  const currentIndex=steps.indexOf(status);
+  const cancelled=status==="cancelled"||status==="canceled";
+
+  const displayStatus=status.toUpperCase();
+
+  const timeline=cancelled
+   ?`<p class="trackError">Your order has been cancelled. Please contact CHATKORA if you need help.</p>`
+   :steps.map((step,index)=>{
+     const done=currentIndex>=0&&index<=currentIndex;
+
+     return `
+      <div class="trackStep ${done?"done":""}">
+       <span class="trackDot">${done?"✓":""}</span>
+       <span>${step.toUpperCase()}</span>
+      </div>
+     `;
+    }).join("");
+
+  const total=Number(order.total_amount);
+  const charge=Number(order.delivery_charge||0);
+
+  result.innerHTML=`
+   <div class="trackCard">
+    <h3 style="color:var(--red);margin-top:0">YOUR ORDER DETAILS</h3>
+
+    <div class="trackInfo">
+     <div><strong>Order ID:</strong> ${safe(order.order_id)}</div>
+     <div><strong>Customer:</strong> ${safe(order.customer_name)}</div>
+     <div><strong>Order Type:</strong> ${safe(order.order_type)}</div>
+     ${order.delivery_address
+      ?`<div><strong>Address:</strong> ${safe(order.delivery_address)}</div>`
+      :""}
+    </div>
+
+    <div class="trackCurrent">STATUS: ${safe(displayStatus)}</div>
+
+    ${timeline}
+
+    <hr style="border:0;border-top:1px solid #55232d;margin:15px 0">
+
+    <div class="trackInfo">
+     <div><strong>Payment Status:</strong> ${safe(order.payment_status||"Pending")}</div>
+     <div><strong>Food & Order Total:</strong> ₹${Number.isFinite(total)?total.toFixed(0):"0"}</div>
+     <div><strong>Delivery Charge:</strong> ₹${Number.isFinite(charge)?charge.toFixed(0):"0"}</div>
+    </div>
+
+    <p class="trackRefresh">
+     Order status automatically refreshes every 10 seconds while this window is open.
+    </p>
+   </div>
+  `;
+
+  /* START AUTOMATIC REFRESH */
+  if(!trackingTimer){
+   trackingTimer=setInterval(()=>{
+    trackOrder(true);
+   },10000);
+  }
+
+ }catch(error){
+
+  result.innerHTML=
+   `<p class="trackError">Tracking error. Please try again later.</p>`;
+
+  console.error("Tracking error:",error);
+
+ }finally{
+
+  trackingBusy=false;
+  button.disabled=false;
+  button.textContent="TRACK ORDER";
+
+ }
+}
+
+/* START WEBSITE */
 loadMenu();
 toggleDelivery();
 updateCartUI();
+
 </script>
 </body>
 </html>
