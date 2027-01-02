@@ -1,1 +1,380 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHATKORA | Delivery Partner</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --bg:#08090d;
+  --panel:#12141c;
+  --red:#f52d3d;
+  --text:#f5f5f5;
+  --muted:#a4a7b2;
+  --border:#292c37;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.logo{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span{color:var(--red)}
+button{
+  border:0;
+  border-radius:9px;
+  padding:12px 17px;
+  font-weight:800;
+  cursor:pointer;
+}
+.primary{background:var(--red);color:white}
+.secondary{background:#292c37;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{
+  width:min(900px,94%);
+  margin:30px auto;
+}
+.panel,.order{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+  margin-bottom:18px;
+}
+h1{font-size:25px;margin:0 0 8px}
+h2{font-size:19px;margin:0 0 15px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+label{
+  display:block;
+  margin:16px 0 7px;
+  font-size:13px;
+  font-weight:bold;
+}
+input{
+  width:100%;
+  padding:14px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:#090a0f;
+  color:white;
+  font-size:15px;
+}
+.full{width:100%;margin-top:18px}
+.hidden{display:none!important}
+.message{
+  margin-top:14px;
+  color:#ff777f;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.order-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.status{
+  color:#ffb4ba;
+  background:#3b171d;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.detail{
+  margin:9px 0;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.items{
+  border-top:1px solid var(--border);
+  margin-top:14px;
+  padding-top:12px;
+}
+.item{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin:8px 0;
+  font-size:14px;
+}
+.amount{
+  color:#fff;
+  font-weight:bold;
+}
+#dashboardTitle{margin-bottom:5px}
+@media(max-width:550px){
+  header{padding:15px}
+  .logo{font-size:19px}
+  main{margin:20px auto}
+  .panel,.order{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CHAT<span>KORA</span></div>
+  <button id="logoutBtn" class="secondary hidden" onclick="logout()">LOGOUT</button>
+</header>
+
+<main>
+
+  <section id="loginPanel" class="panel">
+    <h1>Delivery Partner Login</h1>
+    <p class="muted">Login with the Email and Password provided by CHATKORA Admin.</p>
+
+    <form id="loginForm">
+      <label for="email">LOGIN EMAIL</label>
+      <input id="email" type="email" autocomplete="username" required placeholder="Enter your email">
+
+      <label for="password">PASSWORD</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+
+      <button id="loginBtn" class="primary full" type="submit">LOGIN TO DASHBOARD</button>
+    </form>
+
+    <div id="loginMessage" class="message"></div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <h1 id="dashboardTitle">My Delivery Dashboard</h1>
+      <p class="muted">Welcome, <strong id="boyName"></strong></p>
+      <button class="secondary" onclick="loadOrders()">↻ REFRESH ORDERS</button>
+    </div>
+
+    <h2>My Assigned Orders</h2>
+    <div id="ordersList">
+      <div class="panel muted">Loading your orders...</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://alecyqeeblrzshfrdybs.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_N5V8MuEByE5ldmI0KY2f6g_BoRQ4znO";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginMessage = document.getElementById("loginMessage");
+const ordersList = document.getElementById("ordersList");
+const loginBtn = document.getElementById("loginBtn");
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function showMessage(message){
+  loginMessage.textContent = message;
+}
+
+async function checkDeliveryAccount(user){
+  const {data: profile, error: profileError} = await db
+    .from("admin_profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if(profileError) throw profileError;
+
+  if(!profile || profile.role !== "delivery"){
+    throw new Error("This account is not registered as a Delivery Boy.");
+  }
+
+  const {data: boy, error: boyError} = await db
+    .from("delivery_boys")
+    .select("full_name,is_active")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if(boyError) throw boyError;
+
+  if(!boy || !boy.is_active){
+    throw new Error("Delivery account not found or deactivated. Contact Admin.");
+  }
+
+  return boy;
+}
+
+async function openDashboard(user){
+  showMessage("Checking your delivery account...");
+
+  const boy = await checkDeliveryAccount(user);
+
+  document.getElementById("boyName").textContent = boy.full_name;
+  loginPanel.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  document.getElementById("logoutBtn").classList.remove("hidden");
+
+  await loadOrders();
+}
+
+document.getElementById("loginForm").addEventListener("submit", async function(event){
+  event.preventDefault();
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = "PLEASE WAIT...";
+  showMessage("");
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const {data, error} = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    showMessage(error.message);
+    loginBtn.disabled = false;
+    loginBtn.textContent = "LOGIN TO DASHBOARD";
+    return;
+  }
+
+  try{
+    await openDashboard(data.user);
+  }catch(error){
+    await db.auth.signOut();
+    showMessage(error.message || "Could not open delivery dashboard.");
+  }
+
+  loginBtn.disabled = false;
+  loginBtn.textContent = "LOGIN TO DASHBOARD";
+});
+
+async function loadOrders(){
+  ordersList.innerHTML = '<div class="panel muted">Loading assigned orders...</div>';
+
+  const {data:{user},error:userError} = await db.auth.getUser();
+
+  if(userError || !user){
+    ordersList.innerHTML = '<div class="panel">Please login again.</div>';
+    return;
+  }
+
+  const {data:orders,error} = await db
+    .from("orders")
+    .select("*")
+    .eq("assigned_delivery_id",user.id)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    ordersList.innerHTML =
+      '<div class="panel message">Could not load orders: ' +
+      escapeHTML(error.message) + '</div>';
+    return;
+  }
+
+  if(!orders || orders.length === 0){
+    ordersList.innerHTML =
+      '<div class="panel muted">No orders assigned to you yet.</div>';
+    return;
+  }
+
+  const cards = await Promise.all(orders.map(async order => {
+    const {data:items,error:itemError} = await db
+      .from("order_items")
+      .select("item_name,quantity,price,subtotal")
+      .eq("order_id",order.id);
+
+    let itemHTML = "";
+
+    if(itemError){
+      itemHTML = '<p class="muted">Could not load order items.</p>';
+    }else{
+      itemHTML = (items || []).map(item => `
+        <div class="item">
+          <span>${escapeHTML(item.item_name)} × ${escapeHTML(item.quantity)}</span>
+          <span>₹${escapeHTML(item.subtotal)}</span>
+        </div>
+      `).join("");
+    }
+
+    return `
+      <article class="order">
+        <div class="order-top">
+          <strong>Order #${escapeHTML(String(order.id).slice(0,8).toUpperCase())}</strong>
+          <span class="status">${escapeHTML(order.order_status || "pending")}</span>
+        </div>
+
+        <div class="detail"><strong>Customer:</strong> ${escapeHTML(order.customer_name)}</div>
+        <div class="detail"><strong>Phone:</strong> ${escapeHTML(order.phone)}</div>
+        <div class="detail"><strong>Address:</strong> ${escapeHTML(order.delivery_address || "Not provided")}</div>
+        <div class="detail"><strong>Payment:</strong> ${escapeHTML(order.payment_method || "-")} / ${escapeHTML(order.payment_status || "pending")}</div>
+
+        <div class="items">
+          <strong>Order Items</strong>
+          ${itemHTML || '<p class="muted">No item details found.</p>'}
+        </div>
+
+        <div class="detail amount">Total: ₹${escapeHTML(order.total_amount)}</div>
+      </article>
+    `;
+  }));
+
+  ordersList.innerHTML = cards.join("");
+}
+
+async function logout(){
+  await db.auth.signOut();
+  dashboard.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
+  document.getElementById("logoutBtn").classList.add("hidden");
+  document.getElementById("password").value = "";
+  showMessage("You have been logged out.");
+}
+
+async function startApp(){
+  const {data:{session}} = await db.auth.getSession();
+
+  if(!session) return;
+
+  try{
+    await openDashboard(session.user);
+  }catch(error){
+    await db.auth.signOut();
+    loginPanel.classList.remove("hidden");
+    showMessage(error.message || "Please login again.");
+  }
+}
+
+startApp();
+</script>
+
+</body>
+</html>
