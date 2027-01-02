@@ -17,43 +17,28 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--dark);
-  color:white;
-  font-family:Arial,Helvetica,sans-serif;
-}
+body{margin:0;background:var(--dark);color:white;font-family:Arial,Helvetica,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-
 header{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:15px 6%;
-  background:rgba(5,5,8,.94);
-  border-bottom:1px solid #292932;
-  backdrop-filter:blur(15px);
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;
+  justify-content:space-between;padding:15px 6%;background:rgba(5,5,8,.94);
+  border-bottom:1px solid #292932;backdrop-filter:blur(15px)
 }
 .logo{font-size:27px;font-weight:1000;letter-spacing:2px}
 .logo span{color:var(--red)}
 nav{display:flex;gap:22px;align-items:center}
 nav a{color:#eee;text-decoration:none;font-size:13px;font-weight:bold}
 nav a:hover{color:var(--red)}
-
-.btn{
-  border:0;border-radius:9px;padding:12px 18px;
-  background:var(--red);color:white;font-weight:800;
-}
+.btn{border:0;border-radius:9px;padding:12px 18px;background:var(--red);color:white;font-weight:800}
 .btn:hover{filter:brightness(1.15)}
 .btn.dark{background:#292b35}
 .btn.outline{background:transparent;border:1px solid var(--red)}
-
 .hero{
-  min-height:570px;padding:80px 7%;
-  display:flex;align-items:center;justify-content:space-between;gap:30px;
-  background:
-  radial-gradient(circle at 75% 45%,#63121d 0,transparent 34%),
-  linear-gradient(120deg,#08090d,#171016 60%,#08090d);
+  min-height:570px;padding:80px 7%;display:flex;align-items:center;
+  justify-content:space-between;gap:30px;
+  background:radial-gradient(circle at 75% 45%,#63121d 0,transparent 34%),
+  linear-gradient(120deg,#08090d,#171016 60%,#08090d)
 }
 .hero-content{max-width:600px}
 .tag{color:#ff5968;letter-spacing:4px;font-size:12px;font-weight:bold}
@@ -61,107 +46,83 @@ nav a:hover{color:var(--red)}
 .hero h1 span{color:var(--red);text-shadow:0 5px 30px #ff263855}
 .hero p{color:#c4c4ca;line-height:1.8;max-width:480px}
 .hero-img{
-  width:min(42%,480px);aspect-ratio:1;border-radius:50%;
-  object-fit:contain;background:#08090d;border:7px solid #ffffff12;
-  box-shadow:0 20px 90px #ff263844;
+  width:min(42%,480px);aspect-ratio:1;border-radius:50%;object-fit:contain;
+  background:#08090d;border:7px solid #ffffff12;box-shadow:0 20px 90px #ff263844
 }
-
 section{padding:65px 6%}
 .section-head{text-align:center;margin-bottom:35px}
 .section-head small{color:var(--red);letter-spacing:3px;font-weight:bold}
 .section-head h2{font-size:36px;margin:12px 0}
 .section-head p{color:var(--muted)}
-
-.categories{
-  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px
-}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
 .category-btn{
   background:#171922;border:1px solid #30313a;color:#ddd;
-  padding:10px 17px;border-radius:30px;
+  padding:10px 17px;border-radius:30px
 }
-.category-btn.active,.category-btn:hover{
-  background:var(--red);border-color:var(--red);color:white
-}
-
+.category-btn.active,.category-btn:hover{background:var(--red);border-color:var(--red);color:white}
 .all-category-frame{
   display:none;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
   gap:17px;margin:0 0 32px;padding:22px;
-  background:
-    radial-gradient(circle at top right,#4b101a55,transparent 45%),
-    linear-gradient(145deg,#171922,#0c0d12);
+  background:radial-gradient(circle at top right,#4b101a55,transparent 45%),
+  linear-gradient(145deg,#171922,#0c0d12);
   border:1px solid #71303a;border-radius:20px;
-  box-shadow:0 12px 40px #0008,0 0 22px #ff263811;
+  box-shadow:0 12px 40px #0008,0 0 22px #ff263811
 }
 .all-category-frame.show{display:grid}
 .all-category-title{
-  grid-column:1/-1;text-align:center;color:#ff5968;
-  font-size:13px;font-weight:900;letter-spacing:3px;margin-bottom:3px;
+  grid-column:1/-1;text-align:center;color:#ff5968;font-size:13px;
+  font-weight:900;letter-spacing:3px;margin-bottom:3px
 }
 .category-tile{
-  min-height:155px;position:relative;overflow:hidden;
-  border:1px solid #39313a;border-radius:14px;
-  background:#20212a;padding:0;color:white;transition:.25s;
+  min-height:155px;position:relative;overflow:hidden;border:1px solid #39313a;
+  border-radius:14px;background:#20212a;padding:0;color:white;transition:.25s
 }
-.category-tile:hover{
-  transform:translateY(-5px);border-color:var(--red);
-  box-shadow:0 8px 25px #ff263833;
-}
-.category-tile img{
-  width:100%;height:155px;object-fit:cover;display:block;opacity:.72;
-}
+.category-tile:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:0 8px 25px #ff263833}
+.category-tile img{width:100%;height:155px;object-fit:cover;display:block;opacity:.82}
 .photo-fallback{
   min-height:190px;width:100%;align-items:center;justify-content:center;
   padding:15px;background:linear-gradient(145deg,#242630,#111219);
-  color:#888;font-size:11px;font-weight:800;letter-spacing:2px;text-align:center;
+  color:#888;font-size:11px;font-weight:800;letter-spacing:2px;text-align:center
 }
 .category-tile .photo-fallback{min-height:155px;height:155px}
 .category-tile::after{
-  content:"";position:absolute;inset:35% 0 0;
-  background:linear-gradient(transparent,#08090df2);
+  content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#08090df2);
+  pointer-events:none
 }
 .category-tile span{
   position:absolute;z-index:2;bottom:15px;left:10px;right:10px;
-  text-align:center;font-size:17px;font-weight:900;text-shadow:0 2px 8px #000;
+  text-align:center;font-size:17px;font-weight:900;text-shadow:0 2px 8px #000
 }
-
-.menu-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;
-}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
 .food-card{
   background:linear-gradient(145deg,#191b24,#0e0f14);
-  border:1px solid #292b34;border-radius:16px;overflow:hidden;transition:.25s;
+  border:1px solid #292b34;border-radius:16px;overflow:hidden;transition:.25s
 }
 .food-card:hover{transform:translateY(-6px);border-color:#a72a39}
-.food-card img{width:100%;height:190px;object-fit:cover;background:#222}
+.food-card img{width:100%;height:190px;object-fit:cover;background:#222;display:block}
 .food-info{padding:17px}
 .food-info h3{margin:0 0 8px;font-size:19px}
 .food-info p{color:#aaa;font-size:13px;min-height:32px}
 .food-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .price{font-size:20px;color:#ff5968;font-weight:900}
 .empty{text-align:center;color:#aaa;padding:30px}
-
 .about{background:linear-gradient(120deg,#171018,#0a0b10);text-align:center}
 .about p{max-width:700px;margin:15px auto;color:#bbb;line-height:1.8}
-footer{
-  padding:35px 6%;text-align:center;background:#050507;color:#999;
-  border-top:1px solid #24242b;
-}
+footer{padding:35px 6%;text-align:center;background:#050507;color:#999;border-top:1px solid #24242b}
 footer strong{color:white}
-
 .float-cart{
-  position:fixed;right:20px;bottom:20px;z-index:25;
-  border:0;border-radius:50px;background:var(--red);color:white;
-  padding:16px 22px;font-weight:900;box-shadow:0 8px 30px #ff263855;
+  position:fixed;right:20px;bottom:20px;z-index:25;border:0;border-radius:50px;
+  background:var(--red);color:white;padding:16px 22px;font-weight:900;
+  box-shadow:0 8px 30px #ff263855
 }
 .modal{
   display:none;position:fixed;inset:0;z-index:50;background:#000c;
-  align-items:center;justify-content:center;padding:15px;
+  align-items:center;justify-content:center;padding:15px
 }
 .modal.show{display:flex}
 .modal-box{
-  width:min(520px,100%);max-height:90vh;overflow:auto;
-  background:#14161e;border:1px solid #393b46;border-radius:16px;
-  padding:23px;box-shadow:0 20px 70px #000;
+  width:min(520px,100%);max-height:90vh;overflow:auto;background:#14161e;
+  border:1px solid #393b46;border-radius:16px;padding:23px;box-shadow:0 20px 70px #000
 }
 .modal-head{display:flex;justify-content:space-between;align-items:center}
 .modal-head h2{margin:0 0 18px}
@@ -170,12 +131,12 @@ footer strong{color:white}
 .field label{display:block;color:#ccc;font-size:13px;margin-bottom:7px}
 .field input,.field select,.field textarea{
   width:100%;padding:13px;background:#090a0f;color:white;
-  border:1px solid #393b46;border-radius:8px;outline:none;
+  border:1px solid #393b46;border-radius:8px;outline:none
 }
-.field input:focus,.field textarea:focus{border-color:var(--red)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--red)}
 .cart-row{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;padding:12px 0;border-bottom:1px solid #30313a;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:12px 0;border-bottom:1px solid #30313a
 }
 .qty{display:flex;align-items:center;gap:9px}
 .qty button{background:#333;color:white;border:0;border-radius:5px;padding:5px 10px}
@@ -189,9 +150,8 @@ footer strong{color:white}
 #toast{
   position:fixed;bottom:85px;left:50%;transform:translateX(-50%);
   background:#222;color:white;padding:12px 18px;border-radius:9px;
-  z-index:100;display:none;max-width:90%;text-align:center;
+  z-index:100;display:none;max-width:90%;text-align:center
 }
-
 @media(max-width:700px){
   header{padding:13px 4%;flex-wrap:wrap;gap:12px}
   nav{width:100%;justify-content:center;gap:14px;flex-wrap:wrap}
@@ -207,7 +167,6 @@ footer strong{color:white}
 </head>
 
 <body>
-
 <header>
   <div class="logo">CHAT<span>KORA</span></div>
   <nav>
@@ -295,14 +254,14 @@ footer strong{color:white}
   <div id="emailStep">
    <div class="field">
     <label>Email Address</label>
-    <input id="authEmail" type="email" placeholder="Enter your email">
+    <input id="authEmail" type="email" placeholder="Enter your email" autocomplete="email">
    </div>
    <button class="btn" style="width:100%" onclick="sendEmailOtp()">SEND OTP</button>
   </div>
   <div id="otpStep" class="hidden">
    <div class="field">
     <label>6 Digit Email OTP</label>
-    <input id="authOtp" inputmode="numeric" maxlength="6" placeholder="Enter OTP">
+    <input id="authOtp" inputmode="numeric" maxlength="6" placeholder="Enter OTP" autocomplete="one-time-code">
    </div>
    <button class="btn" style="width:100%" onclick="verifyEmailOtp()">VERIFY OTP</button>
   </div>
@@ -318,11 +277,11 @@ footer strong{color:white}
   </div>
   <div class="field">
     <label>Customer Name</label>
-    <input id="customerName" placeholder="Your full name">
+    <input id="customerName" placeholder="Your full name" autocomplete="name">
   </div>
   <div class="field">
     <label>Mobile Number</label>
-    <input id="customerPhone" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number">
+    <input id="customerPhone" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number" autocomplete="tel">
   </div>
   <div class="field">
     <label>Order Type</label>
@@ -406,7 +365,8 @@ function toast(message){
  const t=document.getElementById("toast");
  t.textContent=message;
  t.style.display="block";
- setTimeout(()=>t.style.display="none",3000);
+ clearTimeout(window.chatkoraToastTimer);
+ window.chatkoraToastTimer=setTimeout(()=>t.style.display="none",3000);
 }
 function showModal(id){document.getElementById(id).classList.add("show")}
 function closeModal(id){document.getElementById(id).classList.remove("show")}
@@ -429,11 +389,9 @@ const FOOD_IMAGE_RULES = [
  {file:"veg-fry-momos.jpg",terms:["veg fry momos","fried momos","fried momo","fry momos","fried veg momo"]},
  {file:"veg-steam-momos.jpg",terms:["veg steam momos","steamed momos","steam momos","veg momos","momos","momo"]},
 
- /* Paneer photos - actual JPG files in photos folder */
  {file:"dry-chilly-paneer.jpg",terms:["dry chilly paneer","dry chilli paneer","dry chili paneer"]},
  {file:"chilly-paneer.jpg",terms:["chilli paneer","chilly paneer","chili paneer"]},
 
- /* Potato items - use available potato/fries photos */
  {file:"masala-fries.jpg",terms:["crispy chilly potato","crispy chilli potato","crispy chili potato","chilly potato","chilli potato","chili potato"]},
  {file:"peri-peri-fries.jpg",terms:["honey chilly potato","honey chilli potato","honey chili potato","honey potato"]},
 
@@ -474,15 +432,13 @@ function getFoodImage(item){
   item?.name,item?.category,item?.description
  ].filter(Boolean).join(" "));
 
- /* Specific paneer image mapping */
+ /* Exact named dish mappings take priority over Supabase image_url */
  if(text.includes("dry chilly paneer")||text.includes("dry chilli paneer")||text.includes("dry chili paneer")){
   return "photos/dry-chilly-paneer.jpg";
  }
  if(text.includes("chilli paneer")||text.includes("chilly paneer")||text.includes("chili paneer")){
   return "photos/chilly-paneer.jpg";
  }
-
- /* Specific potato image mapping */
  if(text.includes("crispy chilly potato")||text.includes("crispy chilli potato")||text.includes("crispy chili potato")){
   return "photos/masala-fries.jpg";
  }
@@ -490,12 +446,13 @@ function getFoodImage(item){
   return "photos/peri-peri-fries.jpg";
  }
 
- /* Use image URL saved in Supabase for other items */
+ /* Use the Supabase image_url for other menu items when supplied */
  const supplied=String(item?.image_url||"").trim();
  if(supplied && supplied!=="null" && supplied!=="undefined"){
   return supplied;
  }
 
+ /* Longest matching dish name wins */
  const rules=[...FOOD_IMAGE_RULES].sort((a,b)=>
   Math.max(...b.terms.map(x=>x.length))-
   Math.max(...a.terms.map(x=>x.length))
@@ -511,9 +468,10 @@ function getFoodImage(item){
  if(category.includes("momo"))return "photos/veg-steam-momos.jpg";
  if(category.includes("noodle")||category.includes("chowmein"))return "photos/veg-noodles.jpg";
  if(category.includes("maggi"))return "photos/veg-maggi.jpg";
- if(category.includes("manchurian"))return "photos/dry-manchurian.jpg";
+ if(category.includes("manchurian")||category.includes("chinese"))return "photos/dry-manchurian.jpg";
  if(category.includes("rice"))return "photos/fried-rice.jpg";
  if(category.includes("fries")||category.includes("potato"))return "photos/salted-fries.jpg";
+ if(category.includes("paneer"))return "photos/chilly-paneer.jpg";
  if(category.includes("pattie"))return "photos/masala-patties.jpg";
  return "";
 }
@@ -524,9 +482,49 @@ function showPhotoFallback(img){
  if(fallback)fallback.style.display="flex";
 }
 
+/* CATEGORY CLEANUP AND MERGING
+   - All Chinese category items are displayed inside Paneer & Potato.
+   - Momos/momos/MOMO are merged into one Momos category.
+   - Other categories differing only by letter case are merged.
+   - Original Supabase item records are not changed.
+*/
+function categoryName(item){
+ const raw=String(item?.category||"Other Items").trim();
+ const normalized=normalizeFoodText(raw);
+
+ if(normalized.includes("chinese"))return "Paneer & Potato";
+ if(normalized.includes("momo"))return "Momos";
+ if(normalized==="paneer"||normalized==="potato"||
+    normalized.includes("paneer potato")||normalized==="paneer and potato"){
+  return "Paneer & Potato";
+ }
+
+ /* Keep a consistent display label for case-only duplicates */
+ return raw.replace(/\s+/g," ").replace(/\b[a-z]/g,c=>c.toUpperCase());
+}
+
+function getDisplayCategories(){
+ const result=[];
+ const seen=new Set();
+
+ menuItems.forEach(item=>{
+  const name=categoryName(item);
+  const key=normalizeFoodText(name);
+  if(!seen.has(key)){
+   seen.add(key);
+   result.push(name);
+  }
+ });
+
+ /* Keep Paneer & Potato as one combined category */
+ return result;
+}
+
 /* LOAD MENU */
 async function loadMenu(){
  const grid=document.getElementById("menuGrid");
+ grid.innerHTML='<div class="empty">Loading delicious food...</div>';
+
  const {data,error}=await db
   .from("menu_items")
   .select("*")
@@ -535,7 +533,7 @@ async function loadMenu(){
 
  if(error){
   grid.innerHTML='<div class="empty">Menu load nahi hua. Please refresh the page.</div>';
-  console.error(error);
+  console.error("Menu loading error:",error);
   return;
  }
 
@@ -544,21 +542,20 @@ async function loadMenu(){
  renderMenu();
 }
 
-function categoryName(item){return item.category||"Other Items"}
-
 /* CATEGORY BUTTONS */
 function renderCategories(){
  const box=document.getElementById("categories");
- const cats=["All",...new Set(menuItems.map(categoryName))];
+ const cats=["All",...getDisplayCategories()];
  box.innerHTML="";
 
  cats.forEach(c=>{
   const button=document.createElement("button");
-  button.className="category-btn"+(c===selectedCategory?" active":"");
+  button.className="category-btn"+(normalizeFoodText(c)===normalizeFoodText(selectedCategory)?" active":"");
   button.textContent=c;
   button.addEventListener("click",()=>chooseCategory(c));
   box.appendChild(button);
  });
+
  renderAllCategoryFrame();
 }
 
@@ -566,6 +563,39 @@ function chooseCategory(c){
  selectedCategory=c;
  renderCategories();
  renderMenu();
+}
+
+/* CATEGORY TILE IMAGE */
+function getCategoryImage(category){
+ const key=normalizeFoodText(category);
+
+ if(key==="paneer potato"||key==="paneer and potato"){
+  return "photos/chilly-paneer.jpg";
+ }
+ if(key==="momos"){
+  return "photos/veg-steam-momos.jpg";
+ }
+ if(key.includes("bread samosa")){
+  return "photos/bread%20samosa%20.png";
+ }
+ if(key.includes("maggi")){
+  return "photos/cheese-corn-maggi.jpg";
+ }
+ if(key.includes("fries")||key.includes("potato")){
+  return "photos/masala-fries.jpg";
+ }
+ if(key.includes("rice")){
+  return "photos/fried-rice.jpg";
+ }
+ if(key.includes("noodle")){
+  return "photos/veg-noodles.jpg";
+ }
+ if(key.includes("manchurian")||key.includes("chinese")){
+  return "photos/dry-manchurian.jpg";
+ }
+
+ const item=menuItems.find(x=>normalizeFoodText(categoryName(x))===key);
+ return item?getFoodImage(item):"";
 }
 
 /* CATEGORY PHOTO FRAME */
@@ -578,7 +608,7 @@ function renderAllCategoryFrame(){
   return;
  }
 
- const cats=[...new Set(menuItems.map(categoryName))];
+ const cats=getDisplayCategories();
  if(!cats.length){
   frame.classList.remove("show");
   frame.innerHTML="";
@@ -592,11 +622,10 @@ function renderAllCategoryFrame(){
  frame.appendChild(title);
 
  cats.forEach(category=>{
-  const item=menuItems.find(x=>categoryName(x)===category);
   const tile=document.createElement("button");
   tile.className="category-tile";
 
-  const imagePath=getFoodImage(item);
+  const imagePath=getCategoryImage(category);
   const name=document.createElement("span");
   name.textContent=category;
 
@@ -604,6 +633,7 @@ function renderAllCategoryFrame(){
    const img=document.createElement("img");
    img.src=imagePath;
    img.alt=category;
+   img.loading="lazy";
    img.onerror=function(){showPhotoFallback(this)};
    tile.appendChild(img);
   }
@@ -618,6 +648,7 @@ function renderAllCategoryFrame(){
   tile.addEventListener("click",()=>chooseCategory(category));
   frame.appendChild(tile);
  });
+
  frame.classList.add("show");
 }
 
@@ -625,7 +656,7 @@ function renderAllCategoryFrame(){
 function renderMenu(){
  const items=selectedCategory==="All"
   ?menuItems
-  :menuItems.filter(x=>categoryName(x)===selectedCategory);
+  :menuItems.filter(x=>normalizeFoodText(categoryName(x))===normalizeFoodText(selectedCategory));
 
  const grid=document.getElementById("menuGrid");
  if(!items.length){
@@ -635,9 +666,11 @@ function renderMenu(){
 
  grid.innerHTML=items.map(item=>{
   const img=getFoodImage(item);
+  const itemId=String(item.id);
+
   return `<article class="food-card">
    ${img
-    ?`<img src="${escapeHtml(img)}" alt="${escapeHtml(item.name)}" onerror="showPhotoFallback(this)">`
+    ?`<img src="${escapeHtml(img)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="showPhotoFallback(this)">`
     :``
    }
    <div class="photo-fallback" style="display:${img?"none":"flex"}">PHOTO NOT AVAILABLE</div>
@@ -646,7 +679,7 @@ function renderMenu(){
     <p>${escapeHtml(item.description||"Freshly prepared vegetarian food.")}</p>
     <div class="food-bottom">
      <span class="price">${rupees(item.price)}</span>
-     <button class="btn" onclick="addToCart('${String(item.id).replace(/'/g,"\\'")}')">ADD +</button>
+     <button class="btn" onclick="addToCart('${escapeHtml(itemId)}')">ADD +</button>
     </div>
    </div>
   </article>`;
@@ -675,6 +708,7 @@ async function addToCart(id){
    "Please login with Email OTP before adding food to cart.";
   return;
  }
+
  addItemToCart(item);
 }
 
@@ -717,9 +751,9 @@ function renderCart(){
      <small>${rupees(x.price)} each</small>
     </div>
     <div class="qty">
-     <button onclick="changeQty('${x.id}',-1)">−</button>
+     <button onclick="changeQty('${escapeHtml(x.id)}',-1)">−</button>
      <b>${x.quantity}</b>
-     <button onclick="changeQty('${x.id}',1)">+</button>
+     <button onclick="changeQty('${escapeHtml(x.id)}',1)">+</button>
     </div>
     <strong>${rupees(x.price*x.quantity)}</strong>
    </div>
@@ -731,10 +765,12 @@ function renderCart(){
 function changeQty(id,delta){
  const item=cart.find(x=>String(x.id)===String(id));
  if(!item)return;
+
  item.quantity+=delta;
  if(item.quantity<=0){
   cart=cart.filter(x=>String(x.id)!==String(id));
  }
+
  updateCartCount();
  renderCart();
 }
@@ -799,6 +835,7 @@ async function verifyEmailOtp(){
   const item=menuItems.find(x=>String(x.id)===String(id));
   if(item)addItemToCart(item);
  }
+
  toast("Login successful");
 }
 
@@ -809,8 +846,10 @@ function updateAuthUI(){
 }
 
 async function initAuth(){
- const {data}=await db.auth.getSession();
- currentUser=data.session?.user||null;
+ const {data,error}=await db.auth.getSession();
+ if(error)console.error("Auth session error:",error);
+
+ currentUser=data?.session?.user||null;
  updateAuthUI();
 
  db.auth.onAuthStateChange((_event,session)=>{
@@ -822,12 +861,18 @@ async function initAuth(){
 /* CHECKOUT */
 async function startCheckout(){
  closeModal("cartModal");
+
  if(!cart.length){
   toast("Your cart is empty");
   return;
  }
 
- const {data}=await db.auth.getSession();
+ const {data,error}=await db.auth.getSession();
+ if(error){
+  toast("Could not verify login. Please try again.");
+  return;
+ }
+
  currentUser=data.session?.user||null;
  updateAuthUI();
 
@@ -902,8 +947,8 @@ async function placeOrder(){
    msg.textContent="Enter complete delivery address.";
    return;
   }
-  if(!deliveryKm||deliveryKm>20||deliveryKm<0){
-   msg.textContent="Delivery distance must be within 20 KM.";
+  if(!Number.isFinite(deliveryKm)||deliveryKm>20||deliveryKm<=0){
+   msg.textContent="Delivery distance must be more than 0 and within 20 KM.";
    return;
   }
  }
@@ -914,53 +959,65 @@ async function placeOrder(){
 
  const p_items=cart.map(x=>({id:x.id,quantity:x.quantity}));
 
- const {data,error}=await db.rpc("place_chatkora_order",{
-  p_customer_name:customerName,
-  p_phone:phone,
-  p_order_type:orderType,
-  p_delivery_address:address,
-  p_payment_method:paymentMethod,
-  p_delivery_km:orderType==="delivery"?deliveryKm:0,
-  p_items
- });
+ try{
+  const {data,error}=await db.rpc("place_chatkora_order",{
+   p_customer_name:customerName,
+   p_phone:phone,
+   p_order_type:orderType,
+   p_delivery_address:address,
+   p_payment_method:paymentMethod,
+   p_delivery_km:orderType==="delivery"?deliveryKm:0,
+   p_items
+  });
 
- btn.disabled=false;
- btn.textContent="PLACE ORDER";
+  if(error){
+   msg.textContent=error.message;
+   return;
+  }
 
- if(error){
-  msg.textContent=error.message;
-  return;
+  if(!data){
+   msg.textContent="Order response was empty. Please contact the restaurant before trying again.";
+   return;
+  }
+
+  const orderId=typeof data==="object"?(data.order_id||data.id||JSON.stringify(data)):data;
+
+  cart=[];
+  updateCartCount();
+  renderCart();
+  closeModal("checkoutModal");
+
+  document.getElementById("trackOrderId").value=orderId;
+  document.getElementById("trackPhone").value=phone;
+  showModal("trackModal");
+
+  document.getElementById("trackResult").innerHTML=`
+   <div class="status">
+    <h3>Order Placed Successfully!</h3>
+    <p>Your Order ID:</p>
+    <strong>${escapeHtml(orderId)}</strong>
+    <p>Keep this ID to track your order.</p>
+    <button class="btn" onclick="copyOrderId('${escapeHtml(orderId)}')">COPY ORDER ID</button>
+   </div>
+  `;
+
+  toast("Your order has been placed!");
+ }catch(err){
+  console.error("Place order error:",err);
+  msg.textContent="Something went wrong. Please try again.";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="PLACE ORDER";
  }
-
- const orderId=data;
- cart=[];
- updateCartCount();
- renderCart();
- closeModal("checkoutModal");
-
- document.getElementById("trackOrderId").value=orderId;
- document.getElementById("trackPhone").value=phone;
- showModal("trackModal");
-
- document.getElementById("trackResult").innerHTML=`
-  <div class="status">
-   <h3>Order Placed Successfully!</h3>
-   <p>Your Order ID:</p>
-   <strong>${escapeHtml(orderId)}</strong>
-   <p>Keep this ID to track your order.</p>
-   <button class="btn" onclick="copyOrderId('${orderId}')">COPY ORDER ID</button>
-  </div>
- `;
- toast("Your order has been placed!");
 }
 
 /* COPY ORDER ID */
 async function copyOrderId(id){
  try{
-  await navigator.clipboard.writeText(id);
+  await navigator.clipboard.writeText(String(id));
   toast("Order ID copied");
  }catch(e){
-  prompt("Copy your Order ID:",id);
+  prompt("Copy your Order ID:",String(id));
  }
 }
 
@@ -978,34 +1035,52 @@ async function trackOrder(){
  }
 
  result.innerHTML='<p class="note">Checking order...</p>';
- const {data,error}=await db.rpc("track_chatkora_order",{
-  p_order_id:id,p_phone:phone
- });
 
- if(error||!data||!data.length){
-  result.innerHTML='<p class="note">Order not found. Please check Order ID and phone number.</p>';
-  return;
+ try{
+  const {data,error}=await db.rpc("track_chatkora_order",{
+   p_order_id:id,p_phone:phone
+  });
+
+  if(error){
+   console.error("Track order error:",error);
+   result.innerHTML='<p class="note">Could not track order. Please try again.</p>';
+   return;
+  }
+
+  const order=Array.isArray(data)?data[0]:data;
+  if(!order){
+   result.innerHTML='<p class="note">Order not found. Please check Order ID and phone number.</p>';
+   return;
+  }
+
+  const o=order;
+  result.innerHTML=`
+   <div class="order-card">
+    <h3>Order Details</h3>
+    <p><b>Order ID:</b> ${escapeHtml(o.order_id||o.id||id)}</p>
+    <p><b>Name:</b> ${escapeHtml(o.customer_name)}</p>
+    <p><b>Order Type:</b> ${escapeHtml(o.order_type)}</p>
+    <p><b>Status:</b> <strong style="color:#ff5968">${escapeHtml(o.order_status||"Pending")}</strong></p>
+    <p><b>Payment:</b> ${escapeHtml(o.payment_status||"Not updated")}</p>
+    <p><b>Total:</b> ${rupees(o.total_amount)}</p>
+    <p><b>Delivery Charge:</b> ${rupees(o.delivery_charge)}</p>
+    <p><b>Placed:</b> ${o.created_at?new Date(o.created_at).toLocaleString("en-IN"):"Not available"}</p>
+   </div>
+  `;
+ }catch(err){
+  console.error("Track order error:",err);
+  result.innerHTML='<p class="note">Something went wrong while tracking your order.</p>';
  }
-
- const o=data[0];
- result.innerHTML=`
-  <div class="order-card">
-   <h3>Order Details</h3>
-   <p><b>Order ID:</b> ${escapeHtml(o.order_id)}</p>
-   <p><b>Name:</b> ${escapeHtml(o.customer_name)}</p>
-   <p><b>Order Type:</b> ${escapeHtml(o.order_type)}</p>
-   <p><b>Status:</b> <strong style="color:#ff5968">${escapeHtml(o.order_status)}</strong></p>
-   <p><b>Payment:</b> ${escapeHtml(o.payment_status)}</p>
-   <p><b>Total:</b> ${rupees(o.total_amount)}</p>
-   <p><b>Delivery Charge:</b> ${rupees(o.delivery_charge)}</p>
-   <p><b>Placed:</b> ${new Date(o.created_at).toLocaleString("en-IN")}</p>
-  </div>
- `;
 }
 
 /* MY ORDERS */
 async function openMyOrders(){
- const {data:sessionData}=await db.auth.getSession();
+ const {data:sessionData,error:sessionError}=await db.auth.getSession();
+ if(sessionError){
+  toast("Could not verify login.");
+  return;
+ }
+
  currentUser=sessionData.session?.user||null;
  updateAuthUI();
 
@@ -1039,9 +1114,9 @@ async function openMyOrders(){
    <p><b>Order ID:</b> ${escapeHtml(o.id)}</p>
    <p><b>Status:</b> ${escapeHtml(o.order_status||"Pending")}</p>
    <p><b>Total:</b> ${rupees(o.total_amount)}</p>
-   <p><b>Date:</b> ${new Date(o.created_at).toLocaleString("en-IN")}</p>
-   <button class="btn dark" onclick="copyOrderId('${o.id}')">COPY ID</button>
-   <button class="btn" onclick="useOrderToTrack('${o.id}','${o.phone||""}')">TRACK</button>
+   <p><b>Date:</b> ${o.created_at?new Date(o.created_at).toLocaleString("en-IN"):"Not available"}</p>
+   <button class="btn dark" onclick="copyOrderId('${escapeHtml(o.id)}')">COPY ID</button>
+   <button class="btn" onclick="useOrderToTrack('${escapeHtml(o.id)}','${escapeHtml(o.phone||"")}')">TRACK</button>
   </div>
  `).join("");
 }
@@ -1056,7 +1131,12 @@ function useOrderToTrack(id,phone){
 
 /* LOGOUT */
 async function logoutUser(){
- await db.auth.signOut();
+ const {error}=await db.auth.signOut();
+ if(error){
+  toast("Logout failed. Please try again.");
+  return;
+ }
+
  currentUser=null;
  pendingAddId=null;
  updateAuthUI();
@@ -1075,6 +1155,5 @@ document.querySelectorAll(".modal").forEach(m=>{
 loadMenu();
 initAuth();
 </script>
-
 </body>
 </html>
