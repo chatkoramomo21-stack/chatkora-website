@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,366 +27,169 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 
 header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
   padding:15px 6%;
   background:rgba(5,5,8,.94);
   border-bottom:1px solid #292932;
   backdrop-filter:blur(15px);
 }
-.logo{
-  font-size:27px;
-  font-weight:1000;
-  letter-spacing:2px;
-}
+.logo{font-size:27px;font-weight:1000;letter-spacing:2px}
 .logo span{color:var(--red)}
 nav{display:flex;gap:22px;align-items:center}
-nav a{
-  color:#eee;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-}
+nav a{color:#eee;text-decoration:none;font-size:13px;font-weight:bold}
 nav a:hover{color:var(--red)}
 
 .btn{
-  border:0;
-  border-radius:9px;
-  padding:12px 18px;
-  background:var(--red);
-  color:white;
-  font-weight:800;
+  border:0;border-radius:9px;padding:12px 18px;
+  background:var(--red);color:white;font-weight:800;
 }
 .btn:hover{filter:brightness(1.15)}
 .btn.dark{background:#292b35}
 .btn.outline{background:transparent;border:1px solid var(--red)}
 
 .hero{
-  min-height:570px;
-  padding:80px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:30px;
+  min-height:570px;padding:80px 7%;
+  display:flex;align-items:center;justify-content:space-between;gap:30px;
   background:
   radial-gradient(circle at 75% 45%,#63121d 0,transparent 34%),
   linear-gradient(120deg,#08090d,#171016 60%,#08090d);
 }
 .hero-content{max-width:600px}
-.tag{
-  color:#ff5968;
-  letter-spacing:4px;
-  font-size:12px;
-  font-weight:bold;
-}
-.hero h1{
-  font-size:clamp(48px,8vw,92px);
-  line-height:.95;
-  margin:20px 0;
-}
-.hero h1 span{
-  color:var(--red);
-  text-shadow:0 5px 30px #ff263855;
-}
+.tag{color:#ff5968;letter-spacing:4px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(48px,8vw,92px);line-height:.95;margin:20px 0}
+.hero h1 span{color:var(--red);text-shadow:0 5px 30px #ff263855}
 .hero p{color:#c4c4ca;line-height:1.8;max-width:480px}
-
 .hero-img{
-  width:min(42%,480px);
-  aspect-ratio:1;
-  border-radius:50%;
-  object-fit:contain;
-  background:#08090d;
-  border:7px solid #ffffff12;
+  width:min(42%,480px);aspect-ratio:1;border-radius:50%;
+  object-fit:contain;background:#08090d;border:7px solid #ffffff12;
   box-shadow:0 20px 90px #ff263844;
 }
 
 section{padding:65px 6%}
 .section-head{text-align:center;margin-bottom:35px}
-.section-head small{
-  color:var(--red);
-  letter-spacing:3px;
-  font-weight:bold;
-}
+.section-head small{color:var(--red);letter-spacing:3px;font-weight:bold}
 .section-head h2{font-size:36px;margin:12px 0}
 .section-head p{color:var(--muted)}
 
 .categories{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:30px;
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px
 }
 .category-btn{
-  background:#171922;
-  border:1px solid #30313a;
-  color:#ddd;
-  padding:10px 17px;
-  border-radius:30px;
+  background:#171922;border:1px solid #30313a;color:#ddd;
+  padding:10px 17px;border-radius:30px;
 }
 .category-btn.active,.category-btn:hover{
-  background:var(--red);
-  border-color:var(--red);
-  color:white;
+  background:var(--red);border-color:var(--red);color:white
 }
 
 .all-category-frame{
-  display:none;
-  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
-  gap:17px;
-  margin:0 0 32px;
-  padding:22px;
+  display:none;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:17px;margin:0 0 32px;padding:22px;
   background:
     radial-gradient(circle at top right,#4b101a55,transparent 45%),
     linear-gradient(145deg,#171922,#0c0d12);
-  border:1px solid #71303a;
-  border-radius:20px;
+  border:1px solid #71303a;border-radius:20px;
   box-shadow:0 12px 40px #0008,0 0 22px #ff263811;
 }
 .all-category-frame.show{display:grid}
 .all-category-title{
-  grid-column:1/-1;
-  text-align:center;
-  color:#ff5968;
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:3px;
-  margin-bottom:3px;
+  grid-column:1/-1;text-align:center;color:#ff5968;
+  font-size:13px;font-weight:900;letter-spacing:3px;margin-bottom:3px;
 }
 .category-tile{
-  min-height:155px;
-  position:relative;
-  overflow:hidden;
-  border:1px solid #39313a;
-  border-radius:14px;
-  background:#20212a;
-  padding:0;
-  color:white;
-  transition:.25s;
+  min-height:155px;position:relative;overflow:hidden;
+  border:1px solid #39313a;border-radius:14px;
+  background:#20212a;padding:0;color:white;transition:.25s;
 }
 .category-tile:hover{
-  transform:translateY(-5px);
-  border-color:var(--red);
+  transform:translateY(-5px);border-color:var(--red);
   box-shadow:0 8px 25px #ff263833;
 }
 .category-tile img{
-  width:100%;
-  height:155px;
-  object-fit:cover;
-  display:block;
-  opacity:.72;
+  width:100%;height:155px;object-fit:cover;display:block;opacity:.72;
 }
 .photo-fallback{
-  min-height:190px;
-  width:100%;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-  background:linear-gradient(145deg,#242630,#111219);
-  color:#888;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-align:center;
+  min-height:190px;width:100%;align-items:center;justify-content:center;
+  padding:15px;background:linear-gradient(145deg,#242630,#111219);
+  color:#888;font-size:11px;font-weight:800;letter-spacing:2px;text-align:center;
 }
 .category-tile .photo-fallback{min-height:155px;height:155px}
 .category-tile::after{
-  content:"";
-  position:absolute;
-  inset:35% 0 0;
+  content:"";position:absolute;inset:35% 0 0;
   background:linear-gradient(transparent,#08090df2);
 }
 .category-tile span{
-  position:absolute;
-  z-index:2;
-  bottom:15px;
-  left:10px;
-  right:10px;
-  text-align:center;
-  font-size:17px;
-  font-weight:900;
-  text-shadow:0 2px 8px #000;
+  position:absolute;z-index:2;bottom:15px;left:10px;right:10px;
+  text-align:center;font-size:17px;font-weight:900;text-shadow:0 2px 8px #000;
 }
 
 .menu-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:22px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;
 }
 .food-card{
   background:linear-gradient(145deg,#191b24,#0e0f14);
-  border:1px solid #292b34;
-  border-radius:16px;
-  overflow:hidden;
-  transition:.25s;
+  border:1px solid #292b34;border-radius:16px;overflow:hidden;transition:.25s;
 }
 .food-card:hover{transform:translateY(-6px);border-color:#a72a39}
-.food-card img{
-  width:100%;
-  height:190px;
-  object-fit:cover;
-  background:#222;
-}
+.food-card img{width:100%;height:190px;object-fit:cover;background:#222}
 .food-info{padding:17px}
 .food-info h3{margin:0 0 8px;font-size:19px}
 .food-info p{color:#aaa;font-size:13px;min-height:32px}
-.food-bottom{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
+.food-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .price{font-size:20px;color:#ff5968;font-weight:900}
 .empty{text-align:center;color:#aaa;padding:30px}
 
-.about{
-  background:linear-gradient(120deg,#171018,#0a0b10);
-  text-align:center;
-}
-.about p{
-  max-width:700px;
-  margin:15px auto;
-  color:#bbb;
-  line-height:1.8;
-}
+.about{background:linear-gradient(120deg,#171018,#0a0b10);text-align:center}
+.about p{max-width:700px;margin:15px auto;color:#bbb;line-height:1.8}
 footer{
-  padding:35px 6%;
-  text-align:center;
-  background:#050507;
-  color:#999;
+  padding:35px 6%;text-align:center;background:#050507;color:#999;
   border-top:1px solid #24242b;
 }
 footer strong{color:white}
 
 .float-cart{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  z-index:25;
-  border:0;
-  border-radius:50px;
-  background:var(--red);
-  color:white;
-  padding:16px 22px;
-  font-weight:900;
-  box-shadow:0 8px 30px #ff263855;
+  position:fixed;right:20px;bottom:20px;z-index:25;
+  border:0;border-radius:50px;background:var(--red);color:white;
+  padding:16px 22px;font-weight:900;box-shadow:0 8px 30px #ff263855;
 }
-
 .modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:50;
-  background:#000c;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
+  display:none;position:fixed;inset:0;z-index:50;background:#000c;
+  align-items:center;justify-content:center;padding:15px;
 }
 .modal.show{display:flex}
 .modal-box{
-  width:min(520px,100%);
-  max-height:90vh;
-  overflow:auto;
-  background:#14161e;
-  border:1px solid #393b46;
-  border-radius:16px;
-  padding:23px;
-  box-shadow:0 20px 70px #000;
+  width:min(520px,100%);max-height:90vh;overflow:auto;
+  background:#14161e;border:1px solid #393b46;border-radius:16px;
+  padding:23px;box-shadow:0 20px 70px #000;
 }
-.modal-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
 .modal-head h2{margin:0 0 18px}
-.close{
-  background:#30323b;
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:8px 12px;
-}
+.close{background:#30323b;color:white;border:0;border-radius:8px;padding:8px 12px}
 .field{margin:13px 0}
-.field label{
-  display:block;
-  color:#ccc;
-  font-size:13px;
-  margin-bottom:7px;
-}
+.field label{display:block;color:#ccc;font-size:13px;margin-bottom:7px}
 .field input,.field select,.field textarea{
-  width:100%;
-  padding:13px;
-  background:#090a0f;
-  color:white;
-  border:1px solid #393b46;
-  border-radius:8px;
-  outline:none;
+  width:100%;padding:13px;background:#090a0f;color:white;
+  border:1px solid #393b46;border-radius:8px;outline:none;
 }
 .field input:focus,.field textarea:focus{border-color:var(--red)}
 .cart-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:12px 0;
-  border-bottom:1px solid #30313a;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:12px 0;border-bottom:1px solid #30313a;
 }
 .qty{display:flex;align-items:center;gap:9px}
-.qty button{
-  background:#333;
-  color:white;
-  border:0;
-  border-radius:5px;
-  padding:5px 10px;
-}
-.total-line{
-  display:flex;
-  justify-content:space-between;
-  margin:12px 0;
-  color:#ddd;
-}
-.total-line.final{
-  font-size:21px;
-  font-weight:bold;
-  color:white;
-}
+.qty button{background:#333;color:white;border:0;border-radius:5px;padding:5px 10px}
+.total-line{display:flex;justify-content:space-between;margin:12px 0;color:#ddd}
+.total-line.final{font-size:21px;font-weight:bold;color:white}
 .note{font-size:12px;color:#aaa;line-height:1.6}
-.status{
-  padding:12px;
-  background:#20232c;
-  border-radius:9px;
-  margin:10px 0;
-}
-.order-card{
-  padding:14px;
-  background:#20222b;
-  border-radius:10px;
-  margin:12px 0;
-}
-.order-card p{
-  margin:7px 0;
-  color:#ccc;
-  font-size:13px;
-  word-break:break-word;
-}
+.status{padding:12px;background:#20232c;border-radius:9px;margin:10px 0}
+.order-card{padding:14px;background:#20222b;border-radius:10px;margin:12px 0}
+.order-card p{margin:7px 0;color:#ccc;font-size:13px;word-break:break-word}
 .hidden{display:none!important}
 #toast{
-  position:fixed;
-  bottom:85px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#222;
-  color:white;
-  padding:12px 18px;
-  border-radius:9px;
-  z-index:100;
-  display:none;
-  max-width:90%;
-  text-align:center;
+  position:fixed;bottom:85px;left:50%;transform:translateX(-50%);
+  background:#222;color:white;padding:12px 18px;border-radius:9px;
+  z-index:100;display:none;max-width:90%;text-align:center;
 }
 
 @media(max-width:700px){
@@ -426,13 +228,7 @@ footer strong{color:white}
     <p>Delicious vegetarian momos, noodles, Manchurian and more. Freshly prepared, full of flavour and served with love.</p>
     <button class="btn" onclick="document.getElementById('food').scrollIntoView()">EXPLORE FOOD</button>
   </div>
-
-  <img
-    class="hero-img"
-    src="photos/logo%20chatkora.png"
-    alt="CHATKORA Logo"
-    onerror="this.style.display='none';"
-  >
+  <img class="hero-img" src="photos/logo%20chatkora.png" alt="CHATKORA Logo" onerror="this.style.display='none';">
 </section>
 
 <section id="food">
@@ -441,10 +237,8 @@ footer strong{color:white}
     <h2>Choose Your Favourite</h2>
     <p>Freshly prepared vegetarian food from CHATKORA.</p>
   </div>
-
   <div class="categories" id="categories"></div>
   <div class="all-category-frame" id="allCategoryFrame"></div>
-
   <div class="menu-grid" id="menuGrid">
     <div class="empty">Loading delicious food...</div>
   </div>
@@ -486,9 +280,7 @@ footer strong{color:white}
     <button class="close" onclick="closeModal('cartModal')">✕</button>
   </div>
   <div id="cartItems"></div>
-  <div class="total-line final">
-    <span>Total</span><span id="cartTotal">₹0</span>
-  </div>
+  <div class="total-line final"><span>Total</span><span id="cartTotal">₹0</span></div>
   <button class="btn" style="width:100%" onclick="startCheckout()">PROCEED TO CHECKOUT</button>
  </div>
 </div>
@@ -500,7 +292,6 @@ footer strong{color:white}
     <button class="close" onclick="closeModal('authModal')">✕</button>
   </div>
   <p class="note">Login with your email to add food to cart and place your order.</p>
-
   <div id="emailStep">
    <div class="field">
     <label>Email Address</label>
@@ -508,7 +299,6 @@ footer strong{color:white}
    </div>
    <button class="btn" style="width:100%" onclick="sendEmailOtp()">SEND OTP</button>
   </div>
-
   <div id="otpStep" class="hidden">
    <div class="field">
     <label>6 Digit Email OTP</label>
@@ -516,7 +306,6 @@ footer strong{color:white}
    </div>
    <button class="btn" style="width:100%" onclick="verifyEmailOtp()">VERIFY OTP</button>
   </div>
-
   <p class="note" id="authMessage"></p>
  </div>
 </div>
@@ -527,17 +316,14 @@ footer strong{color:white}
     <h2>Checkout</h2>
     <button class="close" onclick="closeModal('checkoutModal')">✕</button>
   </div>
-
   <div class="field">
     <label>Customer Name</label>
     <input id="customerName" placeholder="Your full name">
   </div>
-
   <div class="field">
     <label>Mobile Number</label>
     <input id="customerPhone" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number">
   </div>
-
   <div class="field">
     <label>Order Type</label>
     <select id="orderType" onchange="updateDeliveryFields()">
@@ -545,7 +331,6 @@ footer strong{color:white}
       <option value="delivery">Home Delivery</option>
     </select>
   </div>
-
   <div id="deliveryFields" class="hidden">
     <div class="field">
       <label>Delivery Address</label>
@@ -556,7 +341,6 @@ footer strong{color:white}
       <input id="deliveryKm" type="number" min="0.1" max="20" step="0.1" value="1" oninput="updateCheckoutTotal()">
     </div>
   </div>
-
   <div class="field">
     <label>Payment Method</label>
     <select id="paymentMethod">
@@ -564,21 +348,12 @@ footer strong{color:white}
       <option value="UPI">UPI</option>
     </select>
   </div>
-
   <div class="status">
-    <div class="total-line">
-      <span>Food Total</span><strong id="checkoutSubtotal">₹0</strong>
-    </div>
-    <div class="total-line">
-      <span>Delivery Charge</span><strong id="deliveryCharge">₹0</strong>
-    </div>
-    <div class="total-line final">
-      <span>Grand Total</span><strong id="checkoutGrandTotal">₹0</strong>
-    </div>
+    <div class="total-line"><span>Food Total</span><strong id="checkoutSubtotal">₹0</strong></div>
+    <div class="total-line"><span>Delivery Charge</span><strong id="deliveryCharge">₹0</strong></div>
+    <div class="total-line final"><span>Grand Total</span><strong id="checkoutGrandTotal">₹0</strong></div>
   </div>
-
   <p class="note">UPI payment selection does not automatically verify payment. Please complete payment as instructed by the restaurant.</p>
-
   <button class="btn" style="width:100%" id="placeOrderBtn" onclick="placeOrder()">PLACE ORDER</button>
   <p class="note" id="checkoutMessage"></p>
  </div>
@@ -633,41 +408,34 @@ function toast(message){
  t.style.display="block";
  setTimeout(()=>t.style.display="none",3000);
 }
-
-function showModal(id){
- document.getElementById(id).classList.add("show");
-}
-
-function closeModal(id){
- document.getElementById(id).classList.remove("show");
-}
-
-function rupees(n){
- return "₹"+Number(n||0).toFixed(0);
-}
-
+function showModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function rupees(n){return "₹"+Number(n||0).toFixed(0)}
 function escapeHtml(s){
  return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
 /* FOOD PHOTO MATCHING */
-const FOOD_IMAGE_RULES = [
+function normalizeFoodText(value){
+ return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+}
 
+const FOOD_IMAGE_RULES = [
  {file:"bread samosa .png",terms:["bread samosa","bread samose"]},
 
  {file:"cheese-corn-momos.jpg",terms:["cheese corn momos","cheese corn momo"]},
  {file:"veg-fry-momos.jpg",terms:["veg fry momos","fried momos","fried momo","fry momos","fried veg momo"]},
  {file:"veg-steam-momos.jpg",terms:["veg steam momos","steamed momos","steam momos","veg momos","momos","momo"]},
 
- /* NEW PANEER PNG PHOTOS */
- {file:"crispy-chilly-paneer.png",terms:["crispy chilly paneer","crispy chilli paneer","crispy chili paneer"]},
- {file:"honey-chilly-paneer.png",terms:["honey chilly paneer","honey chilli paneer","honey chili paneer"]},
+ /* Paneer photos - actual JPG files in photos folder */
+ {file:"dry-chilly-paneer.jpg",terms:["dry chilly paneer","dry chilli paneer","dry chili paneer"]},
+ {file:"chilly-paneer.jpg",terms:["chilli paneer","chilly paneer","chili paneer"]},
+
+ /* Potato items - use available potato/fries photos */
+ {file:"masala-fries.jpg",terms:["crispy chilly potato","crispy chilli potato","crispy chili potato","chilly potato","chilli potato","chili potato"]},
+ {file:"peri-peri-fries.jpg",terms:["honey chilly potato","honey chilli potato","honey chili potato","honey potato"]},
 
  {file:"paneer-65.jpg",terms:["paneer 65","paneer sixty five"]},
 
@@ -701,37 +469,29 @@ const FOOD_IMAGE_RULES = [
  {file:"masala-patties.jpg",terms:["masala patties","aloo patties","patties","patty"]}
 ];
 
-function normalizeFoodText(value){
- return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-}
-
 function getFoodImage(item){
  const text=normalizeFoodText([
-  item?.name,
-  item?.category,
-  item?.description
+  item?.name,item?.category,item?.description
  ].filter(Boolean).join(" "));
 
- /* Exact new paneer photo mapping takes priority */
- if(
-  text.includes("crispy chilly paneer")||
-  text.includes("crispy chilli paneer")||
-  text.includes("crispy chili paneer")
- ){
-  return "photos/crispy-chilly-paneer.png";
+ /* Specific paneer image mapping */
+ if(text.includes("dry chilly paneer")||text.includes("dry chilli paneer")||text.includes("dry chili paneer")){
+  return "photos/dry-chilly-paneer.jpg";
+ }
+ if(text.includes("chilli paneer")||text.includes("chilly paneer")||text.includes("chili paneer")){
+  return "photos/chilly-paneer.jpg";
  }
 
- if(
-  text.includes("honey chilly paneer")||
-  text.includes("honey chilli paneer")||
-  text.includes("honey chili paneer")
- ){
-  return "photos/honey-chilly-paneer.png";
+ /* Specific potato image mapping */
+ if(text.includes("crispy chilly potato")||text.includes("crispy chilli potato")||text.includes("crispy chili potato")){
+  return "photos/masala-fries.jpg";
+ }
+ if(text.includes("honey chilly potato")||text.includes("honey chilli potato")||text.includes("honey chili potato")){
+  return "photos/peri-peri-fries.jpg";
  }
 
- /* Keep other Supabase image URLs as they are */
+ /* Use image URL saved in Supabase for other items */
  const supplied=String(item?.image_url||"").trim();
-
  if(supplied && supplied!=="null" && supplied!=="undefined"){
   return supplied;
  }
@@ -748,15 +508,13 @@ function getFoodImage(item){
  }
 
  const category=normalizeFoodText(item?.category);
-
  if(category.includes("momo"))return "photos/veg-steam-momos.jpg";
  if(category.includes("noodle")||category.includes("chowmein"))return "photos/veg-noodles.jpg";
  if(category.includes("maggi"))return "photos/veg-maggi.jpg";
  if(category.includes("manchurian"))return "photos/dry-manchurian.jpg";
  if(category.includes("rice"))return "photos/fried-rice.jpg";
- if(category.includes("fries"))return "photos/salted-fries.jpg";
+ if(category.includes("fries")||category.includes("potato"))return "photos/salted-fries.jpg";
  if(category.includes("pattie"))return "photos/masala-patties.jpg";
-
  return "";
 }
 
@@ -766,57 +524,9 @@ function showPhotoFallback(img){
  if(fallback)fallback.style.display="flex";
 }
 
-/* MOMO CATEGORY CLEANUP
-   If two momo categories exist, keep the category
-   with multiple items and hide the separate one-item category.
-   This changes website display only, not Supabase data.
-*/
-function removeSingleItemDuplicateMomoCategory(items){
- const momoCategories=new Map();
-
- items.forEach(item=>{
-  const category=categoryName(item);
-  const normalized=normalizeFoodText(category);
-
-  if(normalized.includes("momo")){
-   if(!momoCategories.has(category)){
-    momoCategories.set(category,[]);
-   }
-   momoCategories.get(category).push(item);
-  }
- });
-
- if(momoCategories.size<2)return items;
-
- let mainCategory=null;
- let mainCount=0;
-
- momoCategories.forEach((categoryItems,category)=>{
-  if(categoryItems.length>mainCount){
-   mainCount=categoryItems.length;
-   mainCategory=category;
-  }
- });
-
- if(!mainCategory || mainCount<2)return items;
-
- const removeCategories=[];
-
- momoCategories.forEach((categoryItems,category)=>{
-  if(category!==mainCategory && categoryItems.length===1){
-   removeCategories.push(category);
-  }
- });
-
- if(!removeCategories.length)return items;
-
- return items.filter(item=>!removeCategories.includes(categoryName(item)));
-}
-
 /* LOAD MENU */
 async function loadMenu(){
  const grid=document.getElementById("menuGrid");
-
  const {data,error}=await db
   .from("menu_items")
   .select("*")
@@ -829,22 +539,17 @@ async function loadMenu(){
   return;
  }
 
- /* Remove only the separate one-item momo category from display */
- menuItems=removeSingleItemDuplicateMomoCategory(data||[]);
-
+ menuItems=data||[];
  renderCategories();
  renderMenu();
 }
 
-function categoryName(item){
- return item.category||"Other Items";
-}
+function categoryName(item){return item.category||"Other Items"}
 
 /* CATEGORY BUTTONS */
 function renderCategories(){
  const box=document.getElementById("categories");
  const cats=["All",...new Set(menuItems.map(categoryName))];
-
  box.innerHTML="";
 
  cats.forEach(c=>{
@@ -854,7 +559,6 @@ function renderCategories(){
   button.addEventListener("click",()=>chooseCategory(c));
   box.appendChild(button);
  });
-
  renderAllCategoryFrame();
 }
 
@@ -875,7 +579,6 @@ function renderAllCategoryFrame(){
  }
 
  const cats=[...new Set(menuItems.map(categoryName))];
-
  if(!cats.length){
   frame.classList.remove("show");
   frame.innerHTML="";
@@ -883,7 +586,6 @@ function renderAllCategoryFrame(){
  }
 
  frame.innerHTML="";
-
  const title=document.createElement("div");
  title.className="all-category-title";
  title.textContent="EXPLORE OUR CATEGORIES";
@@ -902,7 +604,7 @@ function renderAllCategoryFrame(){
    const img=document.createElement("img");
    img.src=imagePath;
    img.alt=category;
-   img.onerror=function(){showPhotoFallback(this);};
+   img.onerror=function(){showPhotoFallback(this)};
    tile.appendChild(img);
   }
 
@@ -916,7 +618,6 @@ function renderAllCategoryFrame(){
   tile.addEventListener("click",()=>chooseCategory(category));
   frame.appendChild(tile);
  });
-
  frame.classList.add("show");
 }
 
@@ -927,7 +628,6 @@ function renderMenu(){
   :menuItems.filter(x=>categoryName(x)===selectedCategory);
 
  const grid=document.getElementById("menuGrid");
-
  if(!items.length){
   grid.innerHTML='<div class="empty">No food items available in this category.</div>';
   return;
@@ -935,7 +635,6 @@ function renderMenu(){
 
  grid.innerHTML=items.map(item=>{
   const img=getFoodImage(item);
-
   return `<article class="food-card">
    ${img
     ?`<img src="${escapeHtml(img)}" alt="${escapeHtml(item.name)}" onerror="showPhotoFallback(this)">`
@@ -960,7 +659,6 @@ async function addToCart(id){
  if(!item)return;
 
  const {data,error}=await db.auth.getSession();
-
  if(error){
   toast("Login check failed. Please try again.");
   console.error(error);
@@ -977,24 +675,18 @@ async function addToCart(id){
    "Please login with Email OTP before adding food to cart.";
   return;
  }
-
  addItemToCart(item);
 }
 
 function addItemToCart(item){
  const existing=cart.find(x=>String(x.id)===String(item.id));
-
  if(existing){
   existing.quantity++;
  }else{
   cart.push({
-   id:item.id,
-   name:item.name,
-   price:Number(item.price),
-   quantity:1
+   id:item.id,name:item.name,price:Number(item.price),quantity:1
   });
  }
-
  updateCartCount();
  toast(item.name+" added to cart");
 }
@@ -1003,7 +695,6 @@ function updateCartCount(){
  document.getElementById("cartCount").textContent=
   cart.reduce((a,x)=>a+x.quantity,0);
 }
-
 function cartSubtotal(){
  return cart.reduce((a,x)=>a+x.price*x.quantity,0);
 }
@@ -1016,7 +707,6 @@ function openCart(){
 
 function renderCart(){
  const box=document.getElementById("cartItems");
-
  if(!cart.length){
   box.innerHTML='<div class="empty">Your cart is empty.</div>';
  }else{
@@ -1035,20 +725,16 @@ function renderCart(){
    </div>
   `).join("");
  }
-
  document.getElementById("cartTotal").textContent=rupees(cartSubtotal());
 }
 
 function changeQty(id,delta){
  const item=cart.find(x=>String(x.id)===String(id));
  if(!item)return;
-
  item.quantity+=delta;
-
  if(item.quantity<=0){
   cart=cart.filter(x=>String(x.id)!==String(id));
  }
-
  updateCartCount();
  renderCart();
 }
@@ -1069,10 +755,8 @@ async function sendEmailOtp(){
  }
 
  msg.textContent="Sending OTP...";
-
  const {error}=await db.auth.signInWithOtp({
-  email,
-  options:{shouldCreateUser:true}
+  email,options:{shouldCreateUser:true}
  });
 
  if(error){
@@ -1096,11 +780,8 @@ async function verifyEmailOtp(){
  }
 
  msg.textContent="Verifying...";
-
  const {data,error}=await db.auth.verifyOtp({
-  email,
-  token,
-  type:"email"
+  email,token,type:"email"
  });
 
  if(error){
@@ -1110,20 +791,14 @@ async function verifyEmailOtp(){
 
  currentUser=data.user;
  updateAuthUI();
-
  closeModal("authModal");
 
  if(pendingAddId!==null){
   const id=pendingAddId;
   pendingAddId=null;
-
   const item=menuItems.find(x=>String(x.id)===String(id));
-
-  if(item){
-   addItemToCart(item);
-  }
+  if(item)addItemToCart(item);
  }
-
  toast("Login successful");
 }
 
@@ -1135,7 +810,6 @@ function updateAuthUI(){
 
 async function initAuth(){
  const {data}=await db.auth.getSession();
-
  currentUser=data.session?.user||null;
  updateAuthUI();
 
@@ -1148,7 +822,6 @@ async function initAuth(){
 /* CHECKOUT */
 async function startCheckout(){
  closeModal("cartModal");
-
  if(!cart.length){
   toast("Your cart is empty");
   return;
@@ -1172,7 +845,6 @@ async function startCheckout(){
 
 function updateDeliveryFields(){
  const delivery=document.getElementById("orderType").value==="delivery";
-
  document.getElementById("deliveryFields").classList.toggle("hidden",!delivery);
  updateCheckoutTotal();
 }
@@ -1188,10 +860,7 @@ function calculateDelivery(km){
 function updateCheckoutTotal(){
  const delivery=document.getElementById("orderType").value==="delivery";
  const km=Number(document.getElementById("deliveryKm").value||0);
-
- const charge=delivery&&km>0&&km<=20
-  ?calculateDelivery(km)
-  :0;
+ const charge=delivery&&km>0&&km<=20?calculateDelivery(km):0;
 
  document.getElementById("checkoutSubtotal").textContent=rupees(cartSubtotal());
  document.getElementById("deliveryCharge").textContent=rupees(charge);
@@ -1220,23 +889,19 @@ async function placeOrder(){
   msg.textContent="Enter your name.";
   return;
  }
-
  if(!/^\d{10}$/.test(phone)){
   msg.textContent="Enter valid 10 digit mobile number.";
   return;
  }
-
  if(!cart.length){
   msg.textContent="Your cart is empty.";
   return;
  }
-
  if(orderType==="delivery"){
   if(address.length<5){
    msg.textContent="Enter complete delivery address.";
    return;
   }
-
   if(!deliveryKm||deliveryKm>20||deliveryKm<0){
    msg.textContent="Delivery distance must be within 20 KM.";
    return;
@@ -1247,10 +912,7 @@ async function placeOrder(){
  btn.textContent="PLACING ORDER...";
  msg.textContent="Please wait...";
 
- const p_items=cart.map(x=>({
-  id:x.id,
-  quantity:x.quantity
- }));
+ const p_items=cart.map(x=>({id:x.id,quantity:x.quantity}));
 
  const {data,error}=await db.rpc("place_chatkora_order",{
   p_customer_name:customerName,
@@ -1271,16 +933,13 @@ async function placeOrder(){
  }
 
  const orderId=data;
-
  cart=[];
  updateCartCount();
  renderCart();
-
  closeModal("checkoutModal");
 
  document.getElementById("trackOrderId").value=orderId;
  document.getElementById("trackPhone").value=phone;
-
  showModal("trackModal");
 
  document.getElementById("trackResult").innerHTML=`
@@ -1292,7 +951,6 @@ async function placeOrder(){
    <button class="btn" onclick="copyOrderId('${orderId}')">COPY ORDER ID</button>
   </div>
  `;
-
  toast("Your order has been placed!");
 }
 
@@ -1307,9 +965,7 @@ async function copyOrderId(id){
 }
 
 /* TRACK ORDER */
-function openTrack(){
- showModal("trackModal");
-}
+function openTrack(){showModal("trackModal")}
 
 async function trackOrder(){
  const id=document.getElementById("trackOrderId").value.trim();
@@ -1322,10 +978,8 @@ async function trackOrder(){
  }
 
  result.innerHTML='<p class="note">Checking order...</p>';
-
  const {data,error}=await db.rpc("track_chatkora_order",{
-  p_order_id:id,
-  p_phone:phone
+  p_order_id:id,p_phone:phone
  });
 
  if(error||!data||!data.length){
@@ -1334,7 +988,6 @@ async function trackOrder(){
  }
 
  const o=data[0];
-
  result.innerHTML=`
   <div class="order-card">
    <h3>Order Details</h3>
@@ -1353,7 +1006,6 @@ async function trackOrder(){
 /* MY ORDERS */
 async function openMyOrders(){
  const {data:sessionData}=await db.auth.getSession();
-
  currentUser=sessionData.session?.user||null;
  updateAuthUI();
 
@@ -1363,7 +1015,6 @@ async function openMyOrders(){
  }
 
  showModal("ordersModal");
-
  const box=document.getElementById("myOrdersList");
  box.innerHTML="Loading your orders...";
 
@@ -1397,10 +1048,8 @@ async function openMyOrders(){
 
 function useOrderToTrack(id,phone){
  closeModal("ordersModal");
-
  document.getElementById("trackOrderId").value=id;
  document.getElementById("trackPhone").value=phone;
-
  showModal("trackModal");
  trackOrder();
 }
@@ -1408,13 +1057,10 @@ function useOrderToTrack(id,phone){
 /* LOGOUT */
 async function logoutUser(){
  await db.auth.signOut();
-
  currentUser=null;
  pendingAddId=null;
-
  updateAuthUI();
  closeModal("ordersModal");
-
  toast("Logged out");
 }
 
