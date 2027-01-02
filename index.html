@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -658,15 +659,16 @@ function escapeHtml(s){
 /* FOOD PHOTO MATCHING */
 const FOOD_IMAGE_RULES = [
 
- /* BREAD SAMOSA - NEW PHOTO */
- {file:"bread samosa .png",terms:["bread samosa","bread samose","bread samosa ","bread samose "]},
+ {file:"bread samosa .png",terms:["bread samosa","bread samose"]},
 
  {file:"cheese-corn-momos.jpg",terms:["cheese corn momos","cheese corn momo"]},
  {file:"veg-fry-momos.jpg",terms:["veg fry momos","fried momos","fried momo","fry momos","fried veg momo"]},
  {file:"veg-steam-momos.jpg",terms:["veg steam momos","steamed momos","steam momos","veg momos","momos","momo"]},
 
- {file:"dry-chilly-paneer.jpg",terms:["dry chilly paneer","dry chilli paneer","chilli paneer dry","chilly paneer dry"]},
- {file:"chilly-paneer.jpg",terms:["chilly paneer","chilli paneer"]},
+ /* NEW PANEER PNG PHOTOS */
+ {file:"crispy-chilly-paneer.png",terms:["crispy chilly paneer","crispy chilli paneer","crispy chili paneer"]},
+ {file:"honey-chilly-paneer.png",terms:["honey chilly paneer","honey chilli paneer","honey chili paneer"]},
+
  {file:"paneer-65.jpg",terms:["paneer 65","paneer sixty five"]},
 
  {file:"gravy-manchurian.jpg",terms:["gravy manchurian","manchurian gravy","veg manchurian gravy"]},
@@ -704,17 +706,35 @@ function normalizeFoodText(value){
 }
 
 function getFoodImage(item){
- const supplied=String(item?.image_url||"").trim();
-
- if(supplied && supplied!=="null" && supplied!=="undefined"){
-  return supplied;
- }
-
  const text=normalizeFoodText([
   item?.name,
   item?.category,
   item?.description
  ].filter(Boolean).join(" "));
+
+ /* Exact new paneer photo mapping takes priority */
+ if(
+  text.includes("crispy chilly paneer")||
+  text.includes("crispy chilli paneer")||
+  text.includes("crispy chili paneer")
+ ){
+  return "photos/crispy-chilly-paneer.png";
+ }
+
+ if(
+  text.includes("honey chilly paneer")||
+  text.includes("honey chilli paneer")||
+  text.includes("honey chili paneer")
+ ){
+  return "photos/honey-chilly-paneer.png";
+ }
+
+ /* Keep other Supabase image URLs as they are */
+ const supplied=String(item?.image_url||"").trim();
+
+ if(supplied && supplied!=="null" && supplied!=="undefined"){
+  return supplied;
+ }
 
  const rules=[...FOOD_IMAGE_RULES].sort((a,b)=>
   Math.max(...b.terms.map(x=>x.length))-
@@ -746,6 +766,53 @@ function showPhotoFallback(img){
  if(fallback)fallback.style.display="flex";
 }
 
+/* MOMO CATEGORY CLEANUP
+   If two momo categories exist, keep the category
+   with multiple items and hide the separate one-item category.
+   This changes website display only, not Supabase data.
+*/
+function removeSingleItemDuplicateMomoCategory(items){
+ const momoCategories=new Map();
+
+ items.forEach(item=>{
+  const category=categoryName(item);
+  const normalized=normalizeFoodText(category);
+
+  if(normalized.includes("momo")){
+   if(!momoCategories.has(category)){
+    momoCategories.set(category,[]);
+   }
+   momoCategories.get(category).push(item);
+  }
+ });
+
+ if(momoCategories.size<2)return items;
+
+ let mainCategory=null;
+ let mainCount=0;
+
+ momoCategories.forEach((categoryItems,category)=>{
+  if(categoryItems.length>mainCount){
+   mainCount=categoryItems.length;
+   mainCategory=category;
+  }
+ });
+
+ if(!mainCategory || mainCount<2)return items;
+
+ const removeCategories=[];
+
+ momoCategories.forEach((categoryItems,category)=>{
+  if(category!==mainCategory && categoryItems.length===1){
+   removeCategories.push(category);
+  }
+ });
+
+ if(!removeCategories.length)return items;
+
+ return items.filter(item=>!removeCategories.includes(categoryName(item)));
+}
+
 /* LOAD MENU */
 async function loadMenu(){
  const grid=document.getElementById("menuGrid");
@@ -762,7 +829,9 @@ async function loadMenu(){
   return;
  }
 
- menuItems=data||[];
+ /* Remove only the separate one-item momo category from display */
+ menuItems=removeSingleItemDuplicateMomoCategory(data||[]);
+
  renderCategories();
  renderMenu();
 }
