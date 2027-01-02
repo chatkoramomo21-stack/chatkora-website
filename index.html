@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -432,27 +433,64 @@ function getFoodImage(item){
   item?.name,item?.category,item?.description
  ].filter(Boolean).join(" "));
 
- /* Exact named dish mappings take priority over Supabase image_url */
- if(text.includes("dry chilly paneer")||text.includes("dry chilli paneer")||text.includes("dry chili paneer")){
-  return "photos/dry-chilly-paneer.jpg";
- }
- if(text.includes("chilli paneer")||text.includes("chilly paneer")||text.includes("chili paneer")){
+ /* EXACT PANEER IMAGE MAPPINGS */
+ if(
+  text.includes("crispy chilly paneer")||
+  text.includes("crispy chilli paneer")||
+  text.includes("crispy chili paneer")
+ ){
   return "photos/chilly-paneer.jpg";
  }
- if(text.includes("crispy chilly potato")||text.includes("crispy chilli potato")||text.includes("crispy chili potato")){
+
+ if(
+  text.includes("honey chilly paneer")||
+  text.includes("honey chilli paneer")||
+  text.includes("honey chili paneer")
+ ){
+  return "photos/dry-chilly-paneer.jpg";
+ }
+
+ if(
+  text.includes("dry chilly paneer")||
+  text.includes("dry chilli paneer")||
+  text.includes("dry chili paneer")
+ ){
+  return "photos/dry-chilly-paneer.jpg";
+ }
+
+ if(
+  text.includes("chilli paneer")||
+  text.includes("chilly paneer")||
+  text.includes("chili paneer")
+ ){
+  return "photos/chilly-paneer.jpg";
+ }
+
+ /* POTATO IMAGE MAPPINGS */
+ if(
+  text.includes("crispy chilly potato")||
+  text.includes("crispy chilli potato")||
+  text.includes("crispy chili potato")
+ ){
   return "photos/masala-fries.jpg";
  }
- if(text.includes("honey chilly potato")||text.includes("honey chilli potato")||text.includes("honey chili potato")){
+
+ if(
+  text.includes("honey chilly potato")||
+  text.includes("honey chilli potato")||
+  text.includes("honey chili potato")
+ ){
   return "photos/peri-peri-fries.jpg";
  }
 
- /* Use the Supabase image_url for other menu items when supplied */
+ /* USE SUPABASE IMAGE URL FOR OTHER ITEMS */
  const supplied=String(item?.image_url||"").trim();
+
  if(supplied && supplied!=="null" && supplied!=="undefined"){
   return supplied;
  }
 
- /* Longest matching dish name wins */
+ /* LONGEST MATCHING DISH NAME WINS */
  const rules=[...FOOD_IMAGE_RULES].sort((a,b)=>
   Math.max(...b.terms.map(x=>x.length))-
   Math.max(...a.terms.map(x=>x.length))
@@ -464,7 +502,9 @@ function getFoodImage(item){
   }
  }
 
+ /* CATEGORY FALLBACK */
  const category=normalizeFoodText(item?.category);
+
  if(category.includes("momo"))return "photos/veg-steam-momos.jpg";
  if(category.includes("noodle")||category.includes("chowmein"))return "photos/veg-noodles.jpg";
  if(category.includes("maggi"))return "photos/veg-maggi.jpg";
@@ -473,6 +513,7 @@ function getFoodImage(item){
  if(category.includes("fries")||category.includes("potato"))return "photos/salted-fries.jpg";
  if(category.includes("paneer"))return "photos/chilly-paneer.jpg";
  if(category.includes("pattie"))return "photos/masala-patties.jpg";
+
  return "";
 }
 
@@ -482,12 +523,7 @@ function showPhotoFallback(img){
  if(fallback)fallback.style.display="flex";
 }
 
-/* CATEGORY CLEANUP AND MERGING
-   - All Chinese category items are displayed inside Paneer & Potato.
-   - Momos/momos/MOMO are merged into one Momos category.
-   - Other categories differing only by letter case are merged.
-   - Original Supabase item records are not changed.
-*/
+/* CATEGORY CLEANUP AND MERGING */
 function categoryName(item){
  const raw=String(item?.category||"Other Items").trim();
  const normalized=normalizeFoodText(raw);
@@ -499,7 +535,6 @@ function categoryName(item){
   return "Paneer & Potato";
  }
 
- /* Keep a consistent display label for case-only duplicates */
  return raw.replace(/\s+/g," ").replace(/\b[a-z]/g,c=>c.toUpperCase());
 }
 
@@ -516,7 +551,6 @@ function getDisplayCategories(){
   }
  });
 
- /* Keep Paneer & Potato as one combined category */
  return result;
 }
 
